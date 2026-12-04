@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Silkscreen Reader PCB")
-		(date "2026-12-03")
+		(date "2026-12-04")
 		(rev "1.04")
 		(company "idc LLC")
 		(comment 1 "Open-hardware e-reader base board")

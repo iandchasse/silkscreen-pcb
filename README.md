@@ -180,8 +180,8 @@ Do not mix one of them with an older copy of another.
    0.5 mm-pitch connectors. Solder-mask color is your choice.
 4. Leave everything else at its default.
 5. Scroll the viewer to the board edges and check the USB-C cut-out, the microSD opening and the
-   two narrow slots on the outline are open, not filled. The long one is the display-flex slot;
-   the short one is at the tongue neck. Both are wider than JLCPCB's 1.0 mm minimum routed-slot
+   two slots on the outline are open, not filled. The long one is the display-flex slot;
+   the short, narrow one is at the tongue neck. Both are wider than JLCPCB's 1.0 mm minimum routed-slot
    width, so neither should raise a design-for-manufacture (DFM) message.
 
 ### Step 3: turn on assembly
@@ -512,7 +512,7 @@ What you need in order to design around it:
 - A 3D model of the board is provided as a STEP file:
   [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step). On this branch it
   has not been re-exported and still shows Rev 1.03; see
-  [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-03-candidate).
+  [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-04-candidate).
 - Board outline **60.05 × 111.30 mm**, **1.6 mm** thick.
 - **Six M2 mounting holes** (`H1` to `H6`). Use screws with heads of **4 mm or less and no metal
   washers**. Tracks run close to the holes under the solder mask.

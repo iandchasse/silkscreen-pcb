@@ -28,17 +28,17 @@ Successor to [de-link](https://de-link.me).
 > Connection facts are checked against the KiCad netlist; designed in **KiCad 9**. The
 > module is **ESP32-S3-WROOM-1-N16R8**.
 >
-> **Rev 1.04 (candidate).** This document describes Rev 1.04. Both title blocks read Rev 1.04 and 2026-12-03, the back silkscreen prints the same revision, and the release zip is `Silkscreen_Reader_PCB_1.04.zip`. No Rev 1.04 board has been made, and its mechanical changes have not been fit-tested; check the open items in [CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104) before ordering it. Rev 1.03 (branch `1.03`) is the ordered revision. Rev 1.0 is the only revision in use so far, so the text says where a Rev 1.0 board differs. The full list of changes since the Rev 1.0 order is in [CHANGELOG.md](CHANGELOG.md); the engineering hand-over for Rev 1.03 is [REV_1_03_STATUS.md](REV_1_03_STATUS.md). On every revision, use a 5 V USB source only ([§3.1](#31-usb-c-input--protection)).
+> **Rev 1.04 (candidate).** This document describes Rev 1.04. Both title blocks read Rev 1.04 and 2026-12-04, the back silkscreen prints the same revision, and the release zip is `Silkscreen_Reader_PCB_1.04.zip`. No Rev 1.04 board has been made, and its mechanical changes have not been fit-tested; check the open items in [CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104) before ordering it. Rev 1.03 (branch `1.03`) is the ordered revision. Rev 1.0 is the only revision in use so far, so the text says where a Rev 1.0 board differs. The full list of changes since the Rev 1.0 order is in [CHANGELOG.md](CHANGELOG.md); the engineering hand-over for Rev 1.03 is [REV_1_03_STATUS.md](REV_1_03_STATUS.md). On every revision, use a 5 V USB source only ([§3.1](#31-usb-c-input--protection)).
 >
 > **Revision history:**
 >
 > - **Rev 1.0** (ordered 2026-09-21; the only revision built). The charger is a TP4056 (about 230–250 mA, `TEMP` grounded, no timer), `J1` is the through-hole `USB4085`, `C34` is 2.2 nF, battery protection senses only across its FETs, the RTC is the DS3231MZ, and there is no `R84` (1 Ω in series with `C2`'s ground leg, a USB hot-plug damper, [§3.1](#31-usb-c-input--protection)). It lacks the 3V3 link and ground stitching vias below the cut line ([§16](#16-design-notes--conventions)) and prints the `J6` pinout table with its two lines the other way round ([§11](#11-expansion-header)). The charge-enable gate (`Q2`, `R81`, `R82`) is fed from 3V3, with `R79`/`R80`/`R81`/`R82` = 100 kΩ/1 MΩ/1 MΩ/1 MΩ ([§3.3](#33-cell-protection--reverse-polarity)). That costs about 10 µA of sleep current more than the `USB_VBUS`-fed gate of Rev 1.02.
 > - **Rev 1.01** (published 2026-10-01; never built). Added `R84`, the 3V3 link and ground stitching vias below the cut line, and the corrected `J6` label. It kept the through-hole `J1` and the 3V3-fed gate.
 > - **Rev 1.02** (never built). `J1` became the 12-pad SMD receptacle ([§3.1](#31-usb-c-input--protection)). The charge-enable gate moved to `USB_VBUS`, with `R79`/`R80`/`R81`/`R82` = 1 MΩ/10 MΩ/100 kΩ/10 kΩ.
-> - **Rev 1.04** (2026-12-03; candidate). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
->   - `J4`, the touch connector, sits 4.9 mm further from the display-flex slot, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
->   - The display-flex slot is 2.00 mm wide (46.6 × 2.00 mm; before, 47.04 × 1.30 mm) ([Enclosure dimensions](#enclosure-dimensions)).
->   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R44`, `R46`, `R52` and `R60`, have new places.
+> - **Rev 1.04** (2026-12-04; candidate). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
+>   - `J4`, the touch connector, sits 4.4 mm further from the display-flex slot, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
+>   - The display-flex slot is 3.70 mm wide (47.1 × 3.70 mm; before, 47.04 × 1.30 mm) ([Enclosure dimensions](#enclosure-dimensions)).
+>   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R43`, `R44`, `R46`, `R52` and `R60`, have new places, and the tracks along the slot moved up with its edge. The QR codes on the front moved up too.
 >   - The reset switch `SW11` is a surface-mount side-push switch (ALPS `SKRTLAE010`) whose plunger sits about 0.9 mm closer to the board ([§9.3](#93-boot--reset)).
 >   - The power LED `D2` is an 0603 under the reset plunger, and `R59` is 4.7 kΩ ([§3.1](#31-usb-c-input--protection)).
 > - **Rev 1.03** (2026-11-04). Its changes:
@@ -1087,14 +1087,14 @@ SDA/SCL join the shared I²C bus (pull-ups `R47`/`R48` = 2.2 kΩ, sized for fast
 extra FFC/header capacitance). `U7` (TPD4E1U06) clamps connector pins 3–6, which in the default
 mapping are all four signal lines (`RST`, `INT`, `SDA`, `SCL`); pin 2, the supply, has no channel.
 
-**Placement (new in Rev 1.04).** `J4` sits 4.9 mm further from the display-flex slot than on
+**Placement (new in Rev 1.04).** `J4` sits 4.4 mm further from the display-flex slot than on
 Rev 1.03 (and 1.0 mm toward −x), for a panel variant whose touch tail carries a larger
 steel-backed IC block close to the fold. `U7` sits beside the connector, turned so that each of
-the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 4.8–9.6 mm
+the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 4.3–9.6 mm
 from `J4` to the clamp (Rev 1.03: 9.8–15.5 mm, with 5–14 mm stubs). `R46` and `R52` sit beside
 `U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 15 mm longer than before.
-A panel with the usual touch tail is the open question: it reaches `J4` with only about 1 mm to
-spare when pulled straight, and its IC block ends at about `U7`'s lead row
+A panel with the usual touch tail is the open question: it reaches `J4` with only about 2 mm to
+spare when pulled straight, and its IC block begins only about 0.4 mm past `U7`'s lead tips
 ([CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104)).
 
 ![Touch jumper mux](images/15b-touch-jumpers.png)
@@ -1864,7 +1864,7 @@ All x/y figures are board (KiCad page) coordinates, the same frame the STEP and 
 | Expansion (`J6`) aperture | top wall, x 87.2 … 103.0, ≈6 mm tall |
 | Battery bay | **38.75 × 30.50 mm** at x 44.24 … 82.99, y 37.00 … 67.50; lead exit at `J5`, which opens toward −x into the bay (mouth at about x 88, y 63.5 … 69.5, with **- +** / CHECK printed beside it) |
 | Antenna keep-out | x 44.24 … 50.60, y 93.30 … 112.00, **plus ~10 mm of air** — nothing conductive, no battery |
-| Display-flex slot | **46.6 × 2.00 mm**, rounded ends, at x 50.90 … 97.50, y 140.50 … 142.50 (Rev 1.03 and earlier: 47.04 × 1.30 mm at x 51.26 … 98.30, y 141.20 … 142.50) |
+| Display-flex slot | **47.1 × 3.70 mm**, at x 50.65 … 97.75, y 138.80 … 142.50, corner radius 1.5 mm along the edge nearer `J4` and 1.0 mm along the other (Rev 1.03 and earlier: 47.04 × 1.30 mm at x 51.26 … 98.30, y 141.20 … 142.50) |
 | Tongue-neck slot | **5.30 × 1.10 mm** at x 89.59 … 94.89, y 61.40 … 62.50 |
 | Cut line (optional shortening) | y = 61.86, x 84.42 … 104.24 (the 3.68″ build cuts at y = 62.00) — cutting here removes `J6` with its protection parts (`U8`, `CR2`, `CR3`, `F2`, `F5`), the front-light clamps `D3`/`D8`, `SW10` and mounting hole `H1`. A Rev 1.03 board keeps the rest of the board whole after the cut: the charge-enable switch `Q2`/`R81` is fed from `USB_VBUS` and needs nothing from 3V3, and GND stitching vias join the power-section ground (`U3`, `U2`, `Q1`) to the main ground. A Rev 1.0 board (no `R84`; its `Q2`/`R81` take 3V3 over a tail that the cut removes) needs two wires after the cut: `R40` pad 2 to `R81` pad 2 (or bridge the two cut 3V3 stubs at x 87.53 and 100.60), and `C6` pad 2 to `C21` pad 2. The cut also leaves the unfused `P+` trace (0.4 mm, F.Cu, x ≈ 87.4) bare at the new edge, because `F2` goes with the tongue and has no room below the line: deburr, check `P+` to GND, and seal the edge before reconnecting the battery (README, "Cutting the board down"). Rev 1.03 added two pour-free areas (x 86.2–88.6 and 98.85–102.45, y 60.8–63.1, both layers) that keep ground about 1 mm from `P+` and 3V3 at the cut, where it was 0.2 mm; keep the deburr, check and seal steps anyway. `SW10` is the power button, so a shortened board **needs the UP(2)-as-power option** ([§9.2](#92-power-button): remove `R36`/`R73` and `R62`, then fit `R72`/`R74`; `R62`, `SW10`'s series resistor, stays on the main board on a sawn stub). Without it `PWR_BUTTON` sits at 0 V through `R76`, so with firmware that wakes only on the power button, as the current firmware does, the board leaves deep sleep only through the `SW11` reset (waking on `SW1`/`SW2`, [§9.1](#91-button-ladders), or on a timer would need firmware support) |
 | Status-LED window | (102.80, 118.02), back face |
@@ -1927,10 +1927,11 @@ A handful of items look like errors in KiCad or in a fab's DFM check. They are d
   than a solid connection), and `J6` pin 4 and `SW9` pin 1 (through-hole, so they also connect on the other layer).
   The sixth is `J1`'s top-left shell tab on F.Cu, which is bonded to ground on both layers
   ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
-- **DRC on the Rev 1.04 files:** 0 errors, 0 unconnected items, schematic parity clean, and 54 warnings, the same
+- **DRC on the Rev 1.04 files:** 0 errors, 0 unconnected items, schematic parity clean, and 55 warnings, the same
   items as on Rev 1.03: the 6 starved thermals, the 4 dangling stub tracks above (`track_dangling`, excluded in the
-  project file), and 44 silkscreen warnings on artwork and part outlines (31 `silk_edge_clearance`, 10
-  `silk_over_copper`, 3 `silk_overlap`), none on a reference designator. The board has 265 vias and 870 teardrops.
+  project file), 44 silkscreen warnings on artwork and part outlines (31 `silk_edge_clearance`, 10
+  `silk_over_copper`, 3 `silk_overlap`), none on a reference designator, and one `mirrored_text_on_front_layer` (the
+  empty cut-line text box above). The board has 265 vias and 872 teardrops.
 
 ---
 

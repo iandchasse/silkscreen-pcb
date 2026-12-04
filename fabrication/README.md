@@ -24,7 +24,7 @@ Keep these together as one revision, including the accepted factory copies:
 
 | Record | Local file | Meaning |
 |---|---|---|
-| Gerbers/drills | `production/Silkscreen_Reader_PCB_1.04.zip` | Toolkit output; every layer and drill file matches a fresh `kicad-cli` export (2026-12-03); re-verify after any board change |
+| Gerbers/drills | `production/Silkscreen_Reader_PCB_1.04.zip` | Toolkit output; every layer and drill file matches a fresh `kicad-cli` export (2026-12-04); re-verify after any board change |
 | Placement | `production/positions.csv` | Toolkit CPL: 170 rows, all bottom side; `U13`, `SW6`, `TP3`–`TP5` and the DNP resistors are absent, and so are the bare-copper `TP1`/`TP2` and `H1`–`H6`. The rows for `U2`, `U5`, `D8`, `J4`, `J7`, `U4`, `J1` and `U14` come out corrected for JLC's library footprints from the Toolkit offset fields (see the assembly checklist) |
 | Factory BOM | `production/bom.csv` (+ `designators.csv`, `netlist.ipc`) | Toolkit BOM, populated from the footprints' `LCSC` field — 70 codes over 170 placements. The nine through-hole switches come out on two lines (`MJTP1117_FG` ×7 and `MJTP1117` ×2, same code `C557598`) and the surface-mount `SW11` on its own (`C110293`); `jlc_bom.csv` keeps the nine as one |
 | Upload BOM | `production/jlc_bom.csv` | **The single BOM to upload.** Every part verified against JLC's library (see `BOM.md`); every fitted reference's value and part code cross-checked against the schematic and against the Toolkit's `bom.csv`. DNP parts are listed with an empty part number so JLC skips them |
@@ -108,14 +108,14 @@ encoding); compare geometry (rasterize or use a viewer) instead.
   for this revision.
 - Rev 1.04's changed placements, to check in the preview: `SW11` (ALPS side push, CPL (98.675, −118.023, 270), no
   offset: stem toward the right board edge, both pegs in their holes), `D2` (above), `U7` (CPL (97.0, −123.4, 270)),
-  `D6` (CPL angle 90) and `J4` at its new place. `SW11`'s two unplated boss holes sit 0.1 mm from its own pads (the
+  `D6` (CPL angle 90), `J4` at its new place and `R60` (turned upright, CPL angle 90). `SW11`'s two unplated boss holes sit 0.1 mm from its own pads (the
   maker's land): expect a DFM note and slightly trimmed pad corners. JLC's preview has not been seen for Rev 1.04.
 - Reconcile each BOM reference and exact manufacturer/MPN/LCSC code with the accepted order.
   Check the JLC preview for rotation, side and polarity; a matched code alone does not verify these.
 - Confirm through-hole soldering for J5, J6 and the fitted through-hole buttons (`SW11` is surface-mount). They are not all SMT parts.
 - Confirm J7's actual locating-peg fit and approved placement before assembly.
 - The tongue neck is a **single 5.30 × 1.10 mm slot** on `Edge.Cuts` (x 89.59–94.89, y 61.40–62.50), at or
-  above JLC's 1.0 mm minimum routed slot, as is the 46.6 × 2.00 mm display-flex slot; no slot DFM note is
+  above JLC's 1.0 mm minimum routed slot, as is the 47.1 × 3.70 mm display-flex slot; no slot DFM note is
   expected.
 - Save the accepted files and substitutions together. Regenerate/review the complete set after **every** source
   change rather than mixing a new board with an old placement file (`production/positions.csv` older than the PCB
