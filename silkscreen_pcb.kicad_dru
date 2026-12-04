@@ -43,3 +43,10 @@
 (rule "U10 pad pitch"
 	(constraint clearance (min 0.2mm))
 	(condition "A.memberOfFootprint('U10') && B.memberOfFootprint('U10')"))
+
+# SW11 ALPS SKRTLAE010 (Rev 1.04): the switch's two locating-boss NPTH holes sit 0.099 mm from its own terminal pads
+# and 0.150 mm from its own tab pads (ALPS SKRT land pattern, as in KiCad SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010).
+# Same footprint-only scope as the J1 rule.
+(rule "SW11 SKRT boss holes"
+	(constraint hole_clearance (min 0.099mm))
+	(condition "A.memberOfFootprint('SW11') && B.memberOfFootprint('SW11')"))

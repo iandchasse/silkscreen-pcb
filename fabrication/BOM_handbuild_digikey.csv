@@ -14,7 +14,7 @@ Q1,1,FS8205A,EVVOSEMI (DigiKey 26220994),0.41,0.41,est,"SOT-23-6; JLC build uses
 "Q2,Q5,Q6,Q9",4,BSS138LT1G,onsemi,0.31,1.24,ODS,x4; Q2 gates the charger TS pin
 Q4,1,IRLML6346TRPBF,Infineon,0.45,0.45,est,
 "D4,D5,D6",3,B5819W / 1N5819HW-7-F,Diodes,0.22,0.66,ODS,x3
-D2,1,LTST-C150KRKT,Lite-On,0.3,0.3,est,"red 1206, pad1=cathode"
+D2,1,LTST-C191KRKT,Lite-On,0.3,0.3,est,"red thin 0603, pad1=cathode; keep any substitute 0.6 mm tall or less (it sits under the reset plunger); the JLC build uses KENTO KT-0603R C2286"
 D3,1,SMAJ26A,Littelfuse,0.3,0.3,est,
 D8,1,PESD2IVN-UX,Nexperia,0.2,0.2,est,
 CR1,1,SMF6.5CA,Littelfuse,0.35,0.35,est,"VBUS TVS, SOD-123FL, 6.5 V standoff (bidirectional)"
@@ -25,7 +25,8 @@ J2,1,FH34SRJ-24S-0.5SH(50),Hirose,2.26,2.26,ODS,
 J5,1,S2B-PH-K-S(LF)(SN),JST,0.15,0.15,est,
 J6,1,PPPC062LJBN-RC,Sullins,1.5,1.5,est,
 J7,1,MEM2075-00-140-01-A,GCT,1.92,1.92,ODS,"push-push, fits the slotted land"
-SW1..SW11 (10),10,MJTP1117,APEM,0.12,1.2,est,x10
+"SW1..SW5,SW7..SW10",9,MJTP1117,APEM,0.12,1.08,est,x9
+SW11,1,SKRTLAE010,ALPS Alpine,0.15,0.15,LCSC,"SMD side-push reset switch (new in Rev 1.04), LCSC C110293 price on 2026-12-03; DigiKey price and part number not looked up; search: https://www.digikey.com/en/products/result?keywords=SKRTLAE010"
 SW6,0,MJTP1243,APEM,0.12,0.0,est,DNP
 L1,1,TYS5040470M-10,Laird,0.41,0.41,ODS,"47 uH 5x5x4 mm shielded; JLC build uses Sunltech SLW5040S470MST C206267"
 L2,1,VLS252012HBX-100M-1,TDK,0.3,0.3,est,"10 uH, 1.2 mm; VLS252010HBU-100M is the 1.0 mm alternative"
@@ -35,5 +36,5 @@ F2,1,0805L075WR,Littelfuse,0.3,0.3,est,0.75 A PPTC in series with J6 pin 12
 TH1,1,NCP18XH103F03RB,Murata,0.05,0.05,LCSC,10 kohm NTC on the charger TS pin; DigiKey price and part number not looked up (DigiKey blocked automated access on 2026-11-05); search: https://www.digikey.com/en/products/result?keywords=NCP18XH103F03RB
 "R85,R86",2,RL1206FR-070R1L,Yageo,0.01,0.02,LCSC,"0.1 ohm 1206 pair, DW01A current sense; the LCSC price is the UNI-ROYAL 1206W4F100LT5E (JLC C25334); DigiKey price and part number not looked up (DigiKey blocked automated access on 2026-11-05); search: https://www.digikey.com/en/products/result?keywords=RL1206FR-070R1L"
 C38,1,CC0603KRX7R9BB224,Yageo,0.01,0.01,LCSC,"0.22 uF 50 V X7R 0603, the BQ21040 optional TS capacitor; DigiKey part number not read (DigiKey blocked automated access on 2026-11-05): https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R9BB224/5883804"
-"resistors (75 pcs, 26 values)",75,0603 1% thick film (Yageo RC0603FR / Panasonic ERJ),—,0.1,7.5,ODS,per piece qty-1
+"resistors (75 pcs, 25 values)",75,0603 1% thick film (Yageo RC0603FR / Panasonic ERJ),—,0.1,7.5,ODS,per piece qty-1
 capacitors (35 pcs),35,"Samsung CL10/CL21, Yageo CC0603",—,0.13,4.55,ODS,per piece qty-1; 50V parts on panel rails

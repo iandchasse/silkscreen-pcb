@@ -1,7 +1,9 @@
-# Silkscreen mainboard: changelog from Rev 1.0 to Rev 1.03
+# Silkscreen mainboard: changelog from Rev 1.0 to Rev 1.04
 
 **Baseline:** Rev 1.0 is `aeb5b39`, the files ordered on 2026-09-21: the boards from that order
-([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.03 (2026-11-04). **Written:** 2026-11-04.
+([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-03), a candidate that has not
+been made yet; Rev 1.03 (2026-11-04, branch `1.03`) is the ordered revision. **Written:** 2026-11-04; Rev 1.04 added
+2026-12-03.
 
 Revs 1.01 and 1.02 were never built; their changes are included and marked. Part and connection changes are read from
 netlist diffs of each revision, and the board figures from the board files. The details behind each item are in
@@ -9,13 +11,13 @@ netlist diffs of each revision, and the board figures from the board files. The 
 
 ## At a glance
 
-- **Unchanged:** the outline (60 × 111.25 mm), cut-outs, mounting holes, layer count and the ESP32-S3 pin map. No
-  processor pin changed nets, so firmware pin assignments carry over.
+- **Unchanged:** the outline (60 × 111.25 mm), mounting holes, layer count and the ESP32-S3 pin map. No processor pin
+  changed nets, so firmware pin assignments carry over. The only cut-out that changed is the display-flex slot (1.04).
 - **Parts:** 184 → 189, with 11 not fitted before and after. Added `R84`, `F3`–`F6`, `R85`, `R86`, `TH1`, `C38`; removed
-  `R1`, `C1`, `R42`, `R71`.
-- **New footprints:** `J1` (USB-C), `U10` (frontlight driver), `U11` (charger), and `MJTP1117_FG` for eight of the ten
-  tact switches.
-- **Board:** vias 192 → 251, teardrops 0 → 860, three no-pour zones, and a custom design-rule file
+  `R1`, `C1`, `R42`, `R71`. Changed in 1.04: `SW11`, `D2` and `R59`.
+- **New footprints:** `J1` (USB-C), `U10` (frontlight driver), `U11` (charger), `MJTP1117_FG` for seven of the nine
+  right-angle tact switches, and in 1.04 `SW11` (surface-mount) and `D2` (0603).
+- **Board:** vias 192 → 265, teardrops 0 → 870, three no-pour zones, and a custom design-rule file
   (`silkscreen_pcb.kicad_dru`).
 
 ## Rev 1.01 (never built)
@@ -126,6 +128,51 @@ touch-option note names `F4`.
 - **`U14` fields:** its Datasheet and Description were still the RV-3028-C7's, on the schematic symbol and the footprint.
   Both now match the RV-8263-C7 library symbol. No production file carried them.
 
+## Rev 1.04 (2026-12-03, candidate)
+
+Room for a variant of the touch panel's flex tail, whose steel-backed IC block is larger and sits closer to the fold,
+plus a surface-mount reset switch. **No circuit change:** every net and connection is Rev 1.03's; only `SW11`, `D2`
+(new parts) and `R59` (value) differ.
+
+- **`J4`** (touch connector) sits 4.9 mm further from the display-flex slot and 1.0 mm toward −x. `U7` moved beside it,
+  so each touch line runs from `J4` through its `U7` pad with no side branch (4.8–9.6 mm; Rev 1.03: 9.8–15.5 mm with
+  5–14 mm stubs). `R44`, `R46`, `R52` and `F4` moved with them.
+- **Display-flex slot:** 46.6 × 2.00 mm with rounded ends (x 50.90–97.50, y 140.50–142.50), was 47.04 × 1.30 mm.
+- **E-paper parts clear of the touch tail's steel plate:** `C13`–`C20` and `C22` moved toward `J2` (1.5–4 mm), with
+  `R14` and `R15`; `D6` moved too. By the copper geometry (not simulated), the booster's input loop is smaller
+  (28 → 21 mm²), its ground return from `R14` to `C10` longer (10.6 → 14.9 mm), and the commutation loop about the same.
+- **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
+  right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
+  for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
+- **Power LED:** `D2` is now a red 0603 (KENTO KT-0603R, `C2286`, Basic) under the reset plunger, 0.6 mm tall, and `R59`
+  is 4.7 kΩ instead of 2 kΩ. A straight reset pin clears it by at least 0.5 mm.
+- **Board:** 14 more vias (265), teardrops 870, and an eighth design rule for `SW11`'s two boss holes.
+- **Factory files:** regenerated (`Silkscreen_Reader_PCB_1.04.zip`; the 1.03 zip moved to `production/backups/`). In
+  `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, and `R59` joined `R6`'s 4.7 kΩ line. `D2` no
+  longer needs a JLC rotation correction. About +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 /
+  30 / 100 boards, less about $0.06 of through-hole assembly labor ([BOM.md](../fabrication/BOM.md#cost)).
+- **Checks:** DRC and ERC give the same items as on Rev 1.03 (0 errors, 0 unconnected, schematic parity clean), and the
+  Gerber and drill files match an independent KiCad export.
+
+### Before ordering Rev 1.04
+
+None of the mechanical changes has been tried on hardware yet.
+
+1. **The usual touch tail.** With `J4` 4.9 mm further out, it reaches only when pulled straight, with about 1 mm to
+   spare (a relaxed fold comes up about 4 mm short in the case model). Test on a Rev 1.03 board with the panel fitted: mark the tail at `J4`'s mouth, unplug it and pull it straight along
+   the board. The mark must pass the mouth by 5 mm or more.
+2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side lands about at `U7`'s lead row.
+   Either put tape over those leads at assembly, or move `U7` about 2 mm toward the right edge first.
+3. **The large-block tail** is also close to taut (about 1 ± 0.6 mm spare, estimated from photos): fit-test it, with a
+   printed model of the board if no board is at hand.
+4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
+   that it neither rests on them under tension nor creases.
+5. With the large-block panel, put tape over the unpopulated jumper pads `R43`, `R45`, `R58`, `R66`, which lie partly
+   under its steel plate.
+6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4` (not seen for this revision).
+7. **Case:** redraw the reset pinhole and its pin guide.
+8. **Stock:** as for 1.03, `U10` is the scarce part. No firmware change is needed.
+
 ## Behaviour that differs from Rev 1.0
 
 - **Charging:** slower (about 5 h for 500 mAh, against 2.5–3 h), stops outside about 0–41 °C, and is capped at 10 h.
@@ -142,7 +189,7 @@ touch-option note names `F4`.
 - **Charging window:** guaranteed only from +1.6 to +37.7 °C at `TH1` (nominal −1.1 to +40.9 °C), and `TH1` reads about
   1.5–3 K warm while charging, so in a warm room or a closed case a charge can pause and resume (audit finding 2).
 
-## Readiness for an order (2026-11-04)
+## Readiness for an order of Rev 1.03 (2026-11-04)
 
 The design is well checked. Every change passed the design-rule check with 0 errors, the schematic and board agree, and
 the netlists diff cleanly. Most changes are protective: they close the gap that both field failures fell into, faults

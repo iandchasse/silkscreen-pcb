@@ -1,0 +1,402 @@
+(footprint "SW_Push_1P1T_NO_Horizontal_Alps_SKRTLAE010_FG"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "ALPS SKRTLAE010 side push switch, 4.5 x 3.55 mm SMD (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf). Copy of KiCad SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010 with the two mounting tabs numbered 1 (GND here, like MJTP1117_FG) and the datasheet no-copper area under the switch as a keepout. 3D model: a project-made block from the outline dimensions, not ALPS's STEP.")
+	(tags "push horizontal SPST 1P1T")
+	(property "Reference" "REF**"
+		(at 0 -2.7 180)
+		(layer "F.SilkS")
+		(uuid "f416a65e-0de8-47bd-ab8f-ccb6dece4ebf")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(at 0 2.9 0)
+		(layer "F.Fab")
+		(uuid "0c6c391c-e3b3-47bf-9b9c-99cf8b242c66")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "971b6c2d-688a-4b48-8f85-641eda5c7a8d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acb43b0e-2118-4cde-b2a2-eed7e68c3903")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.4 -1.5)
+		(end -2.4 -0.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "953acd32-5eff-450d-8018-f176ad8649e7")
+	)
+	(fp_line
+		(start -1.8 -1.5)
+		(end -2.4 -1.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "21669eb2-5010-4843-96f6-c5e5c13d986c")
+	)
+	(fp_line
+		(start -1 1.3)
+		(end 1 1.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dfa23fe9-50f7-4a82-a517-fa9b6dcd5313")
+	)
+	(fp_line
+		(start 1.8 -1.5)
+		(end 2.4 -1.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b4b97388-3f2f-4c44-b59a-771d6ff61c1d")
+	)
+	(fp_line
+		(start 2.4 -1.5)
+		(end 2.4 -0.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "39b81121-329b-4b7e-b59e-888608cac025")
+	)
+	(fp_line
+		(start -1 0.3)
+		(end -1 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "6d209a4a-6d6a-4ef9-befb-98df976c6e57")
+	)
+	(fp_line
+		(start -1 1.5)
+		(end -0.5 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "6afb68ab-cac0-47a5-a50b-eace5d06f057")
+	)
+	(fp_line
+		(start -1 1.5)
+		(end 1 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "aceb52fb-0a7c-4404-bc91-e2b877b24ac1")
+	)
+	(fp_line
+		(start -0.5 1.5)
+		(end 0 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "0039058d-5b5a-4a15-a384-57986ace403a")
+	)
+	(fp_line
+		(start 0 1.5)
+		(end 0.5 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "358c1efb-19a5-4914-9a12-b5d497e40e76")
+	)
+	(fp_line
+		(start 0.5 1.5)
+		(end 1 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "6caee2d1-1495-4827-b2b9-89bc05f4e9b9")
+	)
+	(fp_line
+		(start 1 0.3)
+		(end -1 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "2cef9696-7a8b-46dc-b429-54101c061d2d")
+	)
+	(fp_line
+		(start 1 1.5)
+		(end 1 0.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "56e37d18-b619-4fec-ab47-e88d0410cddf")
+	)
+	(fp_line
+		(start -2.83 -2.05)
+		(end -2.83 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "665f8816-8c17-4155-aea4-e9a9e85760fb")
+	)
+	(fp_line
+		(start -2.83 -2.05)
+		(end 2.83 -2.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "86cf8de6-909d-4281-ae49-6fdc5d43835c")
+	)
+	(fp_line
+		(start -2.83 2.3)
+		(end 2.83 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b2aefa48-33f4-45ee-b345-0ff9671f13e4")
+	)
+	(fp_line
+		(start 2.83 -2.05)
+		(end 2.83 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "becdc0ca-4774-4b78-abbc-b2dee1fa3326")
+	)
+	(fp_line
+		(start -2.25 -1.35)
+		(end -2.25 1.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "598440fe-1b71-4219-b307-448560d52812")
+	)
+	(fp_line
+		(start -2.25 -1.35)
+		(end 2.25 -1.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fca659ac-aafd-4cf9-ac6e-bc8af38974c4")
+	)
+	(fp_line
+		(start -2.25 1.21)
+		(end 2.25 1.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "747c4e82-72b1-4c4a-89a2-35145d941af0")
+	)
+	(fp_line
+		(start -1 2.04)
+		(end -1 1.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "20cb0890-86fe-4820-9511-0982176e7431")
+	)
+	(fp_line
+		(start -1 2.04)
+		(end 1 2.04)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4aecd040-e430-45f1-9d85-4407460e2ac7")
+	)
+	(fp_line
+		(start 1 2.04)
+		(end 1 1.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d2f97e6a-52aa-49e4-9a36-129abccc3d7b")
+	)
+	(fp_line
+		(start 2.25 -1.35)
+		(end 2.25 1.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e7972b21-71e1-495e-bac3-e3c7eb8db7ac")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "239591ea-3f3e-421a-81e9-df461845ecdf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -2.125 0)
+		(size 0.9 0.9)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(uuid "a9251dca-cb37-4408-ac7b-487b90021dcc")
+	)
+	(pad "" np_thru_hole circle
+		(at 2.125 0)
+		(size 0.9 0.9)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(uuid "8085a55f-c175-47b5-90db-df0ba826287e")
+	)
+	(pad "1" smd roundrect
+		(at -1.85 1.05)
+		(size 1.3 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "158bac92-ecea-4026-a917-92546c04c51f")
+	)
+	(pad "1" smd roundrect
+		(at -1.225 -0.9)
+		(size 0.75 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "635416c1-ade3-459f-9781-d65f946e0e7a")
+	)
+	(pad "1" smd roundrect
+		(at 1.225 -0.9)
+		(size 0.75 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "134c8964-706b-4b81-8412-f4857cfed353")
+	)
+	(pad "1" smd roundrect
+		(at 1.85 1.05)
+		(size 1.3 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7661c67b-fb8c-43d8-9210-68474ac0ebd4")
+	)
+	(pad "2" smd roundrect
+		(at 0 -0.9)
+		(size 0.6 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "0b41627d-54a4-4786-9b35-37fe247f0822")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(uuid "726b3232-a411-4626-9531-3a51ea94ed45")
+		(name "SKRT no-copper area")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -1 0.3) (xy 1 0.3) (xy 1 1.5) (xy -1 1.5)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/KiCad/9.0/3rdparty/Alps_SKRT.3dshapes/SKRTLAE010_block.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

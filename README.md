@@ -103,13 +103,19 @@ you need depends on the case you use, and no case is supplied here. See
 > charger, an ordinary USB-A charger or a PC port rather than a fast-charge USB-A brick on a short,
 > thick cable ([HARDWARE.md §3.1](docs/HARDWARE.md#31-usb-c-input--protection)), check `J6`'s pins
 > with a meter ([§11](docs/HARDWARE.md#11-expansion-header)), and add two wires after a cut (see
-> [below](#cutting-the-board-down-for-a-smaller-display)). The files in `production/` are Rev 1.03:
-> they add `R84`, ground vias, a 12-pad SMD USB-C socket in place of the through-hole one and a
-> charge-enable gate fed from `USB_VBUS` (all from Rev 1.02) and, new in 1.03, a TI BQ21040 charger
-> with a temperature sensor in place of the TP4056, resettable fuses on the frontlight, touch,
-> e-paper and `J6` pin 7 supplies (`F3` to `F6`), and a current-sense pair for the cell protection
-> (`R85`/`R86`). They have not been built yet. (Files labelled Rev 1.01 and Rev 1.02 were published
-> on 2026-10-01 and 2026-10-23 and never ordered; Rev 1.03 replaces them.)
+> [below](#cutting-the-board-down-for-a-smaller-display)).
+>
+> **The files in `production/` on this branch are a Rev 1.04 candidate:** Rev 1.03 with the touch
+> connector moved, a wider display-flex slot, a surface-mount reset switch and a smaller power LED.
+> It has not been ordered, built or fit-tested; read
+> [the checks to pass first](docs/CHANGELOG.md#before-ordering-rev-104). Rev 1.03 (branch
+> [`1.03`](https://github.com/iandchasse/silkscreen-pcb/tree/1.03)) is the ordered revision. Both add,
+> over the older files, `R84`, ground vias, a 12-pad SMD USB-C socket in place of the through-hole
+> one and a charge-enable gate fed from `USB_VBUS` (all from Rev 1.02) and, from 1.03, a TI BQ21040
+> charger with a temperature sensor in place of the TP4056, resettable fuses on the frontlight,
+> touch, e-paper and `J6` pin 7 supplies (`F3` to `F6`), and a current-sense pair for the cell
+> protection (`R85`/`R86`). (Files labelled Rev 1.01 and Rev 1.02 were published on 2026-10-01 and
+> 2026-10-23 and never ordered; Rev 1.03 replaced them.)
 >
 > Your screen panel and battery are not part of the board order: see
 > [What you need besides the board](#what-you-need-besides-the-board). You can start on an
@@ -155,7 +161,7 @@ you need is in the `production/` folder. You upload exactly three files:
 
 | Upload this | What it is | Where it goes |
 |---|---|---|
-| `production/Silkscreen_Reader_PCB_1.03.zip` | the **Gerber** files: the board itself, meaning copper layers, outline and hole positions | the *Add Gerber file* box |
+| `production/Silkscreen_Reader_PCB_1.04.zip` | the **Gerber** files: the board itself, meaning copper layers, outline and hole positions | the *Add Gerber file* box |
 | `production/jlc_bom.csv` | the **BOM** (bill of materials): the shopping list of parts | the *Add BOM file* box |
 | `production/positions.csv` | the **CPL** (also called the centroid or pick-and-place file): where each part sits and which way it faces | the *Add CPL file* box |
 
@@ -165,7 +171,7 @@ Do not mix one of them with an older copy of another.
 ### Step 2: order the bare board
 
 1. Sign in at [jlcpcb.com](https://jlcpcb.com), click **Order now**, then **Add Gerber file** and
-   choose `Silkscreen_Reader_PCB_1.03.zip`.
+   choose `Silkscreen_Reader_PCB_1.04.zip`.
 2. The viewer draws the board. Confirm it says **2 layers** and about **60 × 111 mm**. If it does
    not, you uploaded the wrong file.
 3. Set **PCB Qty = 5**, **Thickness = 1.6 mm**, **Outer Copper Weight = 1 oz**. For **Surface Finish**,
@@ -283,7 +289,8 @@ The parts below are the ones most often turned or offset in JLCPCB's preview; ch
 
 | Part | What to check |
 |---|---|
-| `D2` | The USB power LED. **Pad 1, the end next to `R59`, is the cathode.** JLCPCB's part numbers the anode as pin 1, so if the preview shows a pin-1 dot on `D2`, it belongs at the other end (`USB_VBUS`). The placement file already turns the part to suit: don't rotate it to put the dot on pad 1. |
+| `D2` | The USB power LED, an 0603 since Rev 1.04. **Pad 1, the end next to `R59`, is the cathode.** The placement file carries no offset for it; rotate it only if the preview shows the cathode at the other end. |
+| `SW11` | The reset switch, a surface-mount side-push part since Rev 1.04. Its stem should point at the right board edge, with both pegs in their holes. |
 | `U2`, `U5`, `D8`, `U11` | Small 3 to 8 pin chips (`U11` is the BQ21040 charger). Check their rotation. |
 | `U14` | The clock chip: eight small pads in two rows of four. JLCPCB's library draws this part at 90° to KiCad's footprint, so the placement file rotates it; check that its pads line up. |
 | `U10` | The frontlight driver, 6 pins in two rows of 3. Pin 1 (the `/LED_VIN` net, behind the fuse `F3`) is the corner at (50.24, 121.50) in the KiCad file; pin 4 (`GND`) is diagonally opposite. |
@@ -300,8 +307,8 @@ screenshot of the corrected preview**. Click **Next**.
 
 Several parts have legs that pass through the board rather than sitting on its surface. That is
 **THT** (through-hole technology), as opposed to **SMD** (surface-mount) for everything else. They
-are the battery connector `J5`, the expansion header `J6` and the ten buttons `SW1` to `SW5` and
-`SW7` to `SW11`. They are already in the files you uploaded, so this is
+are the battery connector `J5`, the expansion header `J6` and the nine buttons `SW1` to `SW5` and
+`SW7` to `SW10` (the reset switch `SW11` is surface-mount since Rev 1.04). They are already in the files you uploaded, so this is
 a choice, not extra work:
 
 - **Let the factory solder them.** JLCPCB charges a one-off hand-soldering fee plus a small amount
@@ -418,7 +425,9 @@ If you plan to flash firmware that can turn USB-Serial-JTAG off, fit `SW6` (APEM
 build the board, so that the button is there when you need download mode.
 
 `SW11` (RESET) is set back from the board edge on purpose: it is meant to be pressed through a
-pin-hole in the case with a paperclip, not by a finger.
+pin-hole in the case with a paperclip, not by a finger. On Rev 1.04 its plunger is about 1.8 mm
+behind the back face, about 0.9 mm closer to it than on earlier revisions, so a case drawn for them
+needs its pin-hole moved.
 
 ### Cutting the board down for a smaller display
 
@@ -435,7 +444,7 @@ choose to modify one:
 - **Seal the cut edge before you reconnect the battery.** The cut leaves bare battery-positive
   (`P+`) and 3V3 copper at the new edge. `P+` is the 0.4 mm front-copper trace about 3 mm from the
   cut's left end, viewed from the front; 3V3 is a 0.25 mm back-copper trace about 3 mm from its
-  right end. `P+`'s fuse, `F2`, goes with the cut-off part. In the Rev 1.03 files the ground pour is
+  right end. `P+`'s fuse, `F2`, goes with the cut-off part. From Rev 1.03 on, the ground pour is
   kept about 1 mm away from both traces at the cut, on both layers; boards made from older files
   have ground pour only 0.2 mm from them. Either way, a burr or smeared copper that bridges `P+` to
   the ground pour shorts the cell, with only the battery protector to stop it.
@@ -501,7 +510,9 @@ is yours to design or to take from someone else's.
 What you need in order to design around it:
 
 - A 3D model of the board is provided as a STEP file:
-  [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step).
+  [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step). On this branch it
+  has not been re-exported and still shows Rev 1.03; see
+  [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-03-candidate).
 - Board outline **60.05 × 111.30 mm**, **1.6 mm** thick.
 - **Six M2 mounting holes** (`H1` to `H6`). Use screws with heads of **4 mm or less and no metal
   washers**. Tracks run close to the holes under the solder mask.
@@ -538,7 +549,7 @@ Connection and GPIO reference: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
 
 | Word | What it means |
 |---|---|
-| **Gerber** | The standard file format for a bare circuit board: one file per copper, mask and silkscreen layer, plus the drill holes. Here they are zipped together in `production/Silkscreen_Reader_PCB_1.03.zip`. |
+| **Gerber** | The standard file format for a bare circuit board: one file per copper, mask and silkscreen layer, plus the drill holes. Here they are zipped together in `production/Silkscreen_Reader_PCB_1.04.zip`. |
 | **BOM** | Bill of materials: the list of every part on the board and how many of each. |
 | **CPL / centroid / pick-and-place** | Three names for the same file: where each part sits on the board, which side it is on, and which way it faces. Here, `production/positions.csv`. |
 | **PCBA** | Printed circuit board assembly: the service where the factory buys the parts and solders them on, rather than shipping a bare board. |
@@ -602,6 +613,9 @@ are listed in [docs/NEXT_REVISION.md](docs/NEXT_REVISION.md).
 
 ### Plots and renders
 
+The renders (here and at the top of this page), the schematic and layout PDFs and the block crops
+on this branch have not been regenerated yet and still show Rev 1.03.
+
 ![Silkscreen full schematic](docs/images/full-capture.png)
 
 **[Schematic PDF](docs/silkscreen_pcb_schematic.pdf)** (single A2 sheet) and
@@ -644,7 +658,7 @@ formats may not reopen in KiCad 9.
 For JLCPCB, use the KiCad **Fabrication Toolkit** plugin for the placement export: it applies JLC's
 part-rotation database and reads the `LCSC` field from the footprints (set by
 `fabrication/apply_part_fields.py`, see [fabrication/README.md](fabrication/README.md)).
-`U2`, `U5`, `D2`, `D8`, `J4`, `J7`, `U4` and `J1` also carry `FT Rotation Offset` or
+`U2`, `U5`, `D8`, `J4`, `J7`, `U4`, `J1` and `U14` also carry `FT Rotation Offset` or
 `FT Position Offset` fields, on both the schematic symbols and the footprints, for corrections the
 Toolkit does not make on its own, so every Toolkit run writes their corrected rows.
 **Regenerate the whole Toolkit set after every schematic or PCB save.** A stale `positions.csv`

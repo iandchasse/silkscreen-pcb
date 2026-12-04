@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "Silkscreen Reader PCB")
-		(date "2026-11-04")
-		(rev "1.03")
+		(date "2026-12-03")
+		(rev "1.04")
 		(company "idc LLC")
 		(comment 1 "Open-hardware e-reader base board")
 		(comment 2 "Licensed under CERN-OHL-S-2.0")
@@ -23105,7 +23105,7 @@
 				)
 			)
 		)
-		(property "Value" "2k"
+		(property "Value" "4.7k"
 			(at 97.79 99.06 0)
 			(effects
 				(font
@@ -23140,7 +23140,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0603FR-072KL"
+		(property "MPN" "RC0603FR-074K7L"
 			(at 101.6 97.79 0)
 			(effects
 				(font
@@ -23158,7 +23158,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22975"
+		(property "LCSC" "C23162"
 			(at 101.6 97.79 0)
 			(effects
 				(font
@@ -24674,7 +24674,7 @@
 				)
 			)
 		)
-		(property "Footprint" "mjtp1117:MJTP1117_FG"
+		(property "Footprint" "alps_skrt:SW_Push_1P1T_NO_Horizontal_Alps_SKRTLAE010_FG"
 			(at 130.81 373.38 0)
 			(effects
 				(font
@@ -24683,7 +24683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf"
 			(at 130.81 373.38 0)
 			(effects
 				(font
@@ -24692,7 +24692,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Side push tact switch, ALPS SKRT 4.5 x 3.55 mm SMD (reset)"
 			(at 130.81 378.46 0)
 			(effects
 				(font
@@ -24701,7 +24701,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MJTP1117"
+		(property "MPN" "SKRTLAE010"
 			(at 130.81 378.46 0)
 			(effects
 				(font
@@ -24710,7 +24710,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "APEM"
+		(property "Manufacturer" "ALPS Alpine"
 			(at 130.81 378.46 0)
 			(effects
 				(font
@@ -24719,7 +24719,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C557598"
+		(property "LCSC" "C110293"
 			(at 130.81 378.46 0)
 			(effects
 				(font
@@ -32934,7 +32934,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
+		(property "Footprint" "led_0603_h06:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder_H0.6mm"
 			(at 101.6 87.63 0)
 			(effects
 				(font
@@ -32970,7 +32970,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LTST-C150KRKT"
+		(property "MPN" "LTST-C191KRKT"
 			(at 101.6 87.63 0)
 			(effects
 				(font
@@ -32988,16 +32988,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C28310439"
-			(at 101.6 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "FT Rotation Offset" "180"
+		(property "LCSC" "C2286"
 			(at 101.6 87.63 0)
 			(effects
 				(font

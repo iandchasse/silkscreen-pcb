@@ -30,7 +30,9 @@ and **SamacSys / Component Search Engine**.
 | TSD05CDYFR | CR1–CR3 (symbol only; CR1 is SMF6.5CA and CR2/CR3 use standard SOD-323 footprints) | symbol | SnapEDA | https://www.snapeda.com/search/?q=TSD05CDYFR |
 | FS8205A | Q1 | symbol | Ultra Librarian | https://app.ultralibrarian.com/search?queryText=FS8205A |
 | TPS923610DRLR | U10 | symbol; footprints (unused since Rev 1.03, see the notes) | Ultra Librarian | https://app.ultralibrarian.com/search?queryText=TPS923610DRLR |
-| MJTP1117 | SW1–SW5, SW7–SW11 (footprint) | footprint; the project-made variant `MJTP1117_FG` (see the notes) | SamacSys / Component Search Engine | https://componentsearchengine.com/search?term=MJTP1117 |
+| MJTP1117 | SW1–SW5, SW7–SW10 (footprint) | footprint; the project-made variant `MJTP1117_FG` (see the notes) | SamacSys / Component Search Engine | https://componentsearchengine.com/search?term=MJTP1117 |
+| SKRTLAE010 | SW11 | footprint (project copy of KiCad's), 3D model (project-made) | KiCad's stock `Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010` (KiCad libraries, CC-BY-SA-4.0 with the library exception) | n/a, see the notes |
+| 0603 LED, 0.6 mm | D2 | footprint (project copy of KiCad's), 3D model (project-made) | KiCad's stock `LED_SMD:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder` (same licence) | n/a, see the notes |
 | RV-8263-C7 | U14 | symbol (project-made) | derived from KiCad's stock `Timer_RTC:RV-3028-C7` symbol (KiCad libraries, CC-BY-SA-4.0 with the library exception), pins renamed for the RV-8263-C7; the footprint is KiCad-standard `Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm` | n/a — edit `KiCad/9.0/3rdparty/RV-8263-C7/RV-8263-C7.kicad_sym` |
 | microSD push-push (unified) | J7 | footprint (project-built), 3D model | GCT MEM2075 pad geometry + SHOU HAN TF PUSH DXF + FastEDA 3D (via Protoflow) | see note below |
 
@@ -55,6 +57,11 @@ Notes:
   Librarian symbol is still used; the project added the new footprint's name to its `ki_fp_filters` property.
 - `MJTP1117_FG` (`Mjtp1117/MJTP1117_FG.kicad_mod`, Rev 1.03) is a variant made for this project: the SamacSys `MJTP1117`
   footprint with pad 3 (the mounting hole beside the GND pad) numbered 1, so the switch's metal cover is tied to GND. `SW1`–`SW5`,
-  `SW8`, `SW9` and `SW11` use it; `SW7` and `SW10` keep the plain `MJTP1117`. It is derived from the SamacSys footprint, so treat
-  it under the same terms.
+  `SW8` and `SW9` use it (`SW11` too, until Rev 1.04); `SW7` and `SW10` keep the plain `MJTP1117`. It is derived from the SamacSys
+  footprint, so treat it under the same terms.
+- `Alps_SKRT.pretty` / `Alps_SKRT.3dshapes` (Rev 1.04, `SW11`): the footprint is KiCad's SKRTLAE010 land with its two mounting
+  tabs numbered 1 (GND) and the data sheet's no-copper area added; the 3D model `SKRTLAE010_block.step` is a plain block made
+  for this project from the part's outline dimensions. ALPS's own STEP model is not shipped.
+- `LED_0603_h06.pretty` / `LED_0603_h06.3dshapes` (Rev 1.04, `D2`): KiCad's 0603 LED footprint with a project-made 0.6 mm 3D
+  model (KiCad's stock 0603 LED model is 1.1 mm tall, which would misjudge the reset-pin clearance).
 - `TPS923610DRLR`'s 3D model (`SOT563.STEP`) is the manufacturer's, added separately. The new `U10` footprint uses it too.

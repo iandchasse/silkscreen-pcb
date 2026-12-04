@@ -6,4 +6,6 @@
   (lib (name "mjtp1117")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/Mjtp1117")(options "")(descr ""))
   (lib (name "TPS923610DRLR")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/TPS923610DRLR/KiCADv6/footprints.pretty")(options "")(descr ""))
   (lib (name "microSD_dualsource")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/microSD_dualsource.pretty")(options "")(descr "Unified push-push microSD: TF PUSH + MEM2075"))
+  (lib (name "alps_skrt")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/Alps_SKRT.pretty")(options "")(descr "ALPS SKRT side-push switch (SW11)"))
+  (lib (name "led_0603_h06")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/LED_0603_h06.pretty")(options "")(descr "0603 LED with a 0.6 mm 3D model, D2"))
 )

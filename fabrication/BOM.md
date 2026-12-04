@@ -1,13 +1,13 @@
 # Silkscreen — bills of materials
 
-Two BOMs are maintained, both generated from the schematic netlist (189 references, Rev 1.03):
+Two BOMs are maintained, both generated from the schematic netlist (189 references, Rev 1.04):
 
 | BOM | Who it's for | File |
 |---|---|---|
 | **JLCPCB optimized (standard)** | anyone ordering assembled boards from JLCPCB — the cheapest *verified* parts at every position, checked against JLC's library | [`production/jlc_bom.csv`](../production/jlc_bom.csv) |
 | **Hand-build (DigiKey-style)** | building one or a few boards yourself from easily found Western-distributor parts (GCT MEM2075 microSD, APEM switches, Hirose, TI, onsemi, ADI…) | [`BOM_handbuild_digikey.csv`](BOM_handbuild_digikey.csv) |
 
-Population (all BOMs): **170 placed** (158 SMD + 12 through-hole), **11 DNP** (`TP3 TP4 TP5`, `R43 R45 R58 R66 R72 R74`,
+Population (all BOMs): **170 placed** (159 SMD + 11 through-hole), **11 DNP** (`TP3 TP4 TP5`, `R43 R45 R58 R66 R72 R74`,
 `SW6`, `U13`), 8 bare-copper refs (`H1–H6`, `TP1`, `TP2`) = 189 references (Rev 1.02: 166 + 11 + 8 = 185). The DNP set is
 flagged in both the schematic and the board, so the Fabrication Toolkit CPL agrees with the BOM. `U14` (Micro Crystal
 RV-8263-C7) is the populated, optional RTC and `U13` (DS3231MZ+TRL) is the DNP alternate: fit one RTC or none. They answer
@@ -20,8 +20,8 @@ Never fit both parts of an exclusive pair: `R73`/`R74` (joins `3V3` to GND) and,
 Regenerate the Toolkit set after any schematic/PCB change — it must contain the six cell-polarity detector parts
 (`Q2 Q9 R79 R80 R81 R82`; `Q2` and `R82` act on the charger's `TS` pin since Rev 1.03). The schematic and PCB carry `MPN`, `Manufacturer` and
 `LCSC` fields (written by `apply_part_fields.py` from [`part_fields.csv`](part_fields.csv), the source of truth for
-part numbers), and the Toolkit's `production/bom.csv` is exported from them. JLC's automatic matching can put a
-reverse-mount LED on `D2`, so check the placement preview.
+part numbers), and the Toolkit's `production/bom.csv` is exported from them. Check `D2` and the new `SW11` in
+JLC's placement preview: JLC's automatic matching can put a reverse-mount LED on `D2` if it matches by value.
 
 ## Part choices and why
 
@@ -45,6 +45,8 @@ slightly dearer Basic part is often cheaper overall. The table lists the cost sw
 | `F2` | Littelfuse 0805L075WR `C151146`, 1.7k stock, $0.146 @1 (used until 2026-11-12) | **Brightking SMD0805B075TF `C269105`**, 65k stock, $0.027 @1 | JLC lists the same 0.75 A hold / 1.5 A trip / 6 V / 40 A / 200 ms ratings, as with `F1`: **−$0.24 / −$0.18 / −$0.14 / −$0.10 per board at 5 / 10 / 30 / 100 boards** (2026-11-12 prices). Hand builds keep the Littelfuse part |
 | `C38` | Yageo CC0603KRX7R9BB224 `C107083`, 50 V, Extended (used until 2026-11-12) | **Samsung CL10B224KA8NNNC `C21120`**, 25 V X7R, **Basic**, 815k stock, $0.009 @1 | `TS` self-clamps at about 2 V, so 25 V is ample, and one Extended type goes: **−$0.31 / −$0.16 / −$0.05 / −$0.02 per board** (2026-11-12 prices). Hand builds keep the Yageo part |
 | `U12` | MDD 74LVC1G04GV `C53185133`, a clone, 2.9k stock, $0.072 @1 (used until 2026-11-12) | **TI SN74LVC1G04DBVR `C7827`**, 58.7k stock, $0.065 @1 | the genuine part, cheaper and better stocked: the same pinout and rotation, and JLC has a footprint for it. TI's supply-current limit is 10 µA (HARDWARE.md §16). **−$0.02 / −$0.01 / −$0.01 / −$0.01 per board** |
+| `SW11` (reset) | `TS365ZJ` `C557598`, the right-angle through-hole switch of the other buttons (until Rev 1.04) | **ALPS `SKRTLAE010` `C110293`**, Extended, 51k stock, $0.14 @1 / $0.12 @50, surface-mount side push | not a cost swap: its plunger is about 0.9 mm closer to the board and passes over the power LED; see the `D2` row for the cost of both |
+| `D2` | YONGYUTAI YLED1206R `C28310439`, 1206, Extended (until Rev 1.04) | **KENTO KT-0603R `C2286`**, **Basic**, red 0603, 0.6 mm | small enough to sit under the reset plunger; JLC's brightness rating is higher (300 against 175 mcd at 20 mA), and `R59` rises to 4.7 kΩ (`R6`'s part, so the 2 kΩ line goes). `SW11`, `D2` and `R59` together: **+$0.20 / +$0.26 / +$0.10 / +$0.12 per board at 5 / 10 / 30 / 100 boards** in parts and fees (2026-12-03 prices), less about $0.06 of assembly labor for the four through-hole joints that go |
 | `CR2 CR3` | SD05C TECH PUBLIC `C907858`, 4k stock | **SD05C-01FTG DOWO `C5299440`**, 99k stock | $0.025 vs $0.035; on 3V3 and P+ (≤4.2 V) a 5.0 V standoff has real margin, and the higher capacitance (60 pF) is irrelevant on a rail |
 | `CR1` (VBUS) | SD05C-class, **5.0 V** standoff, SOD-323 | **SMF6.5CA `C19077501`** (hongjiacheng, **Preferred** — no fee, 1.75 M stock, $0.029), **SOD-123FL** | a USB-C source may legally sit at 5.5 V; "05" parts specify leakage only at 5.0 V and clones break down from 6 V. TI's TSD05C is genuinely rated ±5.5 V, but anything sold under an "05" name at LCSC is a 5.0 V part — prime and clone disagree on exactly the spec that matters. **SMFxx is a standardized ladder where the name is the spec**: every SMF6.5CA, official (Littelfuse) or clone, is 6.5 V standoff, V_BR 7.22–7.98 V, ≤11.2 V clamp @ 17.9 A (10/1000 µs), 200 W, bidirectional. 1 V of real margin over 5.5 V, clamp as low as TSD05C's, 40 JLC listings / 2.9 M pcs. **CR1's footprint is `Diode_SMD:D_SMF`** (4.2 × 2.2 mm courtyard) |
 | `C9 C11 C13–C17` | Samsung CL21A475KBQNNNE `C98192` (1 µF `C28323` for `C9`) | **Samwha CS2012X5R475K500NRE `C513770`** | 4.7 µF **50 V** X5R 0805 from a reputable maker, $0.045 vs $0.077, 209k stock; `C9` is on this line too (see "C9: 4.7 µF" below) |
@@ -67,6 +69,8 @@ promptly or consign), A2541HWR-2x6P `C5333437` (392), RV-8263-C7 `C5137460` (1,0
 BQ21040DBVR `C202311` (2,576), PESD2IVN-UX `C42370512` (2,918), SLW5040S470MST `C206267` (3,146). IRLML6346TRPBF `C67276`
 was on this list for Rev 1.02 and now has 33k. If the RV-8263-C7 runs short, the DS3231MZ+TRL `C107410` (7.5k) fits `U13`.
 `F2`'s Littelfuse code `C151146` (1,793) left the list with the 2026-11-12 swap to Brightking `C269105` (65k).
+On 2026-12-03 JLC listed 66 `U10` (59 more on pre-sale) and 242 `J6` headers (60 on pre-sale): check both before a batch.
+Rev 1.04's `SW11` (`C110293`, 51k) and `D2` (`C2286`, Basic, millions) are well stocked.
 
 **BOM audit of 2026-11-12; its three swaps were applied the same day** ([docs/audit-2026-11-12/BOM_AUDIT.md](../docs/audit-2026-11-12/BOM_AUDIT.md);
 [REV_1_03_STATUS.md §20.3](../docs/REV_1_03_STATUS.md#203-to-do-agreed-and-done-2026-11-12) records the steps and checks).
@@ -77,7 +81,8 @@ All three are same-footprint, and none needs a rotation change:
 - `U12` → TI SN74LVC1G04DBVR `C7827` (the genuine part, 58.7k in stock; JLC has a footprint for it).
 
 Together they take $0.56 / $0.35 / $0.20 / $0.12 off each board at 5 / 10 / 30 / 100 boards. The audit also checks every
-diode's orientation against its JLC part (all correct; `D2` depends on its `FT Rotation Offset`) and lists the stock on
+diode's orientation against its JLC part (all correct then; Rev 1.04's `D2` is a different part, checked the same way on
+2026-12-03, and needs no `FT Rotation Offset`) and lists the stock on
 2026-11-12: `U10` had 77, and its documented fallback TPS923611 only 46.
 
 **If TPS923610 is out of stock:** JLC had 80 on 2026-11-05 and says restocking is unpredictable. For a frontlight build: (1) pre-order it through JLC
@@ -129,7 +134,6 @@ Korean Hroparts `TYPE-C-31-M-12` `C165948`, about $0.13–0.19; LCSC prices, 202
 through-hole GCT and are machine-placed instead of hand-soldered by the factory (about $0.33/board of through-hole
 labor for 20 joints); see `docs/audit-2026-10-15/J1_USB_C_OPTIONS.md`. (An earlier version of this note named HDGC
 1.0-B-16P `C2915479` as a $0.10 THT USB-C; that part is a 1 mm FFC connector, not a USB-C receptacle.)
-**Savings that still need a footprint change:** a Basic red 0805 LED (NationStar `C84256`, $0.013) if `D2` becomes 0805.
 
 ### C9: 4.7 µF
 
@@ -157,38 +161,40 @@ estimate is ~75 µs with 1 µF and ~350 µs with 4.7 µF, almost certainly imper
 JLC part prices at each order size (≈3 % + 4 pcs attrition on SMD parts, as JLC applies), plus the Extended
 loading fee.
 
-| Per board, parts + fees | 5 boards | 10 | 30 | 100 |
+| Per board, parts + fees (Rev 1.04) | 5 boards | 10 | 30 | 100 |
 |---|--:|--:|--:|--:|
-| a brand-conservative BOM (31 Extended types) | $33.15 | $23.22 | $15.60 | $11.73 |
-| **`jlc_bom.csv` (28 Extended types)** | **$30.28** | **$21.17** | **$14.08** | **$10.59** |
-| …if JLC's fee is $3.00 instead of $1.50 | $38.68 | $25.37 | $15.48 | $11.01 |
+| a brand-conservative BOM (31 Extended types) | $33.35 | $23.48 | $15.70 | $11.85 |
+| **`jlc_bom.csv` (28 Extended types)** | **$30.48** | **$21.43** | **$14.18** | **$10.71** |
+| …if JLC's fee is $3.00 instead of $1.50 | $38.88 | $25.63 | $15.58 | $11.13 |
+
+*Rev 1.04 (2026-12-03): each figure is the Rev 1.03 figure plus the change from Rev 1.04's `SW11`, `D2` and `R59` at JLC prices read that day (+$0.20 / +$0.26 / +$0.10 / +$0.12 a board; the Extended count is unchanged, since the Extended 1206 LED goes and the Extended reset switch comes). The rest of this note describes the Rev 1.03 figures (30.28 / 21.17 / 14.08 / 10.59 for `jlc_bom.csv`).*
 
 *Re-run 2026-11-05 on the current `jlc_bom.csv` (170 placed references, 70 part numbers) with JLC's library prices fetched that day, so the clock is the Micro Crystal `U14` ($1.29 / $1.13 a piece at 10 / 30 boards), the charger is the BQ21040 and `J1` is the SMD Shou Han `C2765186` ($0.15 / $0.11 / $0.09 / $0.08 a board at 5 / 10 / 30 / 100 boards). Every SMD line is bought with 3 % + 4 pieces of spares, through-hole parts exactly; Extended parts pay $1.50 per type, Basic and Preferred (`C19077501`, `C19077543`, `C22810`, `C7420339`) pay nothing. The brand-conservative row is the same BOM with the swaps in the table above put back (`J1`, `Q3 Q7 Q8`, `D3`–`D6`, `F1`, `F2`, `CR1`–`CR3`, `C9`, `C11`, `C13`–`C17`, `C38`, `L1`, `L2`; `CR1` costed as the SD05C `C907858`, and `D4`–`D6` as `C64885`, which JLC now lists as Preferred and which therefore adds no Extended type); `U12` is TI's part in both rows. Adjusted on 2026-11-12 for that day's three swaps (`C38` → Samsung `C21120`, Basic; `F2` → Brightking `C269105`; `U12` → TI `C7827`): each row is its 2026-11-05 figure less those lines' saving at 2026-11-12 prices, $0.56 / $0.35 / $0.20 / $0.12 a board at a $1.50 fee and $0.86 / $0.50 / $0.25 / $0.14 at $3.00. The brand-conservative row keeps the Yageo `C38` and the Littelfuse `F2`, so it only gains TI's cheaper `U12`, about a cent. These are estimates: JLC may buy a different number of spares, and prices and stock move. A real quote for five boards with two assembled was $223.95 before shipping (see the root README).*
 
-**Against the Rev 1.02 table** (2026-10-23: $32.48 / $23.03 / $15.58 / $11.94, 25 Extended types, 166 references): the Extended count rises by four, to 29. New: the BQ21040, the NTC, the PTC and the 0.22 µF `C38`. The TP4056 was Preferred and paid no fee, and the RTC swap trades one Extended type for another. Priced on the same day, the charger block (`U11`, `TH1`, `C38`, `R71` out) adds $1.42 / $0.82 / $0.44 / $0.27 a board at 5 / 10 / 30 / 100 boards, the four fuses add $0.59 / $0.41 / $0.25 / $0.19, the sense pair and `C34` net about nothing, and the RTC swap takes off $3.22 / $2.41 / $1.81 / $1.54. Fitting `U13` (DS3231MZ+TRL) instead of `U14` gives $34.06 / $23.93 / $16.09 / $12.26 a board; no RTC at all gives $27.97 / $19.44 / $12.91 / $9.67. Part-price drift since 10-23 is $0.15–$0.43 of the difference: the Rev 1.02 files priced today come to $32.05 / $22.70 / $15.40 / $11.79. All of these figures predate the 2026-11-12 swaps, which take $0.56 / $0.35 / $0.20 / $0.12 off each: `C38` became a Basic part (28 Extended types), and `F2` and `U12` moved to cheaper, better-stocked codes.
+**Rev 1.03 against the Rev 1.02 table** (2026-10-23: $32.48 / $23.03 / $15.58 / $11.94, 25 Extended types, 166 references): the Extended count rises by four, to 29. New: the BQ21040, the NTC, the PTC and the 0.22 µF `C38`. The TP4056 was Preferred and paid no fee, and the RTC swap trades one Extended type for another. Priced on the same day, the charger block (`U11`, `TH1`, `C38`, `R71` out) adds $1.42 / $0.82 / $0.44 / $0.27 a board at 5 / 10 / 30 / 100 boards, the four fuses add $0.59 / $0.41 / $0.25 / $0.19, the sense pair and `C34` net about nothing, and the RTC swap takes off $3.22 / $2.41 / $1.81 / $1.54. Fitting `U13` (DS3231MZ+TRL) instead of `U14` gives $34.06 / $23.93 / $16.09 / $12.26 a board; no RTC at all gives $27.97 / $19.44 / $12.91 / $9.67. Part-price drift since 10-23 is $0.15–$0.43 of the difference: the Rev 1.02 files priced today come to $32.05 / $22.70 / $15.40 / $11.79. All of these figures predate the 2026-11-12 swaps, which take $0.56 / $0.35 / $0.20 / $0.12 off each: `C38` became a Basic part (28 Extended types), and `F2` and `U12` moved to cheaper, better-stocked codes.
 
-Where the money goes at 30 boards (optimized, $14.08/board): ESP32-S3-WROOM-1-N16R8 $4.89 · RV-8263-C7 $1.32 ·
-TPS923610 $0.63 · three Samsung 22 µF `C45783` $0.59 · ten TS365ZJ switches $0.51 · BQ21040 $0.48 · TPS2116 $0.29 ·
-Hirose FH34SRJ-24S $0.29 · USB-C receptacle $0.09 · fees $1.40 · everything else ≈ $3.6. Consigning the module and the RTC removes $6.31 (the two lines and their fees).
+Where the money goes at 30 boards (optimized, $14.18/board): ESP32-S3-WROOM-1-N16R8 $4.89 · RV-8263-C7 $1.32 ·
+TPS923610 $0.63 · three Samsung 22 µF `C45783` $0.59 · BQ21040 $0.48 · nine TS365ZJ switches $0.47 · TPS2116 $0.29 ·
+Hirose FH34SRJ-24S $0.29 · SKRTLAE010 $0.17 · USB-C receptacle $0.09 · fees $1.40 · everything else ≈ $3.6. Consigning the module and the RTC removes $6.31 (the two lines and their fees).
 
 **PCB + assembly** is not in those files: a 30-board order came to about $624 total against about $338 of parts, i.e.
 ≈ **$9.5/board** for PCB, SMT, hand-soldered THT and setup at that quantity (roughly $15–20/board at 5 boards,
-where the fixed setup dominates). That quote predates the SMD `J1`, which takes about $0.33 of factory hand-soldering (20 joints) out of each board, and Rev 1.03's four extra placements; it has not been re-quoted. All-in at 30 boards ≈ **$24/board**.
+where the fixed setup dominates). That quote predates the SMD `J1`, which takes about $0.33 of factory hand-soldering (20 joints) out of each board, Rev 1.03's four extra placements and Rev 1.04's surface-mount reset switch (four fewer through-hole joints); it has not been re-quoted. All-in at 30 boards ≈ **$24/board**.
 
-**Hand-build** (one board, DigiKey-style parts): the Rev 1.02 budget was ≈ **$66 in parts** at live DigiKey single-piece prices, mostly on two lines (the DS3231MZ+ at $13.85 and the ten MJTP1117 switches at $6.13). **Rev 1.03 has not been re-priced on DigiKey**: DigiKey blocked automated lookups on 2026-11-05. The CSV's reference prices now sum to $44.34, down from $56.64. The DS3231MZ+ line (`U13`, now the DNP alternate) is out and the RV-8263-C7 (`U14`, $1.58 at LCSC) is in; the new lines (BQ21040DBVR, `TH1`, `F3`–`F6`, `R85`/`R86`, `C38`) are priced from LCSC, so DigiKey's prices for them will be higher. Taking the same $12.30 off the Rev 1.02 budget gives about **$54 in parts plus DigiKey's premium on those new lines** — before the
+**Hand-build** (one board, DigiKey-style parts): the Rev 1.02 budget was ≈ **$66 in parts** at live DigiKey single-piece prices, mostly on two lines (the DS3231MZ+ at $13.85 and the ten MJTP1117 switches at $6.13). **Rev 1.03 and 1.04 have not been re-priced on DigiKey**: DigiKey blocked automated lookups on 2026-11-05. The CSV's reference prices now sum to $44.37 ($44.34 for Rev 1.03), down from $56.64. The DS3231MZ+ line (`U13`, now the DNP alternate) is out and the RV-8263-C7 (`U14`, $1.58 at LCSC) is in; the new lines (BQ21040DBVR, `TH1`, `F3`–`F6`, `R85`/`R86`, `C38`, and Rev 1.04's `SW11`) are priced from LCSC, so DigiKey's prices for them will be higher. Taking the same $12.30 off the Rev 1.02 budget gives about **$54 in parts plus DigiKey's premium on those new lines** — before the
 PCB (≈$5–10 each at qty 5) and your time. DW01A is LCSC-only and cheap enough to order alongside (`U11`, the BQ21040DBVR, is now a TI catalogue part; the CSV links a DigiKey search for it and for each new line);
 **`Q1` FS8205A is DigiKey-findable**: Fortune Semiconductor's own "FS8205A" is
 TSSOP-8 only (every datasheet revision, 2009–2016; their SOT-23-6 dual-FET part is "FS8205," no A), but
 **EVVOSEMI's SOT-23-6 "FS8205A" (DigiKey PN `26220994`) is a real part**, pin-compatible with this footprint —
 use that as the hand-build source. TECH PUBLIC's SOT-23-6 FS8205A
 (LCSC `C2830320`) is the JLC-build source. Everything else is a stock DigiKey/Mouser line, except possibly the fuses `F3`–`F6` (DigiKey stock of the 0603 MF-FSMF010X-2 is unconfirmed). Roughly four
-times the JLC per-board parts cost at 30 boards ($14.08), which is the expected premium for building singles.
+times the JLC per-board parts cost at 30 boards ($14.18), which is the expected premium for building singles.
 
 ## Other cost and sourcing choices
 
-Three further choices are in the BOM for cost, against a brand-conservative alternative: the TS365ZJ switches (−$1.17/board), the TF PUSH microSD socket (−$1.23/board) and the SD05C TVS parts on `CR2`/`CR3` (−$0.35/board).
+Three further choices are in the BOM for cost, against a brand-conservative alternative: the TS365ZJ switches (about −$1.05/board for nine), the TF PUSH microSD socket (−$1.23/board) and the SD05C TVS parts on `CR2`/`CR3` (−$0.35/board).
 
-- **`D2`:** a $0.009 LED (`C2827254`) is a *reverse-mount* part that needs a board cutout, and JLC flags it. `D2` is the YLED1206R (`C28310439`), standard top-emitting.
+- **`D2`:** the KENTO KT-0603R (`C2286`, Basic) is a standard top-emitting red 0603, 0.6 mm tall. Avoid `C2827254`, a *reverse-mount* LED that needs a board cutout. Rev 1.03 used the 1206 YLED1206R (`C28310439`).
 - **`R37`:** no Basic 15 Ω 0603 exists, but the 15 Ω UNI-ROYAL is *Preferred* (no fee), so `R37` costs nothing extra. The Basic 2.2 Ω 0603 is `C22939` (UNI-ROYAL 0603WAF220KT5E, ±1 %, ±400 ppm/°C), used for `R14`.
 
 ## Placed parts (optimized BOM)
@@ -221,7 +227,7 @@ Three further choices are in the BOM for cost, against a brand-conservative alte
 | Qty | Refs | Value | JLC/LCSC | MPN / manufacturer | Notes |
 |--:|---|---|---|---|---|
 | 3 | D4 D5 D6 | B5819W | `C8598` | Jiangsu Changjing B5819W SL, 40 V Schottky (Basic) | EPD charge-pump rectifiers |
-| 1 | D2 | LED | `C28310439` | YONGYUTAI YLED1206R red | USB-present indicator, standard top-emitting (not the reverse-mount `C2827254`); pad 1 = cathode |
+| 1 | D2 | LED | `C2286` | Hubei KENTO KT-0603R red, 0603 (Basic) | USB-present indicator, top-emitting, 0.6 mm tall under the reset plunger; pad 1 = cathode |
 | 1 | D3 | SMAJ26A | `C19077543` | hongjiacheng SMAJ26A (Preferred) | TVS on LED_SW |
 | 1 | D8 | PESD2IVN-UX | `C42370512` | TECH PUBLIC PESD2IVN-UX | ESD on the LED returns |
 | 1 | CR1 | **SMF6.5CA** | `C19077501` | hongjiacheng SMF6.5CA (Preferred); prime part Littelfuse SMF6.5CA | VBUS TVS ahead of F1, **SOD-123FL**, bidirectional: 6.5 V standoff, V_BR 7.22–7.98 V, ≤11.2 V @ 17.9 A. Schematic and PCB carry SMF6.5CA in `Diode_SMD:D_SMF` (the symbol is the TSD05CDYFR library symbol, which is why ERC reports a footprint-filter warning) |
@@ -242,7 +248,8 @@ Three further choices are in the BOM for cost, against a brand-conservative alte
 
 | Qty | Refs | Value | JLC/LCSC | MPN / manufacturer | Notes |
 |--:|---|---|---|---|---|
-| 10 | SW1 SW2 SW3 SW4 SW5 SW7 SW8 SW9 SW10 SW11 | SW_Push | `C557598` | SHOU HAN TS365ZJ right-angle THT tactile | MJTP1117 land. `SW1`–`SW5`, `SW8`, `SW9` and `SW11` use the `MJTP1117_FG` footprint (the frame leg beside the GND pad is tied to GND), `SW7` and `SW10` the plain `MJTP1117`, so the Toolkit's `bom.csv` has two lines (×8 and ×2) with this one code |
+| 9 | SW1 SW2 SW3 SW4 SW5 SW7 SW8 SW9 SW10 | SW_Push | `C557598` | SHOU HAN TS365ZJ right-angle THT tactile | MJTP1117 land. `SW1`–`SW5`, `SW8` and `SW9` use the `MJTP1117_FG` footprint (the frame leg beside the GND pad is tied to GND), `SW7` and `SW10` the plain `MJTP1117`, so the Toolkit's `bom.csv` has two lines (×7 and ×2) with this one code |
+| 1 | SW11 | SW_Push | `C110293` | ALPS `SKRTLAE010` (4.5 × 3.55 mm SMD side push, JLC Extended) | reset; project footprint `alps_skrt:…SKRTLAE010_FG`; check it in the placement preview |
 | — | SW6 | SW_Push | **DNP** | APEM MJTP1243 (6 × 3.5 × 4.3 mm vertical 2-pin THT, 6.5 mm pitch) | BOOT button; different land, TS365ZJ does not fit |
 
 ### Inductors / fuses
@@ -265,10 +272,9 @@ Three further choices are in the BOM for cost, against a brand-conservative alte
 | 1 | R84 | **1** | **`C22936`** — UNI-ROYAL 0603WAF100KT5E, Basic, $0.0026; prime part Yageo RC0603FR-071RL. In series with `C2`'s ground leg as a USB hot-plug damper; no DC current flows in it. Used instead of the hot-plug study's first pick, 0.51 Ω 0402 `C728429` (Extended), to avoid 0402 parts and a new Extended type; 1 Ω damps slightly less |
 | 5 | R60 R61 R63 R64 R83 | 100 | `C22775` — `R83` is the DW01A VCC filter resistor |
 | 2 | R16 R78 | 1k | `C21190` |
-| 1 | R59 | 2k | `C22975` |
 | 1 | R14 | **2.2** | **`C22939`** — UNI-ROYAL 0603WAF220KT5E, Basic, $0.0023. The Yageo RC0603FR-072R2L's own code `C112307` is not used: it has too little JLC stock |
 | 2 | R47 R48 | 2.2k | `C4190` |
-| 1 | R6 | 4.7k | `C23162` — sets the BQ21040's charge current, I = 540 / `R6`: 105–125 mA, about 5 h for 500 mAh |
+| 2 | R6 R59 | 4.7k | `C23162` — `R6` sets the BQ21040's charge current, I = 540 / `R6`: 105–125 mA, about 5 h for 500 mAh; `R59` is the power LED's series resistor (2 kΩ before Rev 1.04) |
 | 2 | R2 R3 | 5.1k | `C23186` |
 | 1 | R18 | 5.6k | `C23189` |
 | 12 | R4 R5 R7 R8 R9 R13 R28 R53 R54 R55 R56 R62 | 10k | `C25804` |
@@ -328,11 +334,11 @@ JLC build; search DigiKey/Mouser by the manufacturer part number.
 | J1 | GCT USB4105-GF-A | 12-pad SMD USB-C (hand-solder the pads and the four shield slots) |
 | J2, J3/J4 | Hirose FH34SRJ-24S-0.5SH(50), FH34SRJ-6S-0.5SH(50) | |
 | J5, J6 | JST S2B-PH-K-S(LF)(SN), Sullins PPPC062LJBN-RC | |
-| SW1–SW5, SW7–SW11 / SW6 | APEM MJTP1117 / MJTP1243 (DNP) | |
+| SW1–SW5, SW7–SW10 / SW11 / SW6 | APEM MJTP1117 / ALPS SKRTLAE010 (SMD) / MJTP1243 (DNP) | |
 | Q3 Q7 Q8 / Q4 / Q2 Q5 Q6 Q9 / Q1 | AOS AO3401A (or AO3419) / Infineon IRLML6346TRPBF / onsemi BSS138LT1G / **EVVOSEMI FS8205A (DigiKey PN `26220994`, SOT-23-6)** | Q1: not Fortune Semiconductor — Fortune's own "FS8205A" is TSSOP-8 only; their SOT-23-6 part is "FS8205" (no A). EVVOSEMI's SOT-23-6 "FS8205A" is pin-compatible and DigiKey-stocked |
 | U2 U3 U10 U12 / U14 (U13 DNP) / U1 U6–U9 | TI TPS2116DRLR, TLV75533PDBVR, TPS923610DRLR, SN74LVC1G04DBVR / Micro Crystal RV-8263-C7-32.768KHZ-20PPM-TA-QA (ADI DS3231MZ+ if you fit `U13` instead) / TI TPD4E1U06DBVR | |
 | U11 / U5 | TI BQ21040DBVR / DW01A | DW01A is LCSC-only; order it from LCSC. The BQ21040DBVR is a TI catalogue part |
-| D2 / D3 / D4–D6 / D8 / CR1–CR3 | Lite-On LTST-C150KRKT (red 1206, pad 1 = cathode) / Littelfuse SMAJ26A / Diodes B5819W or 1N5819HW-7-F / Nexperia PESD2IVN-UX / Littelfuse SMF6.5CA (CR1) and TI TSD05CDYFR (CR2, CR3) | |
+| D2 / D3 / D4–D6 / D8 / CR1–CR3 | Lite-On LTST-C191KRKT (red 0603, pad 1 = cathode) / Littelfuse SMAJ26A / Diodes B5819W or 1N5819HW-7-F / Nexperia PESD2IVN-UX / Littelfuse SMF6.5CA (CR1) and TI TSD05CDYFR (CR2, CR3) | |
 | L1 / L2 / F1 / F2 / F3–F6 | Laird TYS5040470M-10 (47 µH) / TDK VLS252012HBX-100M-1 (10 µH; or VLS252010HBU-100M) / Littelfuse 0805L100WR / Littelfuse 0805L075WR / Bourns MF-FSMF010X-2 | MF-FSMF010X-2 is 0603; DigiKey stock was unconfirmed (2026-11-02). The DigiKey-stocked MF-PSMF010X-2 is 0805 and not a drop-in |
 | TH1 / R85 R86 / C38 | Murata NCP18XH103F03RB (10 kΩ NTC, 0603) / Yageo RL1206FR-070R1L (0.1 Ω, 1206) / Yageo CC0603KRX7R9BB224 (0.22 µF, 0603) | DigiKey links for each are in the CSV |
 | passives | 0603 1 % thick film; Samsung CL10/CL21 — keep the 50 V parts 50 V | |
