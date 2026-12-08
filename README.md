@@ -511,8 +511,8 @@ What you need in order to design around it:
 
 - A 3D model of the board is provided as a STEP file:
   [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step). On this branch it
-  has not been re-exported and still shows Rev 1.03; see
-  [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-04-candidate).
+  shows Rev 1.04; see [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-04-candidate).
+  `SW11` is a simplified model in it.
 - Board outline **60.05 × 111.30 mm**, **1.6 mm** thick.
 - **Six M2 mounting holes** (`H1` to `H6`). Use screws with heads of **4 mm or less and no metal
   washers**. Tracks run close to the holes under the solder mask.
@@ -612,9 +612,6 @@ logged in [docs/BOARD_FAILURES.md](docs/BOARD_FAILURES.md). The changes decided 
 are listed in [docs/NEXT_REVISION.md](docs/NEXT_REVISION.md).
 
 ### Plots and renders
-
-The renders (here and at the top of this page), the schematic and layout PDFs and the block crops
-on this branch have not been regenerated yet and still show Rev 1.03.
 
 ![Silkscreen full schematic](docs/images/full-capture.png)
 

@@ -12094,7 +12094,7 @@
 		)
 		(uuid "0d4e0f8f-9efb-4650-aca8-e82fa06a5f6e")
 	)
-	(text "LED lit when USB is plugged in\n1.5mA at 2.0Vf\n(5 − 2.0)/0.0015 \n≈ 2 kΩ"
+	(text "LED lit when USB is plugged in\nR59 4.7 kΩ, 2.0Vf\n(5 − 2.0)/4700 \n≈ 0.64 mA"
 		(exclude_from_sim no)
 		(at 92.456 122.174 0)
 		(effects
