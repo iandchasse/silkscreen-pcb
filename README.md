@@ -140,7 +140,7 @@ files that are already in this repository. Unfamiliar words are defined in
 The minimum order is **5 bare boards**, and you choose how many of them the factory assembles:
 as few as **2**, all 5, or more boards if you want them. Most of the bill is one-off (the bare
 boards, setup, the solder stencil, and a loading fee for each kind of part: JLCPCB's Standard
-assembly charges $1.53 for every surface-mount part type, about 67 of them on a full build, so
+assembly charges $1.53 for every surface-mount part type, about 64 of them on a full build, so
 about $100 an order), so the price per assembled board falls quickly as you build more. The
 website's cost page breaks the cost down by order size and explains where each fee comes from.
 

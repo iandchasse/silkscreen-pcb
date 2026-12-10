@@ -1,16 +1,15 @@
 Refs,Value,MPN,Manufacturer,LCSC,DNP,LCSC part (what the code is),Note
 C2,10u/25V,CL10A106MA8NRNC,Samsung Electro-Mechanics,C96446,,Samsung Electro-Mechanics CL10A106MA8NRNC,"same part; 25 V X5R, JLC Basic. Changed 2026-09-21 from the 10 V CL10A106KP8NNNC/C19702: C2 is the hot-plugged USB VBUS bulk cap (review BOM-04)"
-C3,10u,CL10A106KP8NNNC,Samsung Electro-Mechanics,C19702,,Samsung Electro-Mechanics CL10A106KP8NNNC,same part
+"C3,C10,C12",10u,CL10A106MA8NRNC,Samsung Electro-Mechanics,C96446,,Samsung Electro-Mechanics CL10A106MA8NRNC,"C2's part, 25 V being more than these need. Used since 2026-12-09 so JLC loads one part type instead of three: C3 was CL10A106KP8NNNC/C19702 (10 uF 10 V), C10 and C12 were CL10A475KO8NNNC/C19666 (4.7 uF 16 V)"
 "C4,C6,C32",22u,GRM21BR61E226ME44L,Murata Electronics,C45783,,Samsung Electro-Mechanics CL21A226MAQNNNE,"equivalent (Samsung CL21A226MAQNNNE, 25 V X5R 0805, JLC Basic). Changed 2026-09-21: prime was the Samsung part, now obsolete at DigiKey; LCSC was the CCTC clone C20416420 (Extended, 396 left)"
 "C5,C8,C21,C22,C25,C26,C37",1u,CL10A105KB8NNNC,Samsung Electro-Mechanics,C15849,,Samsung Electro-Mechanics CL10A105KB8NNNC,same part
 "C7,C30,C33,C34,C36",0.1u,CC0603KRX7R9BB104,Yageo,C14663,,YAGEO CC0603KRX7R9BB104,same part
 C20,1u/50V,CL21B105KBFNNNE,Samsung Electro-Mechanics,C28323,,Samsung Electro-Mechanics CL21B105KBFNNNE,same part
-"C10,C12",4.7u,CL10A475KO8NNNC,Samsung Electro-Mechanics,C19666,,Samsung Electro-Mechanics CL10A475KO8NNNC,same part
 "C9,C11,C13,C14,C15,C16,C17",4.7u/50V,CL21A475KBQNNNE,Samsung Electro-Mechanics,C513770,,Samwha Capacitor CS2012X5R475K500NRE,"equivalent (Samwha 50 V X5R); C9 raised 1u to 4.7u 2026-09-18 (TPS923610 COUT effective-capacitance minimum)"
 "C18,C19",1u/50V,CL21B105KBFNNNE,Samsung Electro-Mechanics,C28323,,Samsung Electro-Mechanics CL21B105KBFNNNE,same part
 "C27,C28,C29",2.2n,CL10B222KB8NNNC,Samsung Electro-Mechanics,C1604,,FH (Guangdong Fenghua Advanced Tech) 0603B222K500NT,equivalent (FH)
 "C23,C24,C31",0.1u,CC0603KRX7R9BB104,Yageo,C14663,,YAGEO CC0603KRX7R9BB104,same part
-C38,0.22u,CC0603KRX7R9BB224,Yageo,C21120,,Samsung Electro-Mechanics CL10B224KA8NNNC,"equivalent (Samsung CL10B224KA8NNNC, 0.22 uF 25 V X7R 10 % 0603, JLC Basic; TS self-clamps at about 2 V). TS-to-GND capacitor beside TH1: the BQ21040 datasheet's optional 0.22 uF ESD capacitor (CTS) for the TS pin"
+C38,0.1u,CC0603KRX7R9BB104,Yageo,C14663,,YAGEO CC0603KRX7R9BB104,"same part. TS-to-GND capacitor beside TH1: the BQ21040's optional TS ESD capacitor (CTS, 0.22 uF typical). 0.1 uF since 2026-12-09, the board's usual 0603 part; the 30 ms TS deglitch is inside U11 and does not depend on it"
 CR1,SMF6.5CA,SMF6.5CA,Littelfuse,C19077501,,hongjiacheng SMF6.5CA,"standard part, other maker"
 "CR2,CR3",TSD05CDYFR,TSD05CDYFR,Texas Instruments,C5299440,,DOWO SD05C-01FTG,"equivalent (DOWO SD05C-01FTG, 5.0 V class)"
 D2,LED,LTST-C191KRKT,Lite-On,C2286,,Hubei KENTO KT-0603R,"equivalent (KENTO red 0603, top-emitting, JLC Basic; 1.8-2.4 V, 20 mA, as the 1206 it replaces). Rev 1.04: 0603 (0.6 mm) so the reset pin passes over it"

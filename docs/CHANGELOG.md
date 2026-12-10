@@ -131,13 +131,19 @@ touch-option note names `F4`.
 ## Rev 1.04 (2026-12-09, candidate)
 
 Room for a variant of the touch panel's flex tail, whose steel-backed IC block is larger and sits closer to the fold,
-plus a surface-mount reset switch. **No circuit change:** every net and connection is Rev 1.03's; only `SW11`, `D2`
-(new parts) and `R59` (value) differ.
+plus a surface-mount reset switch and three fewer part types. **No circuit change:** every net and connection is Rev
+1.03's; the parts that differ are `SW11`, `D2` (new parts), `R59`, `C10`, `C12`, `C38` (values) and `C3` (a higher
+voltage rating).
 
-- **`J4`** (touch connector) sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
-  1.5 mm of that, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each touch line
-  runs from `J4` through its `U7` pad with no side branch (5.8–11.1 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm stubs).
-  `R44`, `R46`, `R52` and `F4` moved with them.
+- **`J4`** (touch connector) sits 3.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x). On 2026-12-09
+  it moved the last 1.5 mm toward `J2`, with `R14` and `R15` turned upright beside it, then 1 mm back toward the slot.
+  `U7` moved beside `J4`, so each touch line runs from `J4` through its `U7` pad with no side branch (5.8–9.8 mm; Rev
+  1.03: 9.8–15.5 mm with 5–14 mm stubs). `R44`, `R46`, `R52` and `F4` moved with them.
+- **Capacitors** (2026-12-09): `C3`, `C10` and `C12` are now `C2`'s 10 µF 25 V part (`C96446`; before, 10 µF 10 V for
+  `C3` and 4.7 µF 16 V for `C10` and `C12`), and `C38` is the board's usual 0.1 µF (`C14663`; before, 0.22 µF). Three
+  part types fewer, so three JLC loading fees less: about $0.90 / $0.43 / $0.11 / $0.02 off each board at 5 / 10 / 30 /
+  100 boards. Neither `LED_VIN` (`C12`) nor `EINK_3V3` (`C10`) is switched, so the larger capacitors add no switch-on
+  surge.
 - **No solder paste on the unfitted pin-order links** `R43`, `R45`, `R58`, `R66` (2026-12-09): the larger tail's steel
   plate lies over them. Their footprint is a project copy without paste (`r_0603_nopaste`); to use the swapped pin
   order, solder them by hand.
@@ -150,7 +156,7 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
 - **E-paper parts clear of the touch tail's steel plate:** `C13`–`C20` and `C22` moved toward `J2` (1.5–4 mm), with
   `R14` and `R15`; `D6` moved too. By the copper geometry (not simulated), the booster's input loop is smaller
   (28 → 19 mm²) although its ground return from `R14` to `C10` is longer (10.6 → 15.2 mm); the commutation loop
-  encloses less (41 → 35 mm²), with a longer ground path from `R14` to `C14` (3.8 → 6.7 mm).
+  encloses less (41 → 35 mm²), with a longer ground path from `R14` to `C14` (3.8 → 6.9 mm).
 - **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
   right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
@@ -162,38 +168,39 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
   overhang are the same, so neither board nor case changes. About $0.15 a board cheaper.
 - **Factory files:** regenerated 2026-12-09 (`Silkscreen_Reader_PCB_1.04.zip`; the 1.03 zip is in
   `production/backups/`). In
-  `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, and `R59` joined `R6`'s 4.7 kΩ line. `D2` no
-  longer needs a JLC rotation correction. About +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 /
-  30 / 100 boards, less about $0.06 of through-hole assembly labor ([BOM.md](../fabrication/BOM.md#cost)).
+  `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
+  and `C12` joined `C2`'s line and `C38` the 0.1 µF line. `D2` no longer needs a JLC rotation correction. `SW11`, `D2`
+  and `R59` add about +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 / 30 / 100 boards, less
+  about $0.06 of through-hole assembly labor; the capacitor merges take off more than that at 5 and 10 boards
+  ([BOM.md](../fabrication/BOM.md#cost)).
 - **Checks:** DRC and ERC give the same items as on Rev 1.03 (0 errors, 0 unconnected, schematic parity clean), and the
   Gerber and drill files match an independent KiCad export.
 
 ### Before ordering Rev 1.04
 
-None of the mechanical changes has been tried on a real board. The new `J4` position was checked with a 3D-printed
-model of the board.
+None of the mechanical changes has been tried on a real board. `J4`'s position was checked with a 3D-printed model of
+the board before its last 1 mm move toward the slot.
 
-1. **The usual touch tail.** With `J4` 4.4 mm further out, it reaches only when pulled straight, and with little to
-   spare: on paper about 0.9 mm with the panel flat on the board, and 0.25 mm with it 1.4 mm up, where the 4.26 case
-   holds it. Both are within the tolerances (a relaxed fold comes up about 3.5 mm short in the case model, which does
-   not yet include the new slot). Test on a Rev 1.03 board with the panel fitted, centred across the board and 1.4 mm
-   up: mark the tail at `J4`'s mouth, unplug it and pull it straight along the board. The mark must pass the mouth by
-   4 mm or more. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try the real
-   tails.
-2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side now reaches only the edge of `U7`'s
-   `TP_RST` pad: clear on paper, with little margin. Check it in the fit test, and tape over the leads if the block
-   rides on them.
-3. **The large-block tail** is tighter still, because its steel plate starts 4.5 mm below the glass and cannot bend
-   over the slot's edge. On paper it has about 0.4 mm to spare with the panel flat on the board, and comes up about
-   0.6 mm short with it 1.4 mm up (estimated from photos, ±0.6 mm). Fit-test it with the panel 1.4 mm up, with a
-   printed model of the board if no board is at hand.
+1. **The usual touch tail.** With `J4` 3.4 mm further out, it reaches when pulled straight: on paper with about 1.9 mm
+   to spare with the panel flat on the board, and 1.2 mm with it 1.4 mm up, where the 4.26 case holds it (a relaxed
+   fold comes up about 2.5 mm short in the case model, which does not yet include the new slot). Test on a Rev 1.03
+   board with the panel fitted, centred across the board and 1.4 mm up: mark the tail at `J4`'s mouth, unplug it and
+   pull it straight along the board. The mark must pass the mouth by 3 mm or more. The panel drawing's tongue spacing
+   would put `J4` 1.1–1.7 mm further from `J2` than this; try the real tails.
+2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side clears `U7`'s `TP_RST` pad by about
+   0.7 mm, and the block lies over the bare pads of the unfitted link `R43`. Check both in the fit test, and tape over
+   whatever the block touches.
+3. **The large-block tail** is tighter, because its steel plate starts 4.5 mm below the glass and cannot bend over the
+   slot's edge. On paper it has about 1.4 mm to spare with the panel flat on the board, and 0.4 mm with it 1.4 mm up
+   (estimated from photos, ±0.6 mm). Fit-test it with the panel 1.4 mm up, with a printed model of the board if no
+   board is at hand.
 4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
    that it neither rests on them under tension nor creases.
 5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`
    (partly). Their pads now get no solder paste; check that the plate does not touch the bare pads, and tape over them
    if it does.
-6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, and `C38`, `F2`, `U12`, `J6` (whose part
-   codes have changed). None of these has been seen yet.
+6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, and `C3`, `C10`, `C12`, `C38`, `F2`,
+   `U12`, `J6` (whose part codes have changed). None of these has been seen yet.
 7. **Case:** redraw the reset pinhole and its pin guide, and give the case model the new slot.
 8. **Stock:** as for 1.03, `U10` is the scarce part (64 at JLCPCB on 2026-12-09; its fallback TPS923611 had 6). No
    firmware change is needed.

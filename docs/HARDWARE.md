@@ -36,7 +36,8 @@ Successor to [de-link](https://de-link.me).
 > - **Rev 1.01** (published 2026-10-01; never built). Added `R84`, the 3V3 link and ground stitching vias below the cut line, and the corrected `J6` label. It kept the through-hole `J1` and the 3V3-fed gate.
 > - **Rev 1.02** (never built). `J1` became the 12-pad SMD receptacle ([§3.1](#31-usb-c-input--protection)). The charge-enable gate moved to `USB_VBUS`, with `R79`/`R80`/`R81`/`R82` = 1 MΩ/10 MΩ/100 kΩ/10 kΩ.
 > - **Rev 1.04** (2026-12-09; candidate). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
->   - `J4`, the touch connector, sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2`, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
+>   - `J4`, the touch connector, sits 3.4 mm further from the display-flex slot and 2.5 mm toward `J2`, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
+>   - Fewer part types: `C3`, `C10` and `C12` are now `C2`'s 10 µF 25 V capacitor (`C10` and `C12` were 4.7 µF), and `C38` is 0.1 µF instead of 0.22 µF.
 >   - The display-flex slot is 3.70 mm wide (47.1 × 3.70 mm; before, 47.04 × 1.30 mm) ([Enclosure dimensions](#enclosure-dimensions)).
 >   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R43`, `R44`, `R46`, `R52` and `R60`, have new places, and the tracks along the slot moved up with its edge. The QR codes on the front moved up too.
 >   - The unfitted links `R43`, `R45`, `R58` and `R66` get no solder paste ([§8](#8-touch-interface)).
@@ -300,7 +301,7 @@ volt clear of the 5.5 V a USB-C source may legally sit at.
 
 | Pin | Connection | Meaning |
 |---|---|---|
-| `TS` (1) | `TH1` (10 kΩ NTC), `R82` (200 kΩ) and `C38` (0.22 µF), each to GND, and **`Q2`'s drain** (the cell-polarity detector, §3.3) | temperature input and enable: charging runs only between about 0 and 41 °C at `TH1`, and `TS` pulled below about 76 mV disables the charger |
+| `TS` (1) | `TH1` (10 kΩ NTC), `R82` (200 kΩ) and `C38` (0.1 µF), each to GND, and **`Q2`'s drain** (the cell-polarity detector, §3.3) | temperature input and enable: charging runs only between about 0 and 41 °C at `TH1`, and `TS` pulled below about 76 mV disables the charger |
 | `OUT` (2) | `P+` | charges the protected cell |
 | `CHG` (3) | `CHRG`, with `R67` on the status ladder (§3.7) | open drain, low during the first charge after plug-in or cell insertion |
 | `ISET` (4) | `R6` = 4.7 kΩ to GND | **I ≈ 115 mA** (see below) |
@@ -341,8 +342,8 @@ source does not make one safe: `U2` and what it feeds do not survive it, so "5 V
 10 kΩ NTC, 0603) in parallel with `R82`. The charger runs while `TS` sits between about 0.28 V (hot) and 1.25 V
 (cold). With this NTC and `R82` that is about **0 to 41 °C at `TH1`** (typical; −2 to +2 °C at the cold end and
 38 to 44 °C at the hot end over the datasheet tolerances), not TI's nominal 0 to 45 °C. Charging resumes about
-2 °C inside each limit. `C38` (0.22 µF, `TS` to GND) is the optional ESD capacitor the datasheet lists; it gives
-`TS` a 30 ms deglitch.
+2 °C inside each limit. `C38` (0.1 µF, `TS` to GND) is the optional ESD capacitor the datasheet lists (0.22 µF
+typical; 0.1 µF is the part the board already uses). The 30 ms deglitch on `TS` is inside `U11`.
 
 **Guaranteed window.** With the tolerances of `TH1` (R25 and B, ±1 %), `R82` (1 %) and the bias current added to those of
 the datasheet thresholds, the independent audit puts the guaranteed charging window at **+1.6 to +37.7 °C** at `TH1` and
@@ -545,7 +546,7 @@ consistent with an e-paper device: the display holds its image with zero power, 
 "asleep" look identical to the user.
 
 Decoupling is generous: `C4` 22 µF in, and on the output `C6` 22 µF and `C32` 22 µF, plus 1 µF and 0.1 µF
-locals. (`C10`, 4.7 µF, is the e-paper boost's input capacitor and sits on `EINK_3V3`, behind the PTC `F6`
+locals. (`C10`, 10 µF since Rev 1.04, is the e-paper boost's input capacitor and sits on `EINK_3V3`, behind the PTC `F6`
 ([§6.2](#62-charge-pump)). `C37` is 1 µF on the switched `SD_VDD` rail — see
 [§5](#5-storage--4-bit-sdmmc).)
 
@@ -1088,16 +1089,16 @@ SDA/SCL join the shared I²C bus (pull-ups `R47`/`R48` = 2.2 kΩ, sized for fast
 extra FFC/header capacitance). `U7` (TPD4E1U06) clamps connector pins 3–6, which in the default
 mapping are all four signal lines (`RST`, `INT`, `SDA`, `SCL`); pin 2, the supply, has no channel.
 
-**Placement (new in Rev 1.04).** `J4` sits 4.4 mm further from the display-flex slot than on
+**Placement (new in Rev 1.04).** `J4` sits 3.4 mm further from the display-flex slot than on
 Rev 1.03 and 2.5 mm toward `J2` (−x), for a panel variant whose touch tail carries a larger
 steel-backed IC block close to the fold. `U7` sits beside the connector, turned so that each of
-the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–11.1 mm
+the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–9.8 mm
 from `J4` to the clamp (Rev 1.03: 9.8–15.5 mm, with 5–14 mm stubs). `R46` and `R52` sit beside
 `U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 16 mm longer than before.
-Neither touch tail has margin to count on. Pulled straight, on paper, the usual tail reaches `J4`
-with about 0.9 mm to spare with the panel flat on the board and 0.25 mm with it 1.4 mm up, where the
-4.26 case holds it; the large-block tail has about 0.4 mm flat and comes up about 0.6 mm short at
-1.4 mm. The usual tail's IC block also reaches the edge of `U7`'s `TP_RST` pad
+Neither touch tail has much margin. Pulled straight, on paper, the usual tail reaches `J4`
+with about 1.9 mm to spare with the panel flat on the board and 1.2 mm with it 1.4 mm up, where the
+4.26 case holds it; the large-block tail has about 1.4 mm flat and 0.4 mm at 1.4 mm (±0.6 mm).
+The usual tail's IC block clears `U7`'s `TP_RST` pad by about 0.7 mm
 ([CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104)).
 
 ![Touch jumper mux](images/15b-touch-jumpers.png)

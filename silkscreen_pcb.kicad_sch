@@ -22788,7 +22788,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A106KP8NNNC"
+		(property "MPN" "CL10A106MA8NRNC"
 			(at 157.48 107.95 0)
 			(effects
 				(font
@@ -22806,7 +22806,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C96446"
 			(at 157.48 107.95 0)
 			(effects
 				(font
@@ -25154,7 +25154,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "10u"
 			(at 275.082 253.746 0)
 			(effects
 				(font
@@ -25190,7 +25190,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A475KO8NNNC"
+		(property "MPN" "CL10A106MA8NRNC"
 			(at 281.94 252.73 0)
 			(effects
 				(font
@@ -25208,7 +25208,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19666"
+		(property "LCSC" "C96446"
 			(at 281.94 252.73 0)
 			(effects
 				(font
@@ -27101,7 +27101,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "10u"
 			(at 90.17 295.9099 0)
 			(effects
 				(font
@@ -27137,7 +27137,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL10A475KO8NNNC"
+		(property "MPN" "CL10A106MA8NRNC"
 			(at 86.36 294.64 0)
 			(effects
 				(font
@@ -27155,7 +27155,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C19666"
+		(property "LCSC" "C96446"
 			(at 86.36 294.64 0)
 			(effects
 				(font
@@ -47066,7 +47066,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22u"
+		(property "Value" "0.1u"
 			(at 149.9 92.202 90)
 			(effects
 				(font
@@ -47101,7 +47101,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB224"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 151.13 88.9 0)
 			(effects
 				(font
@@ -47119,7 +47119,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C21120"
+		(property "LCSC" "C14663"
 			(at 151.13 88.9 0)
 			(effects
 				(font
