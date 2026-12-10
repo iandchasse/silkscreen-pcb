@@ -295,7 +295,7 @@ The parts below are the ones most often turned or offset in JLCPCB's preview; ch
 
 | Part | What to check |
 |---|---|
-| `D2` | The USB power LED, an 0603 since Rev 1.04. **Pad 1, the end next to `R59`, is the cathode.** The placement file carries no offset for it; rotate it only if the preview shows the cathode at the other end. |
+| `D2` | The USB power LED, an 0603 since Rev 1.04. **Pad 1, the end next to `R59`, is the cathode.** The dot the preview draws on this part is its pin 1, which is the **anode**, so the dot belongs at the end away from `R59`. The placement file carries no offset for it; rotate it only if the dot lands next to `R59`. |
 | `SW11` | The reset switch, a surface-mount side-push part since Rev 1.04. Its stem should point at the right board edge, with both pegs in their holes. |
 | `U2`, `U5`, `D8`, `U11`, `U7`, `U12` | Small 3 to 8 pin chips (`U11` is the BQ21040 charger; `U7` moved on Rev 1.04). Check their rotation. |
 | `R14`, `R15`, `R60` | Moved or turned on Rev 1.04. No polarity; check that each sits centered on its pads. |

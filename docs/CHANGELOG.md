@@ -136,7 +136,7 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
 
 - **`J4`** (touch connector) sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
   1.5 mm of that, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each touch line
-  runs from `J4` through its `U7` pad with no side branch (5.8–10.4 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm stubs).
+  runs from `J4` through its `U7` pad with no side branch (5.8–11.1 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm stubs).
   `R44`, `R46`, `R52` and `F4` moved with them.
 - **No solder paste on the unfitted pin-order links** `R43`, `R45`, `R58`, `R66` (2026-12-09): the larger tail's steel
   plate lies over them. Their footprint is a project copy without paste (`r_0603_nopaste`); to use the swapped pin
@@ -170,16 +170,20 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
 None of the mechanical changes has been tried on a real board. The new `J4` position was checked with a 3D-printed
 model of the board.
 
-1. **The usual touch tail.** With `J4` 4.4 mm further out, it reaches only when pulled straight, with about 2 mm to
-   spare (a relaxed fold comes up about 3.5 mm short in the case model, which does not yet include the new slot). Test
-   on a Rev 1.03 board with the panel fitted: mark the tail at `J4`'s mouth, unplug it and pull it straight along the
-   board. The mark must pass the mouth by about 4 mm or more. The panel drawing's tongue spacing would put `J4` about
-   1 mm further from `J2` than this; try the real tails.
+1. **The usual touch tail.** With `J4` 4.4 mm further out, it reaches only when pulled straight, and with little to
+   spare: on paper about 0.9 mm with the panel flat on the board, and 0.25 mm with it 1.4 mm up, where the 4.26 case
+   holds it. Both are within the tolerances (a relaxed fold comes up about 3.5 mm short in the case model, which does
+   not yet include the new slot). Test on a Rev 1.03 board with the panel fitted, centred across the board and 1.4 mm
+   up: mark the tail at `J4`'s mouth, unplug it and pull it straight along the board. The mark must pass the mouth by
+   4 mm or more. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try the real
+   tails.
 2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side now reaches only the edge of `U7`'s
    `TP_RST` pad: clear on paper, with little margin. Check it in the fit test, and tape over the leads if the block
    rides on them.
-3. **The large-block tail** has about 1.8 ± 0.6 mm to spare on a straight path (estimated from photos): fit-test it,
-   with a printed model of the board if no board is at hand.
+3. **The large-block tail** is tighter still, because its steel plate starts 4.5 mm below the glass and cannot bend
+   over the slot's edge. On paper it has about 0.4 mm to spare with the panel flat on the board, and comes up about
+   0.6 mm short with it 1.4 mm up (estimated from photos, ±0.6 mm). Fit-test it with the panel 1.4 mm up, with a
+   printed model of the board if no board is at hand.
 4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
    that it neither rests on them under tension nor creases.
 5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`

@@ -1091,11 +1091,13 @@ mapping are all four signal lines (`RST`, `INT`, `SDA`, `SCL`); pin 2, the suppl
 **Placement (new in Rev 1.04).** `J4` sits 4.4 mm further from the display-flex slot than on
 Rev 1.03 and 2.5 mm toward `J2` (−x), for a panel variant whose touch tail carries a larger
 steel-backed IC block close to the fold. `U7` sits beside the connector, turned so that each of
-the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–10.4 mm
+the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–11.1 mm
 from `J4` to the clamp (Rev 1.03: 9.8–15.5 mm, with 5–14 mm stubs). `R46` and `R52` sit beside
 `U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 16 mm longer than before.
-A panel with the usual touch tail is the open question: it reaches `J4` with only about 2 mm to
-spare when pulled straight, and its IC block reaches the edge of `U7`'s `TP_RST` pad
+Neither touch tail has margin to count on. Pulled straight, on paper, the usual tail reaches `J4`
+with about 0.9 mm to spare with the panel flat on the board and 0.25 mm with it 1.4 mm up, where the
+4.26 case holds it; the large-block tail has about 0.4 mm flat and comes up about 0.6 mm short at
+1.4 mm. The usual tail's IC block also reaches the edge of `U7`'s `TP_RST` pad
 ([CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104)).
 
 ![Touch jumper mux](images/15b-touch-jumpers.png)
