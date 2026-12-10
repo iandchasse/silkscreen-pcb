@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Silkscreen Reader PCB")
-		(date "2026-12-04")
+		(date "2026-12-09")
 		(rev "1.04")
 		(company "idc LLC")
 		(comment 1 "Open-hardware e-reader base board")
@@ -26110,7 +26110,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "r_0603_nopaste:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder_NoPaste"
 			(at 318.77 395.478 90)
 			(effects
 				(font
@@ -27204,7 +27204,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "r_0603_nopaste:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder_NoPaste"
 			(at 349.25 389.128 90)
 			(effects
 				(font
@@ -31134,7 +31134,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "r_0603_nopaste:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder_NoPaste"
 			(at 349.25 395.478 90)
 			(effects
 				(font
@@ -44767,7 +44767,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "r_0603_nopaste:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder_NoPaste"
 			(at 318.77 389.128 90)
 			(effects
 				(font

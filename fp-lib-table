@@ -8,4 +8,5 @@
   (lib (name "microSD_dualsource")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/microSD_dualsource.pretty")(options "")(descr "Unified push-push microSD: TF PUSH + MEM2075"))
   (lib (name "alps_skrt")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/Alps_SKRT.pretty")(options "")(descr "ALPS SKRT side-push switch (SW11)"))
   (lib (name "led_0603_h06")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/LED_0603_h06.pretty")(options "")(descr "0603 LED with a 0.6 mm 3D model, D2"))
+  (lib (name "r_0603_nopaste")(type "KiCad")(uri "${KIPRJMOD}/KiCad/9.0/3rdparty/R_0603_NoPaste.pretty")(options "")(descr "0603 link with no solder paste (R43 R45 R58 R66)"))
 )

@@ -28,17 +28,18 @@ Successor to [de-link](https://de-link.me).
 > Connection facts are checked against the KiCad netlist; designed in **KiCad 9**. The
 > module is **ESP32-S3-WROOM-1-N16R8**.
 >
-> **Rev 1.04 (candidate).** This document describes Rev 1.04. Both title blocks read Rev 1.04 and 2026-12-04, the back silkscreen prints the same revision, and the release zip is `Silkscreen_Reader_PCB_1.04.zip`. No Rev 1.04 board has been made, and its mechanical changes have not been fit-tested; check the open items in [CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104) before ordering it. Rev 1.03 (branch `1.03`) is the ordered revision. Rev 1.0 is the only revision in use so far, so the text says where a Rev 1.0 board differs. The full list of changes since the Rev 1.0 order is in [CHANGELOG.md](CHANGELOG.md); the engineering hand-over for Rev 1.03 is [REV_1_03_STATUS.md](REV_1_03_STATUS.md). On every revision, use a 5 V USB source only ([§3.1](#31-usb-c-input--protection)).
+> **Rev 1.04 (candidate).** This document describes Rev 1.04. Both title blocks read Rev 1.04 and 2026-12-09, the back silkscreen prints the same revision, and the release zip is `Silkscreen_Reader_PCB_1.04.zip`. No Rev 1.04 board has been made, and its mechanical changes have not been tried on a real board (the new `J4` position was checked with a 3D-printed model); check the open items in [CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104) before ordering it. Rev 1.03 (branch `1.03`) is the ordered revision. Rev 1.0 is the only revision in use so far, so the text says where a Rev 1.0 board differs. The full list of changes since the Rev 1.0 order is in [CHANGELOG.md](CHANGELOG.md); the engineering hand-over for Rev 1.03 is [REV_1_03_STATUS.md](REV_1_03_STATUS.md). On every revision, use a 5 V USB source only ([§3.1](#31-usb-c-input--protection)).
 >
 > **Revision history:**
 >
 > - **Rev 1.0** (ordered 2026-09-21; the only revision built). The charger is a TP4056 (about 230–250 mA, `TEMP` grounded, no timer), `J1` is the through-hole `USB4085`, `C34` is 2.2 nF, battery protection senses only across its FETs, the RTC is the DS3231MZ, and there is no `R84` (1 Ω in series with `C2`'s ground leg, a USB hot-plug damper, [§3.1](#31-usb-c-input--protection)). It lacks the 3V3 link and ground stitching vias below the cut line ([§16](#16-design-notes--conventions)) and prints the `J6` pinout table with its two lines the other way round ([§11](#11-expansion-header)). The charge-enable gate (`Q2`, `R81`, `R82`) is fed from 3V3, with `R79`/`R80`/`R81`/`R82` = 100 kΩ/1 MΩ/1 MΩ/1 MΩ ([§3.3](#33-cell-protection--reverse-polarity)). That costs about 10 µA of sleep current more than the `USB_VBUS`-fed gate of Rev 1.02.
 > - **Rev 1.01** (published 2026-10-01; never built). Added `R84`, the 3V3 link and ground stitching vias below the cut line, and the corrected `J6` label. It kept the through-hole `J1` and the 3V3-fed gate.
 > - **Rev 1.02** (never built). `J1` became the 12-pad SMD receptacle ([§3.1](#31-usb-c-input--protection)). The charge-enable gate moved to `USB_VBUS`, with `R79`/`R80`/`R81`/`R82` = 1 MΩ/10 MΩ/100 kΩ/10 kΩ.
-> - **Rev 1.04** (2026-12-04; candidate). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
->   - `J4`, the touch connector, sits 4.4 mm further from the display-flex slot, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
+> - **Rev 1.04** (2026-12-09; candidate). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
+>   - `J4`, the touch connector, sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2`, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
 >   - The display-flex slot is 3.70 mm wide (47.1 × 3.70 mm; before, 47.04 × 1.30 mm) ([Enclosure dimensions](#enclosure-dimensions)).
 >   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R43`, `R44`, `R46`, `R52` and `R60`, have new places, and the tracks along the slot moved up with its edge. The QR codes on the front moved up too.
+>   - The unfitted links `R43`, `R45`, `R58` and `R66` get no solder paste ([§8](#8-touch-interface)).
 >   - The reset switch `SW11` is a surface-mount side-push switch (ALPS `SKRTLAE010`) whose plunger sits about 0.9 mm closer to the board ([§9.3](#93-boot--reset)).
 >   - The power LED `D2` is an 0603 under the reset plunger, and `R59` is 4.7 kΩ ([§3.1](#31-usb-c-input--protection)).
 > - **Rev 1.03** (2026-11-04). Its changes:
@@ -911,12 +912,12 @@ Laird's own terminal dimensions and sits within Bourns'/Sunltech's published rec
 different-net copper is ≥0.87 mm, and there are no vias under the part.
 
 `EINK_SW` copper is 15.4 mm
-(no vias), and the `C10`→`L1`→`Q4`→`R14` pad-center loop area is **roughly 15–23 mm²**, depending on how
-the four pad centers are joined (Rev 1.03: 20–27 mm²; `R14` moved 1.5 mm toward `J2` in Rev 1.04). The
-ground copper from `R14` back to `C10` is longer than on Rev 1.03 (about 15 mm against 11 mm), and the loop
-that includes it is still smaller (about 21 mm² against 28 mm²; from the copper geometry, not simulated). The
-inductor's larger body is what makes the loop bigger than a small part would. That is a modest EMI/ripple penalty, not a functional problem, and only a bench check
-of the rails (below) can say whether it matters. When 3V3 first comes up, `L1` charges `C14` (4.7 µF, through `D5`
+(no vias). On Rev 1.03 the `C10`→`L1`→`Q4`→`R14` pad-center loop area was **roughly 20–27 mm²**, depending on
+how the four pad centers are joined. In Rev 1.04 `R14` stands upright about 2 mm closer to
+`J2`: the ground copper from it back to `C10` is longer than on Rev 1.03 (about 15 mm against 11 mm), and the
+loop that includes that copper is still smaller (about 19 mm² against 28 mm²; from the copper geometry, not
+simulated). The inductor's larger body is what makes the loop bigger than a small part would. That is a modest
+EMI/ripple penalty, not a functional problem, and only a bench check of the rails (below) can say whether it matters. When 3V3 first comes up, `L1` charges `C14` (4.7 µF, through `D5`
 to `PREVGH`) and `C11` (4.7 µF, through `D6` to ground) in parallel: about 9.4 µF nominal and 8.4 µF at bias, an
 LC half-period of 62–66 µs. 3V3 itself takes about 165–175 µs to rise (`U3`'s current limit charging the ≈28 µF
 on the rail), slower than that half-period, so the start-up peak is about 0.3 A in simulation, well under the
@@ -1088,13 +1089,13 @@ extra FFC/header capacitance). `U7` (TPD4E1U06) clamps connector pins 3–6, whi
 mapping are all four signal lines (`RST`, `INT`, `SDA`, `SCL`); pin 2, the supply, has no channel.
 
 **Placement (new in Rev 1.04).** `J4` sits 4.4 mm further from the display-flex slot than on
-Rev 1.03 (and 1.0 mm toward −x), for a panel variant whose touch tail carries a larger
+Rev 1.03 and 2.5 mm toward `J2` (−x), for a panel variant whose touch tail carries a larger
 steel-backed IC block close to the fold. `U7` sits beside the connector, turned so that each of
-the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 4.3–9.6 mm
+the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–10.4 mm
 from `J4` to the clamp (Rev 1.03: 9.8–15.5 mm, with 5–14 mm stubs). `R46` and `R52` sit beside
-`U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 15 mm longer than before.
+`U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 16 mm longer than before.
 A panel with the usual touch tail is the open question: it reaches `J4` with only about 2 mm to
-spare when pulled straight, and its IC block begins only about 0.4 mm past `U7`'s lead tips
+spare when pulled straight, and its IC block reaches the edge of `U7`'s `TP_RST` pad
 ([CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104)).
 
 ![Touch jumper mux](images/15b-touch-jumpers.png)
@@ -1109,7 +1110,9 @@ spare when pulled straight, and its IC block begins only about 0.4 mm past `U7`'
 
 Also `R46`/`R52` (default SDA/SCL) vs `R45`/`R58` (swapped). The whole alternate mapping therefore removes `F4`,
 `R44`, `R46` and `R52`, and fits `R43`, `R45`, `R58` and `R66`; the back silkscreen's touch-option note reads
-"unpopulate F4,R44,46,52". **Choose exactly one option in each
+"unpopulate F4,R44,46,52". From Rev 1.04 the pads of `R43`, `R45`, `R58` and `R66` get no solder paste (they lie
+under the steel plate of the larger touch tail; project footprint `r_0603_nopaste`), so the alternate parts are
+soldered by hand. **Choose exactly one option in each
 pair** — these are mutually exclusive wiring choices, not spare jumpers to fit together. Confirm
 the whole mapping against the specific panel before changing them.
 
@@ -1848,7 +1851,7 @@ All x/y figures are board (KiCad page) coordinates, the same frame the STEP and 
 
 | Dimension | Value |
 |---|---|
-| PCB outline | **60.05 × 111.30 mm**, **1.6 mm** FR-4, 2 layers |
+| PCB outline | **60.00 × 111.25 mm**, **1.6 mm** FR-4, 2 layers |
 | Cavity above the top face | ≥ **2.5 mm** panel only; ≥ **4.0 mm** if the panel is stood off 1.5 mm to clear the through-hole leads; ≥ **6.8 mm** with front-mounted buttons |
 | Cavity below the bottom face | ≥ **7.5 mm** (6.80 mm of switch body plus plug and wire room) |
 | Total internal stack | ≥ **10.38 mm** |
@@ -1931,7 +1934,7 @@ A handful of items look like errors in KiCad or in a fab's DFM check. They are d
   items as on Rev 1.03: the 6 starved thermals, the 4 dangling stub tracks above (`track_dangling`, excluded in the
   project file), 44 silkscreen warnings on artwork and part outlines (31 `silk_edge_clearance`, 10
   `silk_over_copper`, 3 `silk_overlap`), none on a reference designator, and one `mirrored_text_on_front_layer` (the
-  empty cut-line text box above). The board has 265 vias and 872 teardrops.
+  empty cut-line text box above). The board has 265 vias and 873 teardrops.
 
 ---
 

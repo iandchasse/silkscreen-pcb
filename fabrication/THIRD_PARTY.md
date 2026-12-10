@@ -33,6 +33,7 @@ and **SamacSys / Component Search Engine**.
 | MJTP1117 | SW1–SW5, SW7–SW10 (footprint) | footprint; the project-made variant `MJTP1117_FG` (see the notes) | SamacSys / Component Search Engine | https://componentsearchengine.com/search?term=MJTP1117 |
 | SKRTLAE010 | SW11 | footprint (project copy of KiCad's), 3D model (project-made) | KiCad's stock `Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010` (KiCad libraries, CC-BY-SA-4.0 with the library exception) | n/a, see the notes |
 | 0603 LED, 0.6 mm | D2 | footprint (project copy of KiCad's), 3D model (project-made) | KiCad's stock `LED_SMD:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder` (same licence) | n/a, see the notes |
+| 0603 link without paste | R43, R45, R58, R66 | footprint (project copy of KiCad's) | KiCad's stock `Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder` (same licence) | n/a, see the notes |
 | RV-8263-C7 | U14 | symbol (project-made) | derived from KiCad's stock `Timer_RTC:RV-3028-C7` symbol (KiCad libraries, CC-BY-SA-4.0 with the library exception), pins renamed for the RV-8263-C7; the footprint is KiCad-standard `Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm` | n/a — edit `KiCad/9.0/3rdparty/RV-8263-C7/RV-8263-C7.kicad_sym` |
 | microSD push-push (unified) | J7 | footprint (project-built), 3D model | GCT MEM2075 pad geometry + SHOU HAN TF PUSH DXF + FastEDA 3D (via Protoflow) | see note below |
 
@@ -64,4 +65,6 @@ Notes:
   for this project from the part's outline dimensions. ALPS's own STEP model is not shipped.
 - `LED_0603_h06.pretty` / `LED_0603_h06.3dshapes` (Rev 1.04, `D2`): KiCad's 0603 LED footprint with a project-made 0.6 mm 3D
   model (KiCad's stock 0603 LED model is 1.1 mm tall, which would misjudge the reset-pin clearance).
+- `R_0603_NoPaste.pretty` (Rev 1.04, `R43` `R45` `R58` `R66`): KiCad's 0603 hand-solder resistor footprint with the paste layer
+  removed from its two pads, because these unfitted links lie under the steel plate of the larger touch tail.
 - `TPS923610DRLR`'s 3D model (`SOT563.STEP`) is the manufacturer's, added separately. The new `U10` footprint uses it too.

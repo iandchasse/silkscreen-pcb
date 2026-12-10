@@ -33,7 +33,7 @@ branch. I designed Silkscreen in KiCad 9, but
 - **Temperature:** 0 to 50 °C in use, a limit set by the display panel.
 - **Storage:** a push-push microSD socket.
 - **Buttons:** eight page/navigation buttons, plus power and reset.
-- **Size:** 60.05 × 111.30 mm, 1.6 mm thick. Every part is soldered onto the **back** face, so
+- **Size:** 60 × 111.25 mm, 1.6 mm thick. Every part is soldered onto the **back** face, so
   the front is clear for the display.
 
 Silkscreen is built to run the open firmware made for Xteink's readers, starting with CrossPoint.
@@ -107,7 +107,8 @@ you need depends on the case you use, and no case is supplied here. See
 >
 > **The files in `production/` on this branch are a Rev 1.04 candidate:** Rev 1.03 with the touch
 > connector moved, a wider display-flex slot, a surface-mount reset switch and a smaller power LED.
-> It has not been ordered, built or fit-tested; read
+> It has not been ordered or built. The connector's new place was tried on a 3D-printed model of
+> the board, not on a real one; read
 > [the checks to pass first](docs/CHANGELOG.md#before-ordering-rev-104). Rev 1.03 (branch
 > [`1.03`](https://github.com/iandchasse/silkscreen-pcb/tree/1.03)) is the ordered revision. Both add,
 > over the older files, `R84`, ground vias, a 12-pad SMD USB-C socket in place of the through-hole
@@ -138,10 +139,10 @@ files that are already in this repository. Unfamiliar words are defined in
 
 The minimum order is **5 bare boards**, and you choose how many of them the factory assembles:
 as few as **2**, all 5, or more boards if you want them. Most of the bill is one-off (the bare
-boards, setup, the solder stencil, and a small loading fee for each of about thirty "Extended"
-part types the factory has to fetch), so the price per assembled board falls quickly as you build
-more. The website's cost page breaks the cost down by order size and explains where each fee
-comes from.
+boards, setup, the solder stencil, and a loading fee for each kind of part: JLCPCB's Standard
+assembly charges $1.53 for every surface-mount part type, about 67 of them on a full build, so
+about $100 an order), so the price per assembled board falls quickly as you build more. The
+website's cost page breaks the cost down by order size and explains where each fee comes from.
 
 For scale, my own order (no coupons, US delivery): five boards with two
 assembled came to **$223.95** for boards, parts and assembly, and **$305.23** at checkout once
@@ -229,12 +230,16 @@ You get a table with one row per part. Most rows will be matched.
   board. Use that list rather than picking a look-alike yourself, because several of these parts
   have near-identical siblings with different pinouts.
 - The part most often short is **TPS923610DRLR** (`U10`, LCSC `C52919131`), the frontlight driver.
-  Check its stock (JLCPCB had 80 on 2026-11-05). If you are not fitting a frontlight panel, untick it along with the rest of the
+  Check its stock (JLCPCB had 64 on 2026-12-09). If you are not fitting a frontlight panel, untick it along with the rest of the
   *Frontlight* group in [Choosing a configuration](#choosing-a-configuration). If you *are* fitting
   one and it is out of stock, see [If the frontlight driver is out of stock](#if-the-frontlight-driver-is-out-of-stock).
-- The clock `U14` (RV-8263-C7, LCSC `C5137460`) is also thinly stocked (1,058 on 2026-11-05). The
+- The clock `U14` (RV-8263-C7, LCSC `C5137460`) is also thinly stocked (504 on 2026-12-09). The
   reader runs without a clock, so if it is out of stock you can leave it off, or fit the DS3231MZ+TRL
   (`C107410`) at `U13` instead and leave `U14` off.
+- The expansion header `J6` (LCSC `C5333437`) had 153 on 2026-12-09. It is a through-hole part, so
+  if it runs out you can leave it off and solder one yourself
+  ([`fabrication/BOM_handbuild_digikey.csv`](fabrication/BOM_handbuild_digikey.csv) names a
+  substitute).
 - If you are deliberately leaving a block off, remove its parts from the BOM **and** the CPL, or
   untick them here.
 - Click **Next**.
@@ -258,7 +263,8 @@ dead end, just a slower one. In order of preference:
    JLCPCB's own guide: [What is JLCPCB Parts Pre-order Service?](https://jlcpcb.com/help/article/What-is-JLCPCB-Parts-Pre-order-Service)
    · [Pre-ordering terms](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions)
 
-2. **If you can't pre-order it, swap two parts, not one:**
+2. **If you can't pre-order it, swap two parts, not one.** Check that you can get the second
+   driver first: JLCPCB had only 6 of the TPS923611DRLR (`C52919130`) on 2026-12-09.
 
    | Ref | Stock part | Swap to |
    |---|---|---|
@@ -291,7 +297,8 @@ The parts below are the ones most often turned or offset in JLCPCB's preview; ch
 |---|---|
 | `D2` | The USB power LED, an 0603 since Rev 1.04. **Pad 1, the end next to `R59`, is the cathode.** The placement file carries no offset for it; rotate it only if the preview shows the cathode at the other end. |
 | `SW11` | The reset switch, a surface-mount side-push part since Rev 1.04. Its stem should point at the right board edge, with both pegs in their holes. |
-| `U2`, `U5`, `D8`, `U11` | Small 3 to 8 pin chips (`U11` is the BQ21040 charger). Check their rotation. |
+| `U2`, `U5`, `D8`, `U11`, `U7`, `U12` | Small 3 to 8 pin chips (`U11` is the BQ21040 charger; `U7` moved on Rev 1.04). Check their rotation. |
+| `R14`, `R15`, `R60` | Moved or turned on Rev 1.04. No polarity; check that each sits centered on its pads. |
 | `U14` | The clock chip: eight small pads in two rows of four. JLCPCB's library draws this part at 90° to KiCad's footprint, so the placement file rotates it; check that its pads line up. |
 | `U10` | The frontlight driver, 6 pins in two rows of 3. Pin 1 (the `/LED_VIN` net, behind the fuse `F3`) is the corner at (50.24, 121.50) in the KiCad file; pin 4 (`GND`) is diagonally opposite. |
 | `F3`–`F6`, `R85`/`R86`, `TH1`, `C38` | The new two-pad parts: four fuses (0603), two sense resistors (1206), the thermistor and a capacitor. None has a polarity; check that each one sits centered on its pads. |
@@ -312,7 +319,7 @@ are the battery connector `J5`, the expansion header `J6` and the nine buttons `
 a choice, not extra work:
 
 - **Let the factory solder them.** JLCPCB charges a one-off hand-soldering fee plus a small amount
-  per joint, which comes to about **$0.90 per assembled board** on top of the fee. It adds about a
+  per joint (50 joints), which comes to about **$0.82 per assembled board** on top of the fee. It adds about a
   day. Confirm on the quote page that through-hole soldering
   appears as a line item.
 - **Solder them yourself.** You get the parts loose and solder them yourself: the JST battery
@@ -404,7 +411,9 @@ Notes:
 - **Fit only one of the two touch pin-order options.** The default build fits `F4 R44 R46 R52`.
   The alternate wiring (`R43 R45 R58 R66`, DNP here) is for panels with the swapped pin order: take
   off `F4 R44 R46 R52`, fit `R43 R45 R58 R66`, and put a resettable fuse (`MF-FSMF010X-2`, the part
-  used for `F4`) on `R66`'s pads rather than a 0 Ω link. Confirm the panel's pinout first.
+  used for `F4`) on `R66`'s pads rather than a 0 Ω link. Confirm the panel's pinout first. On
+  Rev 1.04 those four pads get no solder paste, because they lie under the steel plate of the
+  larger touch tail, so the factory cannot solder them: solder those parts by hand.
 - **Never fit both parts of one of these pairs:** `R73`/`R74`, `F4`/`R43`, `R66`/`R44`, `R45`/`R46`
   and `R52`/`R58`. Each pair joins two nets that must stay apart.
 - Leaving a button off needs nothing else changed. Its ladder resistor then does nothing and can be
@@ -448,6 +457,10 @@ choose to modify one:
   kept about 1 mm away from both traces at the cut, on both layers; boards made from older files
   have ground pour only 0.2 mm from them. Either way, a burr or smeared copper that bridges `P+` to
   the ground pour shorts the cell, with only the battery protector to stop it.
+  - **Mind the close neighbors too.** The cut also leaves a live stub of `LED_SW`, the frontlight
+    driver's output (up to about 25 V), 0.3 mm from the I²C data line (`SDA`) on the front. A
+    sliver across them would put that voltage on the data line. `W−` and `C−` end 0.15 mm apart,
+    and `P+` ends 0.55 mm from the stub of `IO45`.
   - **Deburr** the edge.
   - **Measure.** With the battery unplugged, set a meter to ohms between the `P+` stub and any
     ground point, and again between the 3V3 stub and ground. Neither should read near 0 Ω.
@@ -511,9 +524,9 @@ What you need in order to design around it:
 
 - A 3D model of the board is provided as a STEP file:
   [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step). On this branch it
-  shows Rev 1.04; see [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-04-candidate).
+  shows Rev 1.04; see [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-09-candidate).
   `SW11` is a simplified model in it.
-- Board outline **60.05 × 111.30 mm**, **1.6 mm** thick.
+- Board outline **60 × 111.25 mm**, **1.6 mm** thick.
 - **Six M2 mounting holes** (`H1` to `H6`). Use screws with heads of **4 mm or less and no metal
   washers**. Tracks run close to the holes under the solder mask.
 - **Every component is on the bottom face.** The top face carries only the silkscreen art and the
@@ -534,12 +547,12 @@ What you need in order to design around it:
 | **Display** | 24-pin 0.5 mm ZIF for SPI e-paper; primary target Good Display's 4.26" panels (`GDEY0426T82` plain, `GDEQ0426T82-*` variants); panel-driven charge pump generates the ±15 to 22 V rails |
 | **Frontlight** | TPS923610 constant-current boost, warm/cool selection through one GPIO and an inverter |
 | **Touch** | Optional I²C capacitive touch (for `-FT01C`-class panels) with a 0 Ω pin-swap mux |
-| **Power** | USB-C in, TI BQ21040 charger (about 115 mA, with a temperature sensor), DW01A + FS8205A cell protection, TPS2116 priority mux, TLV75533P 3V3 LDO, resettable fuses on four supply branches (frontlight, touch, `J6` pin 7, e-paper) |
+| **Power** | USB-C in, TI BQ21040 charger (about 115 mA, with a temperature sensor), DW01A + FS8205A cell protection, TPS2116 priority mux, TLV75533P 3V3 LDO, resettable fuses on the USB input, on `J6` pin 12 and on four supply branches (frontlight, touch, `J6` pin 7, e-paper) |
 | **Battery** | Single-cell 4.2 V-charge Li-ion/LiPo on a JST-PH 2.0 mm 2-pin connector (`J5` pin 1 = negative) |
 | **Storage** | push-push microSD in 4-bit SDMMC, power-gated |
 | **Input** | 8 buttons on two ADC resistor ladders, a wake/power **button** (`SW10`, a wake input, not a hardware power switch; the 3.3 V rail is always live) and reset (`SW11`); a BOOT button footprint (`SW6`) is left unpopulated because USB-Serial-JTAG makes it unnecessary |
 | **RTC** | `U14`, Micro Crystal RV-8263-C7 (±20 ppm, about 190 nA, I²C `0x51`); fitted in the full build, optional. A second footprint (`U13`, DS3231MZ, ±5 ppm, I²C `0x68`) is DNP. Fit either, never both |
-| **Board** | 2-layer, 60.05 × 111.30 × 1.6 mm, 1 oz Cu |
+| **Board** | 2-layer, 60 × 111.25 × 1.6 mm, 1 oz Cu |
 
 Connection and GPIO reference: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
 
@@ -557,7 +570,7 @@ Connection and GPIO reference: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
 | **SMD / SMT** | Surface-mount: parts that sit on top of the copper. Machine-placed. |
 | **THT** | Through-hole: parts whose legs go through the board and are soldered on the far side. |
 | **LCSC code** | The `C…` number identifying a part in JLCPCB's own warehouse, e.g. `C2913202` for the ESP32 module. The BOM you upload uses these. |
-| **Basic / Extended part** | JLCPCB's two stock classes. Extended parts carry a small one-off loading fee per part type. |
+| **Basic / Extended part** | JLCPCB's two stock classes. Standard assembly, which this board needs, charges a one-off loading fee for every part type; the cheaper Economic service charges it for Extended parts only. |
 | **DFM** | Design for manufacture: the factory's automated check, which may raise a note on your order. |
 | **Outer copper weight** | How thick the copper on the board is, in ounces per square foot. 1 oz is the normal default and is what this board is designed for. |
 | **Tooling holes** | Small extra holes the factory adds so its machines can hold the board during assembly. Let JLCPCB add them. |

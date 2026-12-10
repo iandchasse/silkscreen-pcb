@@ -1,9 +1,9 @@
 # Silkscreen mainboard: changelog from Rev 1.0 to Rev 1.04
 
 **Baseline:** Rev 1.0 is `aeb5b39`, the files ordered on 2026-09-21: the boards from that order
-([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-04), a candidate that has not
+([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-09), a candidate that has not
 been made yet; Rev 1.03 (2026-11-04, branch `1.03`) is the ordered revision. **Written:** 2026-11-04; Rev 1.04 added
-2026-12-03 and revised 2026-12-04.
+2026-12-03, revised 2026-12-04 and 2026-12-09.
 
 Revs 1.01 and 1.02 were never built; their changes are included and marked. Part and connection changes are read from
 netlist diffs of each revision, and the board figures from the board files. The details behind each item are in
@@ -17,7 +17,7 @@ netlist diffs of each revision, and the board figures from the board files. The 
   `R1`, `C1`, `R42`, `R71`. Changed in 1.04: `SW11`, `D2` and `R59`.
 - **New footprints:** `J1` (USB-C), `U10` (frontlight driver), `U11` (charger), `MJTP1117_FG` for seven of the nine
   right-angle tact switches, and in 1.04 `SW11` (surface-mount) and `D2` (0603).
-- **Board:** vias 192 → 265, teardrops 0 → 872, three no-pour zones, and a custom design-rule file
+- **Board:** vias 192 → 265, teardrops 0 → 873, three no-pour zones, and a custom design-rule file
   (`silkscreen_pcb.kicad_dru`).
 
 ## Rev 1.01 (never built)
@@ -128,15 +128,19 @@ touch-option note names `F4`.
 - **`U14` fields:** its Datasheet and Description were still the RV-3028-C7's, on the schematic symbol and the footprint.
   Both now match the RV-8263-C7 library symbol. No production file carried them.
 
-## Rev 1.04 (2026-12-04, candidate)
+## Rev 1.04 (2026-12-09, candidate)
 
 Room for a variant of the touch panel's flex tail, whose steel-backed IC block is larger and sits closer to the fold,
 plus a surface-mount reset switch. **No circuit change:** every net and connection is Rev 1.03's; only `SW11`, `D2`
 (new parts) and `R59` (value) differ.
 
-- **`J4`** (touch connector) sits 4.4 mm further from the display-flex slot and 1.0 mm toward −x. `U7` moved beside it,
-  so each touch line runs from `J4` through its `U7` pad with no side branch (4.3–9.6 mm; Rev 1.03: 9.8–15.5 mm with
-  5–14 mm stubs). `R44`, `R46`, `R52` and `F4` moved with them.
+- **`J4`** (touch connector) sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
+  1.5 mm of that, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each touch line
+  runs from `J4` through its `U7` pad with no side branch (5.8–10.4 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm stubs).
+  `R44`, `R46`, `R52` and `F4` moved with them.
+- **No solder paste on the unfitted pin-order links** `R43`, `R45`, `R58`, `R66` (2026-12-09): the larger tail's steel
+  plate lies over them. Their footprint is a project copy without paste (`r_0603_nopaste`); to use the swapped pin
+  order, solder them by hand.
 - **Display-flex slot:** 47.1 × 3.70 mm (x 50.65–97.75, y 138.80–142.50), corner radius 1.5 mm along the edge nearer
   `J4` and 1.0 mm along the other; was 47.04 × 1.30 mm. The copper along it moved up with that edge, with `R43` and
   `R60` (now upright beside the light-strip tail's path from `J3`).
@@ -145,14 +149,16 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
   the "extra LED outputs" line moved.
 - **E-paper parts clear of the touch tail's steel plate:** `C13`–`C20` and `C22` moved toward `J2` (1.5–4 mm), with
   `R14` and `R15`; `D6` moved too. By the copper geometry (not simulated), the booster's input loop is smaller
-  (28 → 21 mm²), its ground return from `R14` to `C10` longer (10.6 → 14.9 mm), and the commutation loop about the same.
+  (28 → 19 mm²) although its ground return from `R14` to `C10` is longer (10.6 → 15.2 mm); the commutation loop
+  encloses less (41 → 35 mm²), with a longer ground path from `R14` to `C14` (3.8 → 6.7 mm).
 - **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
   right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
 - **Power LED:** `D2` is now a red 0603 (KENTO KT-0603R, `C2286`, Basic) under the reset plunger, 0.6 mm tall, and `R59`
   is 4.7 kΩ instead of 2 kΩ. A straight reset pin clears it by at least 0.5 mm.
-- **Board:** 14 more vias (265), teardrops 872, and an eighth design rule for `SW11`'s two boss holes.
-- **Factory files:** regenerated (`Silkscreen_Reader_PCB_1.04.zip`; the 1.03 zip moved to `production/backups/`). In
+- **Board:** 14 more vias (265), teardrops 873, and an eighth design rule for `SW11`'s two boss holes.
+- **Factory files:** regenerated 2026-12-09 (`Silkscreen_Reader_PCB_1.04.zip`; the 1.03 zip is in
+  `production/backups/`). In
   `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, and `R59` joined `R6`'s 4.7 kΩ line. `D2` no
   longer needs a JLC rotation correction. About +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 /
   30 / 100 boards, less about $0.06 of through-hole assembly labor ([BOM.md](../fabrication/BOM.md#cost)).
@@ -161,24 +167,29 @@ plus a surface-mount reset switch. **No circuit change:** every net and connecti
 
 ### Before ordering Rev 1.04
 
-None of the mechanical changes has been tried on hardware yet.
+None of the mechanical changes has been tried on a real board. The new `J4` position was checked with a 3D-printed
+model of the board.
 
 1. **The usual touch tail.** With `J4` 4.4 mm further out, it reaches only when pulled straight, with about 2 mm to
    spare (a relaxed fold comes up about 3.5 mm short in the case model, which does not yet include the new slot). Test
    on a Rev 1.03 board with the panel fitted: mark the tail at `J4`'s mouth, unplug it and pull it straight along the
-   board. The mark must pass the mouth by about 4 mm or more.
-2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side falls about 0.4 mm past `U7`'s lead
-   tips, over the ends of their pads: clear on paper, with little margin. Check it in the fit test, and tape over the
-   leads if the block rides on them.
+   board. The mark must pass the mouth by about 4 mm or more. The panel drawing's tongue spacing would put `J4` about
+   1 mm further from `J2` than this; try the real tails.
+2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side now reaches only the edge of `U7`'s
+   `TP_RST` pad: clear on paper, with little margin. Check it in the fit test, and tape over the leads if the block
+   rides on them.
 3. **The large-block tail** has about 1.8 ± 0.6 mm to spare on a straight path (estimated from photos): fit-test it,
    with a printed model of the board if no board is at hand.
 4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
    that it neither rests on them under tension nor creases.
-5. With the large-block panel, put tape over the unpopulated jumper pads `R43`, `R45`, `R58`, `R66`, which lie under
-   its steel plate (`R43` fully, the others partly).
-6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R60` (not seen for this revision).
+5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`
+   (partly). Their pads now get no solder paste; check that the plate does not touch the bare pads, and tape over them
+   if it does.
+6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, and `C38`, `F2`, `U12` (whose part
+   codes changed on 2026-11-12). None of these has been seen yet.
 7. **Case:** redraw the reset pinhole and its pin guide, and give the case model the new slot.
-8. **Stock:** as for 1.03, `U10` is the scarce part. No firmware change is needed.
+8. **Stock:** as for 1.03, `U10` is the scarce part (64 at JLCPCB on 2026-12-09; its fallback TPS923611 had 6). No
+   firmware change is needed.
 
 ## Behaviour that differs from Rev 1.0
 
