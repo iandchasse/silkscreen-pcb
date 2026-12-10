@@ -8895,7 +8895,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5333437"
+		(property "LCSC" "C22373932"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")

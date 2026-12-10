@@ -236,10 +236,6 @@ You get a table with one row per part. Most rows will be matched.
 - The clock `U14` (RV-8263-C7, LCSC `C5137460`) is also thinly stocked (504 on 2026-12-09). The
   reader runs without a clock, so if it is out of stock you can leave it off, or fit the DS3231MZ+TRL
   (`C107410`) at `U13` instead and leave `U14` off.
-- The expansion header `J6` (LCSC `C5333437`) had 153 on 2026-12-09. It is a through-hole part, so
-  if it runs out you can leave it off and solder one yourself
-  ([`fabrication/BOM_handbuild_digikey.csv`](fabrication/BOM_handbuild_digikey.csv) names a
-  substitute).
 - If you are deliberately leaving a block off, remove its parts from the BOM **and** the CPL, or
   untick them here.
 - Click **Next**.
@@ -297,6 +293,7 @@ The parts below are the ones most often turned or offset in JLCPCB's preview; ch
 |---|---|
 | `D2` | The USB power LED, an 0603 since Rev 1.04. **Pad 1, the end next to `R59`, is the cathode.** The dot the preview draws on this part is its pin 1, which is the **anode**, so the dot belongs at the end away from `R59`. The placement file carries no offset for it; rotate it only if the dot lands next to `R59`. |
 | `SW11` | The reset switch, a surface-mount side-push part since Rev 1.04. Its stem should point at the right board edge, with both pegs in their holes. |
+| `J6` | The expansion header, a new part code since 2026-12-09. Its socket openings should face out over the board edge beside it, not into the board. |
 | `U2`, `U5`, `D8`, `U11`, `U7`, `U12` | Small 3 to 8 pin chips (`U11` is the BQ21040 charger; `U7` moved on Rev 1.04). Check their rotation. |
 | `R14`, `R15`, `R60` | Moved or turned on Rev 1.04. No polarity; check that each sits centered on its pads. |
 | `U14` | The clock chip: eight small pads in two rows of four. JLCPCB's library draws this part at 90° to KiCad's footprint, so the placement file rotates it; check that its pads line up. |
