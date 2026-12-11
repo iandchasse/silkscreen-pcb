@@ -185,9 +185,9 @@ the board (2026-12-10). On paper its margins are small, so check your own panel.
    spare: on paper about 0.9 mm with the panel flat on the board, and 0.25 mm with it 1.4 mm up, where the 4.26 case
    holds it. Both are within the tolerances (a relaxed fold comes up about 3.5 mm short in the case model, which does
    not yet include the new slot). Test on a Rev 1.03 board with the panel fitted, centred across the board and 1.4 mm
-   up: mark the tail at `J4`'s mouth, unplug it and pull it straight along the board. The mark must pass the mouth by
-   4 mm or more. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try the real
-   tails.
+   up: mark the tail at `J4`'s mouth, unplug it and pull it straight along the board. The mark must pass the mouth by at
+   least 3.7 mm (4.1 mm on the large-block tail); on paper it reads about 3.9 and 3.5 mm. The panel drawing's tongue
+   spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try the real tails.
 2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side now reaches only the edge of `U7`'s
    `TP_RST` pad: clear on paper, with little margin. Check it in the fit test, and tape over the leads if the block
    rides on them.
