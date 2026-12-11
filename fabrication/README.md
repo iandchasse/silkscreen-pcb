@@ -7,7 +7,7 @@ for placements. Board: 2 layers, 60 × 111 mm, 1.6 mm thickness, 1 oz copper.
 engineering verdict/action list.
 The current source (Rev 1.04) has **189 references = 170 fitted (159 SMD + 11 through-hole) + 11 DNP + 8 bare-copper** (H1–H6, TP1, TP2). The files in
 `production/` are generated from it: the Gerber zip, BOM, placement and `netlist.ipc`.
-Regenerate them after any schematic or PCB edit. **Rev 1.04 is a candidate**: check the open items in
+Regenerate them after any schematic or PCB edit. **Rev 1.04 has not been built**: check the open items in
 [CHANGELOG.md](../docs/CHANGELOG.md#before-ordering-rev-104) before ordering it.
 
 The step-by-step JLCPCB upload flow and the optional/base part groups are in the root

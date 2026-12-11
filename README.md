@@ -105,9 +105,9 @@ you need depends on the case you use, and no case is supplied here. See
 > with a meter ([§11](docs/HARDWARE.md#11-expansion-header)), and add two wires after a cut (see
 > [below](#cutting-the-board-down-for-a-smaller-display)).
 >
-> **The files in `production/` on this branch are a Rev 1.04 candidate:** Rev 1.03 with the touch
+> **The files in `production/` on this branch are Rev 1.04:** Rev 1.03 with the touch
 > connector moved, a wider display-flex slot, a surface-mount reset switch and a smaller power LED.
-> It has not been ordered or built. The connector's new place was tried on a 3D-printed model of
+> It has not been ordered or built. The connector's new place was settled on a 3D-printed model of
 > the board, not on a real one; read
 > [the checks to pass first](docs/CHANGELOG.md#before-ordering-rev-104). Rev 1.03 (branch
 > [`1.03`](https://github.com/iandchasse/silkscreen-pcb/tree/1.03)) is the ordered revision. Both add,
@@ -521,7 +521,7 @@ What you need in order to design around it:
 
 - A 3D model of the board is provided as a STEP file:
   [`docs/mechanical/silkscreen_pcb.step`](docs/mechanical/silkscreen_pcb.step). On this branch it
-  shows Rev 1.04; see [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-09-candidate).
+  shows Rev 1.04; see [what Rev 1.04 changes](docs/CHANGELOG.md#rev-104-2026-12-09).
   `SW11` is a simplified model in it.
 - Board outline **60 × 111.25 mm**, **1.6 mm** thick.
 - **Six M2 mounting holes** (`H1` to `H6`). Use screws with heads of **4 mm or less and no metal
