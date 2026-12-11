@@ -135,10 +135,11 @@ plus a surface-mount reset switch and three fewer part types. **No circuit chang
 1.03's; the parts that differ are `SW11`, `D2` (new parts), `R59`, `C10`, `C12`, `C38` (values) and `C3` (a higher
 voltage rating).
 
-- **`J4`** (touch connector) sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
-  1.5 mm of that, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each touch line
-  runs from `J4` through its `U7` pad with no side branch (5.8–11.1 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm stubs).
-  `R44`, `R46`, `R52` and `F4` moved with them. This place was chosen with a fit test (2026-12-10).
+- **`J4`** (touch connector) sits 3.9 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
+  1.5 mm of the sideways move, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each
+  touch line runs from `J4` through its `U7` pad with no side branch (5.6–10.0 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm
+  stubs). `R44`, `R46`, `R52` and `F4` moved with them. A 3D-printed fit test passed `J4` 4.4 mm out; it was then set
+  0.5 mm nearer the slot (2026-12-10) to give the touch tails more length.
 - **Capacitors** (2026-12-09): `C3`, `C10` and `C12` are now `C2`'s 10 µF 25 V part (`C96446`; before, 10 µF 10 V for
   `C3` and 4.7 µF 16 V for `C10` and `C12`), and `C38` is the board's usual 0.1 µF (`C14663`; before, 0.22 µF). Three
   part types fewer, so three JLC loading fees less: about $0.90 / $0.43 / $0.11 / $0.02 off each board at 5 / 10 / 30 /
@@ -178,23 +179,23 @@ voltage rating).
 
 ### Before ordering Rev 1.04
 
-None of the mechanical changes has been tried on a real board. `J4`'s position was settled with a 3D-printed model of
-the board (2026-12-10). On paper its margins are small, so check your own panel.
+None of the mechanical changes has been tried on a real board, and `J4`'s final place has not been in a fit test (the
+printed model had it 0.5 mm further out). The margins below are calculated, not measured, so check your own panel.
 
-1. **The usual touch tail.** With `J4` 4.4 mm further out, it reaches only when pulled straight, and with little to
-   spare: on paper about 0.9 mm with the panel flat on the board, and 0.25 mm with it 1.4 mm up, where the 4.26 case
-   holds it. Both are within the tolerances (a relaxed fold comes up about 3.5 mm short in the case model, which does
-   not yet include the new slot). Test on a Rev 1.03 board with the panel fitted, centred across the board and 1.4 mm
-   up: mark the tail at `J4`'s mouth, unplug it and pull it straight along the board. The mark must pass the mouth by at
-   least 3.7 mm (4.1 mm on the large-block tail); on paper it reads about 3.9 and 3.5 mm. The panel drawing's tongue
-   spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try the real tails.
-2. **Its IC block and `U7`.** On the usual tail, the block's edge on the `J4` side now reaches only the edge of `U7`'s
-   `TP_RST` pad: clear on paper, with little margin. Check it in the fit test, and tape over the leads if the block
-   rides on them.
+1. **The usual touch tail.** With `J4` 3.9 mm further out, it reaches when pulled straight, with about 1.4 mm to spare
+   with the panel flat on the board and 0.7 mm with it 1.4 mm up, where the 4.26 case holds it. A relaxed fold comes up
+   about 3 mm short in the case model (which does not yet include the new slot). Test on a Rev 1.03 board with the panel
+   fitted, centred across the board and 1.4 mm up: mark the tail at `J4`'s mouth, unplug it and pull it straight along
+   the board. The mark must pass the mouth by at least 3.2 mm (3.6 mm on the large-block tail); the calculation gives
+   about 3.9 and 3.5 mm. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try
+   the real tails.
+2. **Its IC block, `U7` and `R43`.** With the usual tail's spare length left at the slot end, its block stops about
+   0.2 mm short of `U7`'s pads, and its other end reaches about 0.2 mm onto the pads of the unfitted link `R43`. The
+   FT01C drawing grounds the block's stiffener, so tape over `R43`, and over `U7`'s leads if the block rides on them.
 3. **The large-block tail** is tighter still, because its steel plate starts 4.5 mm below the glass and cannot bend
-   over the slot's edge. On paper it has about 0.4 mm to spare with the panel flat on the board, and comes up about
-   0.6 mm short with it 1.4 mm up (estimated from photos, ±0.6 mm). Fit-test it with the panel 1.4 mm up, with a
-   printed model of the board if no board is at hand.
+   over the slot's edge. It has about 0.9 mm to spare with the panel flat on the board and is about 0.1 mm short with it
+   1.4 mm up, which is nothing next to the ±0.6 mm of figures taken from photos. Fit-test it with the panel 1.4 mm up,
+   with a printed model of the board if no board is at hand.
 4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
    that it neither rests on them under tension nor creases.
 5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`

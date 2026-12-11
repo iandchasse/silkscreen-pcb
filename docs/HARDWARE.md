@@ -36,7 +36,7 @@ Successor to [de-link](https://de-link.me).
 > - **Rev 1.01** (published 2026-10-01; never built). Added `R84`, the 3V3 link and ground stitching vias below the cut line, and the corrected `J6` label. It kept the through-hole `J1` and the 3V3-fed gate.
 > - **Rev 1.02** (never built). `J1` became the 12-pad SMD receptacle ([§3.1](#31-usb-c-input--protection)). The charge-enable gate moved to `USB_VBUS`, with `R79`/`R80`/`R81`/`R82` = 1 MΩ/10 MΩ/100 kΩ/10 kΩ.
 > - **Rev 1.04** (2026-12-09; not yet built). The design this document describes. The circuit is Rev 1.03's, with every net and connection unchanged; parts move to make room for a panel variant whose touch tail carries a larger steel-backed IC block close to the fold:
->   - `J4`, the touch connector, sits 4.4 mm further from the display-flex slot and 2.5 mm toward `J2`, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
+>   - `J4`, the touch connector, sits 3.9 mm further from the display-flex slot and 2.5 mm toward `J2`, with the touch ESD array `U7` beside it ([§8](#8-touch-interface)).
 >   - Fewer part types: `C3`, `C10` and `C12` are now `C2`'s 10 µF 25 V capacitor (`C10` and `C12` were 4.7 µF), and `C38` is 0.1 µF instead of 0.22 µF.
 >   - The display-flex slot is 3.70 mm wide (47.1 × 3.70 mm; before, 47.04 × 1.30 mm) ([Enclosure dimensions](#enclosure-dimensions)).
 >   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R43`, `R44`, `R46`, `R52` and `R60`, have new places, and the tracks along the slot moved up with its edge. The QR codes on the front moved up too.
@@ -1089,17 +1089,17 @@ SDA/SCL join the shared I²C bus (pull-ups `R47`/`R48` = 2.2 kΩ, sized for fast
 extra FFC/header capacitance). `U7` (TPD4E1U06) clamps connector pins 3–6, which in the default
 mapping are all four signal lines (`RST`, `INT`, `SDA`, `SCL`); pin 2, the supply, has no channel.
 
-**Placement (new in Rev 1.04).** `J4` sits 4.4 mm further from the display-flex slot than on
+**Placement (new in Rev 1.04).** `J4` sits 3.9 mm further from the display-flex slot than on
 Rev 1.03 and 2.5 mm toward `J2` (−x), for a panel variant whose touch tail carries a larger
 steel-backed IC block close to the fold. `U7` sits beside the connector, turned so that each of
-the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.8–11.1 mm
+the four lines runs from `J4` through its own `U7` pad and on, with no side branch: 5.6–10.0 mm
 from `J4` to the clamp (Rev 1.03: 9.8–15.5 mm, with 5–14 mm stubs). `R46` and `R52` sit beside
-`U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 17 mm longer than before.
-This place was chosen with a fit test on a 3D-printed model. On paper neither touch tail has margin
-to count on: pulled straight, the usual tail reaches `J4` with about 0.9 mm to spare with the panel
-flat on the board and 0.25 mm with it 1.4 mm up, where the 4.26 case holds it; the large-block tail
-has about 0.4 mm flat and comes up about 0.6 mm short at 1.4 mm (±0.6 mm). The usual tail's IC block
-also reaches the edge of `U7`'s `TP_RST` pad
+`U7`. `TP_INT`, which runs on from `U7` to `R44`, is about 16 mm longer than before.
+A fit test on a 3D-printed model passed `J4` 4.4 mm out; it was then set 0.5 mm nearer the slot, and
+that final place has not been tested. By calculation, pulled straight, the usual tail reaches `J4`
+with about 1.4 mm to spare with the panel flat on the board and 0.7 mm with it 1.4 mm up, where the
+4.26 case holds it; the large-block tail has about 0.9 mm flat and is about 0.1 mm short at 1.4 mm
+(±0.6 mm). The usual tail's IC block comes close to `U7`'s pads and reaches just onto `R43`'s
 ([CHANGELOG.md](CHANGELOG.md#before-ordering-rev-104)).
 
 ![Touch jumper mux](images/15b-touch-jumpers.png)
