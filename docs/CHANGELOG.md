@@ -179,8 +179,10 @@ voltage rating).
   0.07 mm from `SW6`'s pad opening (plotted silkscreen and mask, ±0.05 mm). About 25 mm of line length is free, enough
   for three or four more names. DRC reports the same items as before.
 - **Renders:** `docs/images/board-top.png` and `board-bottom.png` now show a white solder mask with black silkscreen
-  (JLCPCB's white option) in place of KiCad's default green. Colour is a rendering choice only: the board file sets
-  none, and the factory files carry none.
+  (JLCPCB's white option) in place of KiCad's default green, and the gold pads in a muted champagne / rose gold (about
+  RGB 206, 170, 136, matched to photographs of white JLCPCB boards with ENIG; KiCad itself draws them lemon yellow).
+  Colour is a rendering choice only: the board file sets none, and the factory files carry none. Both images were
+  redrawn from the 2026-12-15 board, so the back one carries the new date label.
 - **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
   right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
