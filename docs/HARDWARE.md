@@ -312,7 +312,7 @@ volt clear of the 5.5 V a USB-C source may legally sit at.
 `K_ISET` = 490–590 AΩ (540 typical): **105–125 mA**, about 115 mA. A 500 mAh cell charges in about 5 h.
 Below 2.5 V the charger pre-charges at about 20 % of that, and it ends the charge when the current has fallen
 to about 10 % of it. The cell is regulated to 4.2 V ±1 % (4.16–4.23 V). After the first charge ends, a top-up
-starts when the cell falls below 4.04–4.16 V. `R6` is the knob: a 300 mAh cell wants more current
+starts when the cell falls below 4.04–4.16 V. `R6` is the knob: a 300 mAh cell wants less current
 (`R6` = 6.8 kΩ ≈ 80 mA, 0.26C), a cell above about 1000 mAh less time (see the timers). These are datasheet
 values; none has been measured on a built board ([NEXT_REVISION.md §6](NEXT_REVISION.md#6-verification) lists the checks).
 
