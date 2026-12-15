@@ -234,7 +234,7 @@ to about 1 kV, across a 50 V capacitor and next to the receptacle's signal conta
 into the pours rather than through a 0 Ω because the thin track to a resistor adds a few
 nanohenries: about 100–200 V for a nanosecond during that strike, and tens of ohms at Wi-Fi
 frequencies, where the cable shield should be grounded
-([CERT_REVIEW_AUDIT.md](audit-2026-11-03/CERT_REVIEW_AUDIT.md#31-a1-shell-to-gnd), A1).
+([CERT_REVIEW_AUDIT.md](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#31-a1-shell-to-gnd), A1).
 
 **Power LED:** `D2` + `R59` (4.7 kΩ) across `USB_VBUS`. At 5 V this is **~0.55–0.68 mA** —
 deliberately dim. **`D2` indicates USB power present, *not* charging state**; it lights whenever
@@ -330,7 +330,7 @@ has fallen to about 10 % of the fast-charge current (9–14 mA at 115 mA; Rev 1.
 with the charger carrying the load, and the 10 h timer finally stops the charge, after which the accessory runs from the
 cell although USB is plugged in. The datasheet does not say whether the charger restarts when the cell then falls to the
 recharge level. Switch such an accessory off while charging, or accept this
-([audit finding 1](audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses)).
+([audit finding 1](records/audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses)).
 
 **Input.** The BQ21040 is rated 30 V at `VIN` and stops charging above about 6.6 V (OVP, 6.5–6.8 V). If the
 source sags to 4.24–4.46 V it cuts the charge current (input DPM) rather than pull the source down, and it
@@ -349,7 +349,7 @@ typical; 0.1 µF is the part the board already uses). The 30 ms deglitch on `TS`
 **Guaranteed window.** With the tolerances of `TH1` (R25 and B, ±1 %), `R82` (1 %) and the bias current added to those of
 the datasheet thresholds, the independent audit puts the guaranteed charging window at **+1.6 to +37.7 °C** at `TH1` and
 the nominal one at −1.1 to +40.9 °C
-([audit finding 2](audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses)).
+([audit finding 2](records/audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses)).
 
 **Fail-safe for a missing or open `TH1`.** `R82` makes an open or missing `TH1` read as cold, so nothing
 charges. Without `R82`, `TS` would float up into TI's no-sensor mode (TTDM), which also turns off the timers
@@ -432,14 +432,14 @@ battery peak from the datasheets (Wi-Fi transmit, SD write, e-paper refresh, lig
 0.63 A worst plausible, so the lowest trip point leaves about 1.3× margin. The measured peak is still an open
 bench item. There are no test pads on the sense node: probe `/B-_SENSE` at `R85` pad 1 (about 54 mV per amp across
 `R85`), and `OD` at `Q1` pin 6 against `B−`
-([BENCH_THEORY.md §3.2](audit-2026-11-03/BENCH_THEORY.md#32-the-sense-path-as-placed)).
+([BENCH_THEORY.md §3.2](records/audit-2026-11-03/BENCH_THEORY.md#32-the-sense-path-as-placed)).
 
 **What `Q3` and `Q8` do (AO3401A P-channel).** As built (per netlist): `Q3`
 source = `B+`, drain toward `R27`/`Q8`, gate pulled toward `B−` through `R56` (10 kΩ) with
 `R57` (10 MΩ, to keep standing drain low) to `B+`; **`Q8` source = `P+`, drain toward `R27`/`Q3`, gate permanently at board
 GND.** The two parts were added for different reasons. The owner keeps the circuit as it is (decided 2026-11-04:
 the boards start and run fine), so this describes it and changes nothing
-([TRIAGE.md §5.1](independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
+([TRIAGE.md §5.1](records/independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
 
 - **`Q3`** is labelled "Reverse polarity protection" on the schematic, but its gate goes to the cell's own
   negative, `B−`. It is on whenever a cell is connected, and its body diode faces into `B+`, so it does not
@@ -493,7 +493,7 @@ the protection FETs, where the DW01A can never disconnect them, so they keep dra
 after an over-discharge cutoff: the `R56`+`R57` gate divider (~0.4 µA with `R57` at 10 MΩ)
 and the detector's `R79` (1 M) + `R80` (10 M) across the raw cell
 (~0.4 µA). That is **≈0.8 µA of resistors**, or ≈3.8 µA once the DW01A's own supply current is
-included. That leaves out a loop that `R81`, `Q2` and `R82` could close around an open `Q1` through the system load after a cut-off. It was simulated for the Rev 1.02 circuit, where `Q2` was a P-FET feeding `CE` (7–21 µA at 2.5 V depending on the load; see `docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md` §9). Rev 1.03's `Q2` is an N-FET acting on `TS`, so the loop has not been re-simulated for it, and has not been measured. This is a design estimate, not a qualified safe-storage duration. Follow the cell
+included. That leaves out a loop that `R81`, `Q2` and `R82` could close around an open `Q1` through the system load after a cut-off. It was simulated for the Rev 1.02 circuit, where `Q2` was a P-FET feeding `CE` (7–21 µA at 2.5 V depending on the load; see `docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md` §9). Rev 1.03's `Q2` is an N-FET acting on `TS`, so the loop has not been re-simulated for it, and has not been measured. This is a design estimate, not a qualified safe-storage duration. Follow the cell
 manufacturer's storage limits and check its condition and voltage before reuse.
 
 ---
@@ -958,7 +958,7 @@ and burned. With `F3`, a short on the boost trips the PTC in seconds instead. A 
 copper carries that heat away, so `F3` has **no copper pour within 1 mm of its pads, on either layer** (a rule area
 on the board). That keep-out sets the trip time: for a 7 Ω short from a 3.0 V cell at 25 °C the worst part trips in
 about 6 s with it, against about 30 s without
-([BENCH_THEORY.md §2.4](audit-2026-11-03/BENCH_THEORY.md#24-the-studys-model-with-these-numbers)). A tripped `F3`
+([BENCH_THEORY.md §2.4](records/audit-2026-11-03/BENCH_THEORY.md#24-the-studys-model-with-these-numbers)). A tripped `F3`
 looks like a dead light on a working board; firmware can flag "light commanded on but `LED_MONIT` ≈ 0"
 ([NEXT_REVISION.md](NEXT_REVISION.md#4-firmware-changes-no-hardware), F5). At 100 % from a low cell, `F3`'s series
 resistance can put `U10` into undervoltage lockout, which is why the firmware keeps the 50 % brightness cap and
@@ -1523,7 +1523,7 @@ MF-FSMF010X-2, 0.10 A hold, 0.30 A trip), so a short or a miswired accessory on 
 loading the `3V3` rail. Budget **20 mA per accessory** on this pin. Across the part's tolerance `F5` adds 0.9–6.0 Ω
 in series, which drops 19–127 mV at 20 mA and 25 °C (up to 0.26 V at 60 °C), and its hold current falls as it
 warms, so at 80 mA it can trip. Anything heavier should take power from `P+` on pin 12 and regulate it itself, within the charging limit of item 3
-([PROTECTION_FOLLOWUP.md](audit-2026-10-29/PROTECTION_FOLLOWUP.md) has the table).
+([PROTECTION_FOLLOWUP.md](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md) has the table).
 
 ---
 
@@ -1807,7 +1807,7 @@ Two situations move the board well off that floor:
 `R82` is the 200 kΩ `TS` pull-down and draws only while the charger is powered. The
 price is a tenfold smaller leakage tolerance at `Q9`'s gate, which still leaves roughly 6–19× margin
 over the BSS138's guaranteed gate leakage ([DESIGN_REVIEW.md](../DESIGN_REVIEW.md) §4; the analysis is in
-`docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`). Check it on the first board, with USB present: `TS` should sit at
+`docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`). Check it on the first board, with USB present: `TS` should sit at
 about 0.48 V at 25 °C (50 µA through `TH1` ∥ `R82`, 10 kΩ ∥ 200 kΩ) once a supply on the cell pins passes about 2 V,
 and be held near 0 V with no cell. With USB absent the charger is unpowered and `TS` carries nothing whatever the cell.
 If deep-sleep current is ever worth chasing seriously, the LDO's always-on `EN` tied to `IN`
@@ -1831,7 +1831,7 @@ anything. Implications for a custom case:
   Solder mask is not insulation you should clamp a screw onto. A Ø4.4 mm part just reaches the `Q3` gate net and
   `R20`'s net (by 0.05–0.13 mm); touching the `Q3` gate net only holds `Q3` on, which is harmless with a correctly
   fitted cell. An M2 cap-head or a nylon washer is fine everywhere
-  ([TRACE_AUDIT.md](audit-2026-11-03/TRACE_AUDIT.md#t17-copper-within-25-mm-of-a-mounting-hole)).
+  ([TRACE_AUDIT.md](records/audit-2026-11-03/TRACE_AUDIT.md#t17-copper-within-25-mm-of-a-mounting-hole)).
 - A conductive case must not bridge the exposed high-voltage nets: `LED_SW` (up to 25.5 V at OVP) and
   the panel's ±22 V rails are the ones to keep clear of metalwork.
 - **Keep the battery, screws and metal away from the antenna corner.** The ESP32-S3-WROOM-1's
@@ -1844,7 +1844,7 @@ anything. Implications for a custom case:
   of the board, but not everything is: the frontlight boost (`L2`, `U10`) is
   6.5–10 mm from the antenna, the microSD slot `J7` 10.7 mm and the frontlight connector `J3`
   12.7 mm, all inside the 15 mm Espressif recommends
-  ([CERT_REVIEW_AUDIT.md](audit-2026-11-03/CERT_REVIEW_AUDIT.md#33-b1-and-z3-the-antenna-clearance), B1/B3).
+  ([CERT_REVIEW_AUDIT.md](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#33-b1-and-z3-the-antenna-clearance), B1/B3).
   A case is the easiest way to make it worse.
 - **The battery sits in front of the microSD slot.** In the normal layout the cell fills the
   board's cut-out directly in front of `J7`, so the card can only be inserted or removed with
@@ -1934,11 +1934,11 @@ A handful of items look like errors in KiCad or in a fab's DFM check. They are d
   the maker's land; expect the board house to trim those pad corners a little). Without those four, KiCad reports
   errors that are not board mistakes. Keep the file next to the project.
 - **Six `starved_thermal` DRC warnings are expected** (a pad whose thermal relief has fewer than two spokes
-  connected). Five were kept on purpose ([TRACE_AUDIT.md §2.5](audit-2026-11-03/TRACE_AUDIT.md#25-ground-pour)):
+  connected). Five were kept on purpose ([TRACE_AUDIT.md §2.5](records/audit-2026-11-03/TRACE_AUDIT.md#25-ground-pour)):
   `R41` and `R50` (DC only), `J2` pin 17 (one ground pin of the FPC, where even heating during reflow matters more
   than a solid connection), and `J6` pin 4 and `SW9` pin 1 (through-hole, so they also connect on the other layer).
   The sixth is `J1`'s top-left shell tab on F.Cu, which is bonded to ground on both layers
-  ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
+  ([CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
 - **DRC on the Rev 1.04 files:** 0 errors, 0 unconnected items, schematic parity clean, and 55 warnings, the same
   items as on Rev 1.03: the 6 starved thermals, the 4 dangling stub tracks above (`track_dangling`, excluded in the
   project file), 44 silkscreen warnings on artwork and part outlines (31 `silk_edge_clearance`, 10

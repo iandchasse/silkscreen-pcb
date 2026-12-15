@@ -1,14 +1,14 @@
 # Silkscreen — design review and assembly decision
 
-> **Status, 2026-09-21.** This review describes the board as it stood on 2026-09-17/18. A later block-by-block pass — [docs/final-review-2026-09-19/](docs/final-review-2026-09-19/FINAL_REVIEW.md) — led to further changes that are **not** re-analysed here: `R83` + `C34` on the DW01A, PPTC `F2` on `J6` pin 12, the alternate RTC `U14` (DNP), mounting hole `H6`, the `USB_STAT` ladder rescaled ×10, `R57` 1 MΩ → 10 MΩ, `R15` 10 k → 1 MΩ, `C2` to a 25 V part and a wider VBUS trunk. Where this document and [HARDWARE.md](docs/HARDWARE.md) disagree on a value, HARDWARE.md is current. In particular §4's idle-drain arithmetic uses `R57` = 1 MΩ (≈4 µA through the gate divider); with 10 MΩ it is ≈0.4 µA.
+> **Status, 2026-09-21.** This review describes the board as it stood on 2026-09-17/18. A later block-by-block pass — [docs/records/final-review-2026-09-19/](docs/records/final-review-2026-09-19/FINAL_REVIEW.md) — led to further changes that are **not** re-analysed here: `R83` + `C34` on the DW01A, PPTC `F2` on `J6` pin 12, the alternate RTC `U14` (DNP), mounting hole `H6`, the `USB_STAT` ladder rescaled ×10, `R57` 1 MΩ → 10 MΩ, `R15` 10 k → 1 MΩ, `C2` to a 25 V part and a wider VBUS trunk. Where this document and [HARDWARE.md](docs/HARDWARE.md) disagree on a value, HARDWARE.md is current. In particular §4's idle-drain arithmetic uses `R57` = 1 MΩ (≈4 µA through the gate divider); with 10 MΩ it is ≈0.4 µA.
 >
 > **2026-10-01 (Rev 1.01):** `R84` (1 Ω) was added in series with `C2`'s ground leg as a USB hot-plug damper (§3), and seven JLC placement rows were corrected with Fabrication Toolkit offset fields (§12).
 >
 > **2026-10-10 (Rev 1.01):** the two lines of `J6`'s pinout table on the front silkscreen were swapped so it reads the way the right-angle socket looks from the display side. Rev 1.0 boards print them the other way round ([HARDWARE.md §11](docs/HARDWARE.md#11-expansion-header)).
 >
-> **2026-10-22 (Rev 1.02):** `J1` is now the 12-pad SMD GCT `USB4105` (`C2765186`) instead of the through-hole `USB4085` ([J1_USB_C_OPTIONS.md](docs/audit-2026-10-15/J1_USB_C_OPTIONS.md)); the charge-enable gate `Q2`/`R81` runs from `USB_VBUS` instead of 3V3, and `R79`–`R82` became 1 MΩ/10 MΩ/100 kΩ/10 kΩ (§4 Fix 4; [SCH-2_CHARGE_ENABLE.md](docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md)). `J1`'s twelve pads also carry 0.3 mm copper-and-mask extensions behind the socket so it can be hand-soldered (paste unchanged). The files labelled Rev 1.01 (2026-10-01 to 2026-10-10) were never built and are superseded; their changes carry over.
+> **2026-10-22 (Rev 1.02):** `J1` is now the 12-pad SMD GCT `USB4105` (`C2765186`) instead of the through-hole `USB4085` ([J1_USB_C_OPTIONS.md](docs/records/audit-2026-10-15/J1_USB_C_OPTIONS.md)); the charge-enable gate `Q2`/`R81` runs from `USB_VBUS` instead of 3V3, and `R79`–`R82` became 1 MΩ/10 MΩ/100 kΩ/10 kΩ (§4 Fix 4; [SCH-2_CHARGE_ENABLE.md](docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md)). `J1`'s twelve pads also carry 0.3 mm copper-and-mask extensions behind the socket so it can be hand-soldered (paste unchanged). The files labelled Rev 1.01 (2026-10-01 to 2026-10-10) were never built and are superseded; their changes carry over.
 
-**Authoritative review, 2026-09-17.** This document replaces the older review and the separate September 16 audit/follow-up reports. All conclusions and release actions live here. [HARDWARE.md](docs/HARDWARE.md) is the connection and firmware reference; the [audit folder](docs/audit-2026-09-16/) contains measurements, source records, images and scripts, not another verdict.
+**Authoritative review, 2026-09-17.** This document replaces the older review and the separate September 16 audit/follow-up reports. All conclusions and release actions live here. [HARDWARE.md](docs/HARDWARE.md) is the connection and firmware reference; the [audit folder](docs/records/audit-2026-09-16/) contains measurements, source records, images and scripts, not another verdict.
 
 ## 1. Decision
 
@@ -25,7 +25,7 @@
 
 The owner reports that the actual FT01C frontlight matches the schematic. **Keep that wiring for the checked sample.** The conflicting supplier drawing remains a procurement warning, not evidence that the checked sample is wrong. The failure condition for a genuinely differently wired panel is documented in §8.
 
-**Status (updated 2026-09-18):** Q4, R37, J7, the battery fix (§4, "Fix 4"), L1 (47 µH), R14 (2.2 Ω) and C9 (4.7 µF) are all applied in the source (netlist-confirmed); D2 is accepted; R6 stays 4.7 kΩ pending the thermal check. A 2026-09-18 pre-order confirmation pass (`docs/audit-2026-09-18/`) reviewed the whole board against this state: no blocking finding, three component-value questions (C9, L1/R14, Q1's hand-build sourcing) resolved — see §4/§7/§8 and the audit file for detail. **Controlled prototype:** the Toolkit set (Gerber ZIP, `positions.csv`, `bom.csv`, 162 CPL rows including Q2/Q9/R79–R82) was regenerated 2026-09-18 12:22 and verified geometrically identical to the saved PCB; the v3/v4 upload BOMs were updated for L1/R14/C9 the same day. A second 2026-09-18 checkpoint (`docs/audit-2026-09-18/CHECKPOINT_2.md`) re-reviewed the saved design after those changes: no blocker; open items are listed there and in §13. **Repeatable product:** still gated on the §13 first-article measurements, above all the battery-fault bench check with a current-limited emulator. This review does not demonstrate that existing boards will fail.
+**Status (updated 2026-09-18):** Q4, R37, J7, the battery fix (§4, "Fix 4"), L1 (47 µH), R14 (2.2 Ω) and C9 (4.7 µF) are all applied in the source (netlist-confirmed); D2 is accepted; R6 stays 4.7 kΩ pending the thermal check. A 2026-09-18 pre-order confirmation pass (`docs/records/audit-2026-09-18/`) reviewed the whole board against this state: no blocking finding, three component-value questions (C9, L1/R14, Q1's hand-build sourcing) resolved — see §4/§7/§8 and the audit file for detail. **Controlled prototype:** the Toolkit set (Gerber ZIP, `positions.csv`, `bom.csv`, 162 CPL rows including Q2/Q9/R79–R82) was regenerated 2026-09-18 12:22 and verified geometrically identical to the saved PCB; the v3/v4 upload BOMs were updated for L1/R14/C9 the same day. A second 2026-09-18 checkpoint (`docs/records/audit-2026-09-18/CHECKPOINT_2.md`) re-reviewed the saved design after those changes: no blocker; open items are listed there and in §13. **Repeatable product:** still gated on the §13 first-article measurements, above all the battery-fault bench check with a current-limited emulator. This review does not demonstrate that existing boards will fail.
 
 ## 2. Scope, evidence and completeness
 
@@ -44,13 +44,13 @@ The engineering checks started from the KiCad schematic/PCB/project, component c
 | Local manufacturing ZIP | **11 Gerbers match parsed geometry; 2 drill files match except timestamps** |
 | Source preservation | Six persistent hashed design/production inputs unchanged; saved order worksheet matches its original extraction. The transient autosave matched the PCB at audit start and is now absent. |
 
-Gerber comparison resolves apertures, drawing primitives, regions and polarity; it is not a complete factory CAM/DFM check. The 177 PCB footprint objects include graphical objects. Review identity is anchored by [source-manifest.json](docs/audit-2026-09-16/source-manifest.json), with final checks in [source-preservation.json](docs/audit-2026-09-16/source-preservation.json).
+Gerber comparison resolves apertures, drawing primitives, regions and polarity; it is not a complete factory CAM/DFM check. The 177 PCB footprint objects include graphical objects. Review identity is anchored by [source-manifest.json](docs/records/audit-2026-09-16/source-manifest.json), with final checks in [source-preservation.json](docs/records/audit-2026-09-16/source-preservation.json).
 
 **Factory-state limit:** the matched order export dates from September 14 and the local ZIP from September 16. Matching local files does not prove which revision, CAM edits, rotation edits or substitutions JLC has accepted.
 
 ### Every schematic block
 
-The full reference allocation is [block-coverage.csv](docs/audit-2026-09-16/block-coverage.csv); exact ordered parts and individual notes are [component-review.csv](docs/audit-2026-09-16/component-review.csv).
+The full reference allocation is [block-coverage.csv](docs/records/audit-2026-09-16/block-coverage.csv); exact ordered parts and individual notes are [component-review.csv](docs/records/audit-2026-09-16/component-review.csv).
 
 | Block | Main references | Result / detail |
 |---|---|---|
@@ -158,7 +158,7 @@ For example, **75°C package top at 25°C ambient, with 0.25 W dissipation**, im
 
 A **5 V shunt zener is not the thermal remedy**: it does not reduce the normal 5-to-3.3 V loss, needs controlled current for clamping, and adds dissipation/load when it conducts. A series dropper only relocates heat and consumes voltage headroom; altering the USB branch also requires checking mux selection thresholds. Neither is a justified automatic modification based on a warm package.
 
-Reproducible values and assumptions: [thermal-scenarios.json](docs/audit-2026-09-16/thermal-scenarios.json), generated by `thermal_scenarios.py` in the same folder.
+Reproducible values and assumptions: [thermal-scenarios.json](docs/records/audit-2026-09-16/thermal-scenarios.json), generated by `thermal_scenarios.py` in the same folder.
 
 ## 4. Battery protection: a newly identified fault path
 
@@ -182,7 +182,7 @@ Example: 0.7 V − 4.2 V = −3.5 V
 
 This is **not a simulated steady state or a predicted fault current**. Internal clamps, the charger, Q1 and parasitics will change the resulting voltages/currents. It demonstrates that the claimed benign blocked state is unsupported and that U5 can be forced toward a strongly reversed supply. Opening Q1 does not disconnect U5's ground pin from B−. Charger-present reverse-polarity protection requires deliberate design; the same general pitfall is discussed in [Analog Devices AN-171](https://www.analog.com/en/resources/app-notes/an-171.html).
 
-![Reviewed battery circuit](docs/audit-2026-09-16/battery-schematic.png)
+![Reviewed battery circuit](docs/records/audit-2026-09-16/battery-schematic.png)
 
 **Disposition:** remove the “bare cell safe/full reverse protection” claim. Rework and validate the topology before a replaceable-cell product. Do not simply flip a transistor or add one resistor without checking normal charge/discharge, hot-plug, protection cutoff and recovery. A restricted engineering prototype can use a permanently verified correct-polarity harness. Fault characterization should use current-limited simulators with monitored IC voltages, **not deliberate reversal of a real LiPo**.
 
@@ -208,15 +208,15 @@ The trigger is overlap of USB power and reversed battery insertion, in **either 
 | R_d = `R82` — 10 kΩ (C25804) | CE → GND (default: charger disabled) |
 | — | **CE → USB_VBUS tie removed.** Q3, Q8, R27, R56, R57, U5, Q1 unchanged. |
 
-*(Rev 1.02 values, 2026-10-22: `Q2` and `R81` were first applied on 3V3 with `R81`/`R82` = 1 MΩ and `R79`/`R80` = 100 kΩ/1 MΩ; the table and paragraphs below describe that first wiring unless they say otherwise. The move to `USB_VBUS` and the larger `R79`/`R80` are analysed in `docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`.)*
+*(Rev 1.02 values, 2026-10-22: `Q2` and `R81` were first applied on 3V3 with `R81`/`R82` = 1 MΩ and `R79`/`R80` = 100 kΩ/1 MΩ; the table and paragraphs below describe that first wiring unless they say otherwise. The move to `USB_VBUS` and the larger `R79`/`R80` are analysed in `docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`.)*
 
 *(Applied with `Q_pass` = AO3401A, not the AO3419 named when this table was first drafted — AO3401A was already the board's adopted P-channel swap for Q2/Q3/Q7/Q8, see §12; same SOT-23 pinout, no change to the analysis below.)*
 
 Correct cell → Q_det on → X ≈ B− → Q_pass on → CE = USB_VBUS (3V3 in the first wiring) → charging. Reversed or absent → X = USB_VBUS → Q_pass off → CE low → charger off. CE only ever sees USB_VBUS (the charger's own supply) or GND, never raw battery. Neither transistor needs a low-threshold part: Q_det only sinks the R_c pull-up current (3.3 µA from 3V3 in the first wiring, about 50 µA from USB_VBUS through 100 kΩ in Rev 1.02) (gate = B− + 0.91·V_cell, 2.27 V at the fitted DW01A's 2.50 V cut-off against the fitted BSS138's 1.6 V worst-case Vth; the 2026-09 simulation used 2.4 V and 1.5 V), and Q_pass drives a logic pin at Vgs ≈ −3.3 V (≈ −5 V from USB_VBUS in Rev 1.02).
 
-**Idle drain in the first wiring — corrected 2026-09-18: ≈10 µA total, not ≈3.4 µA. In Rev 1.02 it is ≈0.4 µA: `R81`/`R82` run from USB_VBUS and draw nothing on battery while the protection FET is closed (after a protection cut-off see `docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md` §9), and `R79`/`R80` are 1 MΩ/10 MΩ.** The original estimate only counted R_a+R_b (`R79`/`R80`) across the raw cell: `V_cell / (R79+R80) ≈ 3.7 V / 1.1 MΩ ≈ 3.4 µA` — that part is right, and is on top of the existing R56/R57 divider's own ≈3.7 µA (at that time; ≈0.4 µA since `R57` became 10 MΩ on 2026-09-21). It missed R_c/R_d (`R81`/`R82`) on the **3V3 side**: whenever a correct cell is present, `/DET_NODE` sits at ≈B− and `CE` sits at ≈3V3, so each 1 MΩ resistor drops a full ≈3.3 V — `I ≈ 3.3 V / 1 MΩ ≈ 3.3 µA` apiece, ≈6.6 µA combined, drawn continuously from the always-on 3V3 rail (i.e. through the LDO, not directly from the cell). Total Fix 4 contribution ≈3.4 + 6.6 ≈ **10 µA**. Folded into the sleep-current estimate in `docs/HARDWARE.md` §16. In Rev 1.01 `R82` and `R81` do draw about 0.55 mA from `USB_VBUS`, but only while USB is present and a cell is detected (0.5 mA through 10 kΩ at 5 V, 50 µA through 100 kΩ).
+**Idle drain in the first wiring — corrected 2026-09-18: ≈10 µA total, not ≈3.4 µA. In Rev 1.02 it is ≈0.4 µA: `R81`/`R82` run from USB_VBUS and draw nothing on battery while the protection FET is closed (after a protection cut-off see `docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md` §9), and `R79`/`R80` are 1 MΩ/10 MΩ.** The original estimate only counted R_a+R_b (`R79`/`R80`) across the raw cell: `V_cell / (R79+R80) ≈ 3.7 V / 1.1 MΩ ≈ 3.4 µA` — that part is right, and is on top of the existing R56/R57 divider's own ≈3.7 µA (at that time; ≈0.4 µA since `R57` became 10 MΩ on 2026-09-21). It missed R_c/R_d (`R81`/`R82`) on the **3V3 side**: whenever a correct cell is present, `/DET_NODE` sits at ≈B− and `CE` sits at ≈3V3, so each 1 MΩ resistor drops a full ≈3.3 V — `I ≈ 3.3 V / 1 MΩ ≈ 3.3 µA` apiece, ≈6.6 µA combined, drawn continuously from the always-on 3V3 rail (i.e. through the LDO, not directly from the cell). Total Fix 4 contribution ≈3.4 + 6.6 ≈ **10 µA**. Folded into the sleep-current estimate in `docs/HARDWARE.md` §16. In Rev 1.01 `R82` and `R81` do draw about 0.55 mA from `USB_VBUS`, but only while USB is present and a cell is detected (0.5 mA through 10 kΩ at 5 V, 50 µA through 100 kΩ).
 
-**Reduced in Rev 1.02.** The 2026-09-18 judgment here was that raising `R79`–`R82` was not worth the leakage margin. The 2026-10-18 analysis (`docs/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`) found a way around it for `R81`/`R82`: run them from `USB_VBUS`, where they conduct only while USB is present (apart from a lock-out loop after a protection cut-off, SCH-2_CHARGE_ENABLE.md §9), and size them for 5 V (100 kΩ and 10 kΩ), which makes the leakage margin ten times better, not worse. `R79`/`R80` went to 1 MΩ/10 MΩ with the same 1:10 ratio: their gate-leakage tolerance is ten times smaller, still roughly 6–19× above the BSS138's guaranteed gate leakage. If deep-sleep current is ever worth chasing further, `U3`'s `EN` tied to `IN` (§8, hardware §3.5) is the larger, more separable target.
+**Reduced in Rev 1.02.** The 2026-09-18 judgment here was that raising `R79`–`R82` was not worth the leakage margin. The 2026-10-18 analysis (`docs/records/audit-2026-10-15/SCH-2_CHARGE_ENABLE.md`) found a way around it for `R81`/`R82`: run them from `USB_VBUS`, where they conduct only while USB is present (apart from a lock-out loop after a protection cut-off, SCH-2_CHARGE_ENABLE.md §9), and size them for 5 V (100 kΩ and 10 kΩ), which makes the leakage margin ten times better, not worse. `R79`/`R80` went to 1 MΩ/10 MΩ with the same 1:10 ratio: their gate-leakage tolerance is ten times smaller, still roughly 6–19× above the BSS138's guaranteed gate leakage. If deep-sleep current is ever worth chasing further, `U3`'s `EN` tied to `IN` (§8, hardware §3.5) is the larger, more separable target.
 
 **Known, accepted limitation — not treated as a defect.** Fix 4 can only enable the charger while a correctly oriented cell shows above roughly 1–1.8 V at `J5` (`Q_det` gate = 0.909·V(J5), Vth 0.5–1.6 V depending on build). A pack whose own protection IC has already latched into over-discharge lockout (≈0 V at its leads) or a bare cell drained past that point cannot be revived by the on-board charger, because there is nothing left for `Q_det` to sense — a real behavior change from the pre-Fix-4 board, where CE tied straight to VBUS and the charger always tried. Judged an unrealistic/insubstantial scenario for this board's use case and **not pursued further**; if a rescue path is ever wanted, the node to drive is `Q_det`'s drain (`/DET_NODE`), e.g. a two-pad manual-override jumper to GND.
 
@@ -234,7 +234,7 @@ Correct cell → Q_det on → X ≈ B− → Q_pass on → CE = USB_VBUS (3V3 in
 
 Findings that changed the picture: (1) the as-built hazard is a **sustained, charger-limited 0.25 A through the reversed cell** (charger → Q8 → Q3 body diode → cell → Q1 → GND) plus ESD-diode abuse — not the −3.5 V on U5 estimated above, because U5's CS pin clamps its GND pin through R16; the result is the same whether the unpowered DW01A drives or floats the FS8205A gates. (2) Alternatives rejected by the same deck: a GND-referenced CE-gate (flat-cell deadlock, above); tying Q8's gate to B− (still 0.25 A — the low side drags B− toward GND, so Q8 stays enhanced); the Q8-detector proposal below with a GND-referenced detector (same deadlock). A B−-referenced detector that also drives Q8's gate ("Fix 5") is equally safe and keeps U5 from ever going negative, but costs a second FET and ≈3.7 µA of Roff bias; not chosen. (3) An empty connector remains energized while USB is present (as built today); inserting a reversed cell into that state un-latches cleanly.
 
-**Bench verification before relying on it (§13 step 9):** correct/reversed/flat-cell insertion with USB absent and present, removal followed by immediate reversed reinsertion, using a current-limited emulator — never a real reversed LiPo. Capture CE, P+, U5 VCC−GND and connector current. Decks and results: [run_revpol.py](docs/audit-2026-09-16/run_revpol.py), [run_revpol2.py](docs/audit-2026-09-16/run_revpol2.py), [revpol-results.json](docs/audit-2026-09-16/revpol-results.json), [revpol-results2.json](docs/audit-2026-09-16/revpol-results2.json).
+**Bench verification before relying on it (§13 step 9):** correct/reversed/flat-cell insertion with USB absent and present, removal followed by immediate reversed reinsertion, using a current-limited emulator — never a real reversed LiPo. Capture CE, P+, U5 VCC−GND and connector current. Decks and results: [run_revpol.py](docs/records/audit-2026-09-16/run_revpol.py), [run_revpol2.py](docs/records/audit-2026-09-16/run_revpol2.py), [revpol-results.json](docs/records/audit-2026-09-16/revpol-results.json), [revpol-results2.json](docs/records/audit-2026-09-16/revpol-results2.json).
 
 ### Superseded alternative: battery-polarity-controlled Q8 (not chosen — standby cost; kept for reference)
 
@@ -242,7 +242,7 @@ Findings that changed the picture: (1) the as-built hazard is a **sustained, cha
 
 The intuition is: **a correctly connected cell turns on the detector, which turns on the power switch. A reversed cell turns the detector off, allowing a resistor to turn the power switch off even when USB is present.** The on-state power channel supports both charging and discharge. The remaining PMOS body diode faces from B+ toward P+, blocking the charger-to-reversed-cell direction when the channel is off.
 
-![Proposed battery polarity detector and power switch](docs/audit-2026-09-16/reverse-polarity-proposal.png)
+![Proposed battery polarity detector and power switch](docs/records/audit-2026-09-16/reverse-polarity-proposal.png)
 
 | Connection | Proposed wiring |
 |---|---|
@@ -279,7 +279,7 @@ The following are **bias calculations, not approved resistor substitutions**, at
 
 Thus the 42 µA increase is not fundamental. However, PMV40UN2's specified room-temperature off leakage can be as large as 1 µA at its stated test voltage: that current through 1 MΩ would create 1 V of unintended PMOS gate bias. This is a conservative margin check, **not a claim that the detector actually leaks 1 µA in this circuit's reversed-gate, approximately 4 V condition**. The present part selection and generic simulations do not guarantee the lower-current rows. A low-leakage small-signal detector or an active gate pull-up could improve that tradeoff; select and qualify it for the intended temperature range, board leakage and insertion transients. Set a low incremental standby budget (for example, ≤1–5 µA) before settling the implementation rather than accepting +42 µA for this e-reader.
 
-**Evidence and qualification:** eight LTspice DC cases were run with explicitly generic MOSFET approximations. They demonstrate bidirectional normal operation, a reversed-cell off state with USB present, a blocked 0 V startup case, and the energized-empty-connector state described above. They do **not** model the actual TP4056/DW01/FS8205, device leakage/corners or hot-plug behavior. Files: [netlist](docs/audit-2026-09-16/reverse-polarity-concept.cir), [runner/diagram generator](docs/audit-2026-09-16/reverse_polarity_concept.py), [results and bias calculations](docs/audit-2026-09-16/reverse-polarity-concept.json). Simulation raw files stay outside the repo.
+**Evidence and qualification:** eight LTspice DC cases were run with explicitly generic MOSFET approximations. They demonstrate bidirectional normal operation, a reversed-cell off state with USB present, a blocked 0 V startup case, and the energized-empty-connector state described above. They do **not** model the actual TP4056/DW01/FS8205, device leakage/corners or hot-plug behavior. Files: [netlist](docs/records/audit-2026-09-16/reverse-polarity-concept.cir), [runner/diagram generator](docs/records/audit-2026-09-16/reverse_polarity_concept.py), [results and bias calculations](docs/records/audit-2026-09-16/reverse-polarity-concept.json). Simulation raw files stay outside the repo.
 
 Before releasing this change, exercise correct/reversed insertion with USB both absent and active, removal followed by immediate reversed reinsertion, contact bounce, low-side cutoff/recovery, and the intended temperature range. Use a suitable current-limited battery emulator; capture P+, U5 VCC−GND, Q8 gate-source voltage and connector current. Check MOSFET pulse energy/operating area and all IC voltage limits, not merely the final off state. In particular, the already-energized connector and charger output capacitance can produce an insertion pulse before the detector turns Q8 off. Charger-connected reverse protection is also the subject of [ADI AN-171](https://www.analog.com/en/resources/app-notes/an-171.html); the circuit proposed here is our analysis, **not a claimed reproduction or validation of ADI's tested circuits**.
 
@@ -331,9 +331,9 @@ The owner confirmed seating against **both parts' 3D models** and updated the pl
 
 GCT's keepout still contains three vias and component-side traces. That matters only if an MEM2075 is hand-fitted; it is irrelevant to the TF PUSH factory build. Reroute before a GCT build, not before this one.
 
-![Socket hole comparison (pre-fix overlay)](docs/audit-2026-09-16/sd-hole-overlay.png)
+![Socket hole comparison (pre-fix overlay)](docs/records/audit-2026-09-16/sd-hole-overlay.png)
 
-The GCT model reference into Downloads is nonportable. [SHOU HAN sheet](https://datasheet.lcsc.com/datasheet/pdf/dc83ceb7bc09989eab2815b685da60e4.pdf?productCode=C393941), [GCT drawing](https://gct.co/files/drawings/mem2075.pdf), [measured comparison](docs/audit-2026-09-16/sd-mechanical-comparison.json).
+The GCT model reference into Downloads is nonportable. [SHOU HAN sheet](https://datasheet.lcsc.com/datasheet/pdf/dc83ceb7bc09989eab2815b685da60e4.pdf?productCode=C393941), [GCT drawing](https://gct.co/files/drawings/mem2075.pdf), [measured comparison](docs/records/audit-2026-09-16/sd-mechanical-comparison.json).
 
 ## 7. E-paper: Q4 replacement and switching qualification
 
@@ -380,7 +380,7 @@ EINK_SW's branch-inclusive copper length is **16.53 mm, no vias**. Q4 source to 
 
 Scope Q4 **gate-to-source**, drain-to-source and R14 voltage with appropriate low-inductance probing during startup, full/partial updates and low battery. Check rail buildup and overshoot before declaring this block qualified. PREVGH/PREVGL are filtered rails; their longer routing is a different concern from the high-dV/dt EINK_SW node.
 
-![E-paper control routing and ground](docs/audit-2026-09-16/eink-control-ground.png)
+![E-paper control routing and ground](docs/records/audit-2026-09-16/eink-control-ground.png)
 
 ## 8. Frontlight: sample mapping, current and dynamic behavior
 
@@ -495,7 +495,7 @@ The previous review's unresolved exact-vendor pin drawings are now **closed**:
 | MDD 74LVC1G04GV, C53185133, U12 | NC **1**, A **2**, GND **3**, Y **4**, VCC **5** | Pinout and inversion role compatible at 3.3 V. Replaced on 2026-11-12 by TI's own SN74LVC1G04DBVR (`C7827`), with the same pinout |
 | TECH PUBLIC PESD2IVN-UX, C42370512, D8 | Signals **1/2**, common **3**; 24 V bidirectional protection | Current cathode-to-ground use compatible |
 
-The TECH PUBLIC TPD sheet specifies 5.5 V standoff and a substantially higher transient clamp; it is not a precision 3.3 V limiter. Pin compatibility does not establish identical dynamic clamp, lifetime or system ESD qualification to TI/Nexperia parts. Sources and retrieved PDF hashes are in [complete-review-sources.json](docs/audit-2026-09-16/complete-review-sources.json): [TPD array](https://jlcpcb.com/partdetail/TECHPUBLIC-TPD4E1U06DBVR/C19829453), [MDD inverter](https://jlcpcb.com/partdetail/MDD_MicrodiodeSemiconductor-74LVC1G04GV/C53185133), [24 V array](https://jlcpcb.com/partdetail/TECHPUBLIC-PESD2IVNUX/C42370512).
+The TECH PUBLIC TPD sheet specifies 5.5 V standoff and a substantially higher transient clamp; it is not a precision 3.3 V limiter. Pin compatibility does not establish identical dynamic clamp, lifetime or system ESD qualification to TI/Nexperia parts. Sources and retrieved PDF hashes are in [complete-review-sources.json](docs/records/audit-2026-09-16/complete-review-sources.json): [TPD array](https://jlcpcb.com/partdetail/TECHPUBLIC-TPD4E1U06DBVR/C19829453), [MDD inverter](https://jlcpcb.com/partdetail/MDD_MicrodiodeSemiconductor-74LVC1G04GV/C53185133), [24 V array](https://jlcpcb.com/partdetail/TECHPUBLIC-PESD2IVNUX/C42370512).
 
 ## 11. Remaining critical layout and fabrication checks
 
@@ -514,7 +514,7 @@ Either orientation has approximately **0.657 mm mismatch**. That is not a compel
 
 Opposite-layer ground-zone projection covers about 64%/71% of branch-inclusive DP/DN geometry. This deliberately excludes ground tracks/pads and same-layer ground, so it is **not a measured impedance, a quality score or proof of failure**. The source lacks optional USB series-damping footprints recommended in Espressif's guidance. Test both orientations, representative cables/hosts and sustained traffic; improve flow-through ESD/return geometry on a revision if needed. [Espressif checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html).
 
-![USB routes over opposite-layer ground](docs/audit-2026-09-16/usb-ground-paths.png)
+![USB routes over opposite-layer ground](docs/records/audit-2026-09-16/usb-ground-paths.png)
 
 ### Power, ground, RF and mechanics
 
@@ -592,13 +592,13 @@ Acceptance requires U4's supply to stay inside its **3.0–3.6 V operating range
 
 ## 14. Evidence and limits
 
-- [Source identities](docs/audit-2026-09-16/source-manifest.json), [preservation check](docs/audit-2026-09-16/source-preservation.json).
-- [Every component](docs/audit-2026-09-16/component-review.csv), [block coverage](docs/audit-2026-09-16/block-coverage.csv), [BOM verification](docs/audit-2026-09-16/bom-verification.json).
-- [Netlist](docs/audit-2026-09-16/netlist.xml), [component connections](docs/audit-2026-09-16/component-connectivity.txt), [board geometry](docs/audit-2026-09-16/board.json).
-- [Electrical calculations](docs/audit-2026-09-16/electrical-calculations.json), [complete block/layout calculations](docs/audit-2026-09-16/complete-block-review.json), [SD comparison](docs/audit-2026-09-16/sd-mechanical-comparison.json).
-- [CPL verification](docs/audit-2026-09-16/production-verification.json), [Gerber/drill comparison](docs/audit-2026-09-16/gerber-geometry-comparison.json), [DRC](docs/audit-2026-09-16/drc.json), [ERC](docs/audit-2026-09-16/erc.json).
-- [Current top copper](docs/audit-2026-09-16/current-top-copper.pdf), [bottom copper](docs/audit-2026-09-16/current-bottom-copper.pdf), [whole-board plot](docs/audit-2026-09-16/whole-board.png), [LED loop](docs/audit-2026-09-16/led-loop.png), [power path](docs/audit-2026-09-16/power-path.png), [SD routing/ground](docs/audit-2026-09-16/sd-ground-paths.png).
-- Battery-path behavioral simulation (§4): [run_revpol.py](docs/audit-2026-09-16/run_revpol.py), [run_revpol2.py](docs/audit-2026-09-16/run_revpol2.py), [revpol-results.json](docs/audit-2026-09-16/revpol-results.json), [revpol-results2.json](docs/audit-2026-09-16/revpol-results2.json) — LTspice batch, generic models.
-- [Initial datasheets](docs/audit-2026-09-16/datasheet-sources.json), [replacement research](docs/audit-2026-09-16/followup-sources.json), [exact-vendor follow-up sources](docs/audit-2026-09-16/complete-review-sources.json). Vendor caches are outside the repository; URLs/hashes preserve provenance.
+- [Source identities](docs/records/audit-2026-09-16/source-manifest.json), [preservation check](docs/records/audit-2026-09-16/source-preservation.json).
+- [Every component](docs/records/audit-2026-09-16/component-review.csv), [block coverage](docs/records/audit-2026-09-16/block-coverage.csv), [BOM verification](docs/records/audit-2026-09-16/bom-verification.json).
+- [Netlist](docs/records/audit-2026-09-16/netlist.xml), [component connections](docs/records/audit-2026-09-16/component-connectivity.txt), [board geometry](docs/records/audit-2026-09-16/board.json).
+- [Electrical calculations](docs/records/audit-2026-09-16/electrical-calculations.json), [complete block/layout calculations](docs/records/audit-2026-09-16/complete-block-review.json), [SD comparison](docs/records/audit-2026-09-16/sd-mechanical-comparison.json).
+- [CPL verification](docs/records/audit-2026-09-16/production-verification.json), [Gerber/drill comparison](docs/records/audit-2026-09-16/gerber-geometry-comparison.json), [DRC](docs/records/audit-2026-09-16/drc.json), [ERC](docs/records/audit-2026-09-16/erc.json).
+- [Current top copper](docs/records/audit-2026-09-16/current-top-copper.pdf), [bottom copper](docs/records/audit-2026-09-16/current-bottom-copper.pdf), [whole-board plot](docs/records/audit-2026-09-16/whole-board.png), [LED loop](docs/records/audit-2026-09-16/led-loop.png), [power path](docs/records/audit-2026-09-16/power-path.png), [SD routing/ground](docs/records/audit-2026-09-16/sd-ground-paths.png).
+- Battery-path behavioral simulation (§4): [run_revpol.py](docs/records/audit-2026-09-16/run_revpol.py), [run_revpol2.py](docs/records/audit-2026-09-16/run_revpol2.py), [revpol-results.json](docs/records/audit-2026-09-16/revpol-results.json), [revpol-results2.json](docs/records/audit-2026-09-16/revpol-results2.json) — LTspice batch, generic models.
+- [Initial datasheets](docs/records/audit-2026-09-16/datasheet-sources.json), [replacement research](docs/records/audit-2026-09-16/followup-sources.json), [exact-vendor follow-up sources](docs/records/audit-2026-09-16/complete-review-sources.json). Vendor caches are outside the repository; URLs/hashes preserve provenance.
 
 Scripts beside the evidence document extraction and calculations. Coordinate plots simplify shapes and show both copper layers from the top; use KiCad/current copper exports for exact appearance. Route lengths approximate pad traversal; ground projection is geometric screening, not an electromagnetic field solver. This was an unpowered review: no real-board thermal, switching, EMC/ESD, reliability or enclosure certification was performed. Complete MLCC bias curves and some panel-driver guarantees remain unavailable. **No other confirmed schematic connectivity error was found in the exhaustive block pass, but these limits prevent a guarantee that no other design defect exists.**

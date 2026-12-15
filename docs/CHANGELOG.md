@@ -1,7 +1,7 @@
 # Silkscreen mainboard: changelog from Rev 1.0 to Rev 1.04
 
 **Baseline:** Rev 1.0 is `aeb5b39`, the files ordered on 2026-09-21: the boards from that order
-([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-15), whose layout is final but
+([records/audit-2026-09-30/AUDIT.md](records/audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-15), whose layout is final but
 has not been made yet; Rev 1.03 (2026-11-04, branch `1.03`) is the ordered revision. **Written:** 2026-11-04; Rev 1.04
 added 2026-12-03, revised 2026-12-04, 2026-12-09, 2026-12-10 and 2026-12-15.
 
@@ -120,7 +120,7 @@ touch-option note names `F4`.
 
 ### BOM and field fixes (2026-11-12)
 
-- **Parts, BOM only** (same footprints and rotations; [BOM audit](audit-2026-11-12/BOM_AUDIT.md)): `C38` is now Samsung
+- **Parts, BOM only** (same footprints and rotations; [BOM audit](records/audit-2026-11-12/BOM_AUDIT.md)): `C38` is now Samsung
   CL10B224KA8NNNC (`C21120`, 25 V, a Basic part; `TS` self-clamps at about 2 V), which removes one Extended fee. `F2` is
   Brightking SMD0805B075TF (`C269105`), with the same listed ratings as the Littelfuse 0805L075WR and 65k in stock against
   1.7k. `U12` is TI's own SN74LVC1G04DBVR (`C7827`) in place of the MDD clone. Together they take about $0.56 / $0.35 /
@@ -262,13 +262,13 @@ printed model had it 0.5 mm further out). The margins below are calculated, not 
 - **Charge-status reading:** firmware must decode it differently (NEXT_REVISION item F11).
 - **Frontlight:** keep the 50 % brightness cap (item F6).
 - **Battery protection:** it trips at 0.83–1.68 A, and a trip on battery needs USB to clear
-  ([TRIAGE §5.1](independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
+  ([TRIAGE §5.1](records/independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
 - **Faults:** on the frontlight, e-paper, touch or `J6` pin 7 branches, a fault now trips that branch's fuse instead of
   loading the whole rail.
 - **`J6` pin 12 while charging:** the BQ21040 ends a charge when the current into `P+` falls to about 10 % of 115 mA
   (9–14 mA; the TP4056 ended at about 23 mA). A continuous load of more than about 5 mA on pin 12 while USB is connected
   keeps the charge from terminating, and the 10 h timer then stops it
-  ([audit](audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses), finding 1).
+  ([audit](records/audit-2026-11-07/BQ21040_AUDIT.md#2-findings-that-matter-merged-across-the-lenses), finding 1).
 - **Charging window:** guaranteed only from +1.6 to +37.7 °C at `TH1` (nominal −1.1 to +40.9 °C), and `TH1` reads about
   1.5–3 K warm while charging, so in a warm room or a closed case a charge can pause and resume (audit finding 2).
 
@@ -294,7 +294,7 @@ reach every board and none has ever been built:
 
 An independent audit of the charger block (2026-11-07: the IC and its power path, the `TS` network and enable logic, the
 JLC files, the layout) found no blocker and no major. Its minor findings and the added first-article checks are in
-[audit-2026-11-07/BQ21040_AUDIT.md](audit-2026-11-07/BQ21040_AUDIT.md).
+[records/audit-2026-11-07/BQ21040_AUDIT.md](records/audit-2026-11-07/BQ21040_AUDIT.md).
 
 **Before any order:**
 

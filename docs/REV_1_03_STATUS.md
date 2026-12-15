@@ -27,8 +27,8 @@ with an order-readiness note, is in [CHANGELOG.md](CHANGELOG.md).
 | `silkscreen_pcb.kicad_sch` | `F3`, `F5`, `F6` added; `R42` became `F4`; `3V3` and `LDO_IN` labels split and renamed; `R6` = 10k. Later: `R1`/`C1` removed and `J1`'s shield tied to GND, title block 1.03 (certification review A1/A2). 2026-11-04: `U11` is a BQ21040 with the NTC `TH1`, `Q2` a BSS138, `R6` 4.7k, `R82` 200k, `R71` removed (section 14). 2026-11-12: `U14`'s Datasheet and Description, and the `C38`, `F2` and `U12` part fields (section 20) |
 | `silkscreen_pcb.kicad_pcb` | footprints, nets and copper as in section 2; zones refilled. 2026-11-12: the same field values on the footprints (section 20) |
 | `silkscreen_pcb.kicad_pro` | three Power net-class patterns for the new nets (`/LED_VIN`, `J6_3V3`, `EINK_3V3`); nothing else, the DRC exclusions are untouched |
-| `silkscreen_pcb.kicad_dru` | **new (2026-11-03):** custom DRC rules. GND pours at least 0.5 mm from the SW nets, and other nets' vias at least 0.4 mm from the two switch nodes ([TRACE_AUDIT.md §1](audit-2026-11-03/TRACE_AUDIT.md#1-changes-made-in-this-pass-u10-corner-case-1-follow-up)). Then pours 0.3 mm from the panel rails and 0.25 mm from the LED-cathode pads, and the `J3`/`J1` footprint rules ([§1b](audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)). Then the `U10` pad-pitch rule ([§1c](audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)) |
-| `KiCad/9.0/3rdparty/TPS923610DRLR/` | **new footprint (2026-11-03):** `footprints.pretty/U_DRL0006A_6L_TI-LAND.kicad_mod`, TI's DRL0006A example land for `U10`. The symbol library `2026-09-06_02-10-40.kicad_sym` adds it to `U10`'s footprint filter. The Ultra Librarian footprints are untouched ([§1c](audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)) |
+| `silkscreen_pcb.kicad_dru` | **new (2026-11-03):** custom DRC rules. GND pours at least 0.5 mm from the SW nets, and other nets' vias at least 0.4 mm from the two switch nodes ([TRACE_AUDIT.md §1](records/audit-2026-11-03/TRACE_AUDIT.md#1-changes-made-in-this-pass-u10-corner-case-1-follow-up)). Then pours 0.3 mm from the panel rails and 0.25 mm from the LED-cathode pads, and the `J3`/`J1` footprint rules ([§1b](records/audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)). Then the `U10` pad-pitch rule ([§1c](records/audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)) |
+| `KiCad/9.0/3rdparty/TPS923610DRLR/` | **new footprint (2026-11-03):** `footprints.pretty/U_DRL0006A_6L_TI-LAND.kicad_mod`, TI's DRL0006A example land for `U10`. The symbol library `2026-09-06_02-10-40.kicad_sym` adds it to `U10`'s footprint filter. The Ultra Librarian footprints are untouched ([§1c](records/audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)) |
 | `fabrication/part_fields.csv` | one new PTC row; `R42` and `R6` moved to other rows. Later: `R1` and `C1` removed. 2026-11-04: the charger rows (section 14). 2026-11-12: the `C38`, `F2` and `U12` rows (section 20) |
 | `docs/REV_1_03_STATUS.md` | this file |
 
@@ -41,10 +41,10 @@ with an order-readiness note, is in [CHANGELOG.md](CHANGELOG.md).
   - straight switch-node feed;
   - direct pin-4 → `C9` ground.
 - **`Q4` gate-drive via:** moved 0.08 mm.
-- **Board-wide trace audit:** [audit-2026-11-03/TRACE_AUDIT.md](audit-2026-11-03/TRACE_AUDIT.md).
-- **Bench tests in theory:** [audit-2026-11-03/BENCH_THEORY.md](audit-2026-11-03/BENCH_THEORY.md), with a copper-level thermal model of `F3` and the sense path as placed.
-- **Certification-readiness review, audited against this board:** [audit-2026-11-03/CERT_REVIEW_AUDIT.md](audit-2026-11-03/CERT_REVIEW_AUDIT.md). It gives verdicts on the external review's items A1–D3 and adds what that review missed (RoHS finish, the module grant's portable exclusion, the library antenna keep-out).
-- **Free fixes from the audit** ([TRACE_AUDIT.md §1b](audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)), copper and rules only, no parts added:
+- **Board-wide trace audit:** [records/audit-2026-11-03/TRACE_AUDIT.md](records/audit-2026-11-03/TRACE_AUDIT.md).
+- **Bench tests in theory:** [records/audit-2026-11-03/BENCH_THEORY.md](records/audit-2026-11-03/BENCH_THEORY.md), with a copper-level thermal model of `F3` and the sense path as placed.
+- **Certification-readiness review, audited against this board:** [records/audit-2026-11-03/CERT_REVIEW_AUDIT.md](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md). It gives verdicts on the external review's items A1–D3 and adds what that review missed (RoHS finish, the module grant's portable exclusion, the library antenna keep-out).
+- **Free fixes from the audit** ([TRACE_AUDIT.md §1b](records/audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)), copper and rules only, no parts added:
   - GND vias at the ESD/TVS parts `CR1`, `U6`, `U7`, `D3`;
   - second vias at 10 of 13 power layer changes;
   - solid ground connections on 16 pads;
@@ -54,13 +54,13 @@ with an order-readiness note, is in [CHANGELOG.md](CHANGELOG.md).
   - footprint-scoped rules for the `J3`/`J1` DRC errors;
   - 15 redundant track segments removed;
   - 14 edge-stitching GND vias.
-- **`U10` on TI's land pattern** ([TRACE_AUDIT.md §1c](audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)):
+- **`U10` on TI's land pattern** ([TRACE_AUDIT.md §1c](records/audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)):
   - new footprint `U_DRL0006A_6L_TI-LAND` (0.67 × 0.30 mm pads, 1.48 mm span), on the board and in the schematic's Footprint field;
   - "U10 pad pitch" rule for the 0.20 mm gaps;
   - `PWM_LED` exit from pin 2 re-routed;
   - pin 4 solid to the pour.
-- **`F2`** stays above the cut line: no room below it. The README's cutting instructions now cover the bare `P+` stub ([TRACE_AUDIT.md §2.3](audit-2026-11-03/TRACE_AUDIT.md#23-board-edges-mounting-holes-and-the-cut-line)).
-- **Teardrops** added by the designer in KiCad (871). **Trace tidy:** 19 traces straightened at 20 places; 17 teardrops on changed track ends removed, re-added later; `C6`'s GND pad solid ([TRACE_AUDIT.md §1d](audit-2026-11-03/TRACE_AUDIT.md#1d-teardrops-and-trace-tidy)).
+- **`F2`** stays above the cut line: no room below it. The README's cutting instructions now cover the bare `P+` stub ([TRACE_AUDIT.md §2.3](records/audit-2026-11-03/TRACE_AUDIT.md#23-board-edges-mounting-holes-and-the-cut-line)).
+- **Teardrops** added by the designer in KiCad (871). **Trace tidy:** 19 traces straightened at 20 places; 17 teardrops on changed track ends removed, re-added later; `C6`'s GND pad solid ([TRACE_AUDIT.md §1d](records/audit-2026-11-03/TRACE_AUDIT.md#1d-teardrops-and-trace-tidy)).
 - **Reference designators** (2026-11-03):
   - **Uniform style:** all 187 visible references are on B.Silkscreen at the board's 0.5 mm height and 0.1 mm stroke, not bold, at 0° or 90°.
     - `R85`, `R86`, `F3`, `F5` and `F6` were 1.0 mm.
@@ -71,12 +71,12 @@ with an order-readiness note, is in [CHANGELOG.md](CHANGELOG.md).
   - **Kept inside outlines:** the ten through-hole buttons and `U4` keep their references inside the part outline, as before.
   - **Exception:** `R22`/`R23` stay under `U4`'s edge, aligned with their columns. `C37` and `U4`'s pads leave no free spot beside them, so a visible spot needs `C37`/`C36` moved.
   - **Checks:** no reference touches a pad, hole, silk line, edge or another reference. DRC silkscreen warnings went from 53 to 44, none of them on a reference.
-- **Layout fixes from the audit review** (2026-11-03, [TRACE_AUDIT.md §1f](audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03)):
-  - **`F3` pour keep-out (T20):** a rule area forbidding pour 1.0 mm around `F3`'s pads on both layers, so the PTC trips as the study intended ([BENCH_THEORY.md §2.4](audit-2026-11-03/BENCH_THEORY.md#24-the-studys-model-with-these-numbers)).
+- **Layout fixes from the audit review** (2026-11-03, [TRACE_AUDIT.md §1f](records/audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03)):
+  - **`F3` pour keep-out (T20):** a rule area forbidding pour 1.0 mm around `F3`'s pads on both layers, so the PTC trips as the study intended ([BENCH_THEORY.md §2.4](records/audit-2026-11-03/BENCH_THEORY.md#24-the-studys-model-with-these-numbers)).
   - **Mounting holes (T17):** copper moved out of the 2.5 mm keep-out at `H1`, `H2`, `H3`, `H5` and `H6`. Three nets can't move without moving parts: `Q3`'s gate, `/P+_FUSE` and `R20`'s net.
   - **Right edge (T10):** `C-`, `W-`, `LED_SW` and `I2C_SDA` moved 0.27 mm in, so `C-` is now 0.746 mm from the edge. One GND via moved.
   - **Checks:** DRC identical to before. 4 teardrops removed, re-added later (section 10, step 9).
-- **Certification-review cheap set** (2026-11-03, [CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)):
+- **Certification-review cheap set** (2026-11-03, [CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)):
   - **A1:** the USB-C shell is tied straight to GND: `J1`'s four shell tabs sit in both GND pours, and `R1`, `C1` and the shell track are gone.
   - **A2:** title blocks 1.03 / 2026-11-03, and `Rev ${REVISION} ${ISSUE_DATE}` on the back silkscreen at (87.09, 138.75).
   - **B2:** GND vias at `U4` pins 1 and 40.
@@ -85,10 +85,10 @@ with an order-readiness note, is in [CHANGELOG.md](CHANGELOG.md).
   - **Wording:** HARDWARE.md §3.1 and §16, and the README's surface finish.
   - **Not done:** B6 and the rest, recorded in [NEXT_REVISION.md §9](NEXT_REVISION.md#9-certification-readiness-items-for-later-recorded-2026-11-03).
   - **Checks:** DRC as before plus one starved thermal on a `J1` shell tab (front only; it is bonded on both layers), ERC unchanged. 15 teardrops removed, re-added later (section 10, step 9).
-- **Independent review** (2026-11-03), [independent-review-2026-11-03/](independent-review-2026-11-03/BOARD_REVIEW.md):
+- **Independent review** (2026-11-03), [records/independent-review-2026-11-03/](records/independent-review-2026-11-03/BOARD_REVIEW.md):
   - **The review:** a block-by-block review, from the design files and datasheets only. No Critical findings; 2 High,
     6 Medium.
-  - **The triage:** [TRIAGE.md](independent-review-2026-11-03/TRIAGE.md) re-rates every finding with this project's
+  - **The triage:** [TRIAGE.md](records/independent-review-2026-11-03/TRIAGE.md) re-rates every finding with this project's
     context.
   - **Four cheap fixes applied:**
     - pour-free areas about 1 mm around P+ and 3V3 at the cut line, on both layers (H-2);
@@ -214,7 +214,7 @@ DRC and ERC were also run on the files copied into the repo, not only on the scr
 
 **Board (2026-11-03).** The designer placed `R85` (78.66, 69.11, 180°) and `R86` (75.0, 70.5, 90°) by hand in KiCad,
 west of `Q1`. `Q1` pad 3 is on `/B-_SENSE`, `C34` is 0.1 µF, and parity DRC is clean.
-[TRACE_AUDIT.md](audit-2026-11-03/TRACE_AUDIT.md) records two follow-ups. A via that sat in `R85`'s pad was moved out.
+[TRACE_AUDIT.md](records/audit-2026-11-03/TRACE_AUDIT.md) records two follow-ups. A via that sat in `R85`'s pad was moved out.
 The 0.2 mm `R85`→`R86` link, which carries about 46 % of the current, is rated at about 4 °C rise at 1 A. The notes below
 are from before the placement.
 
@@ -301,7 +301,7 @@ soft-termination reading rests on an older catalog copy. Samsung's open-mode des
   JLC's placement preview.
 - **Docs and images:** done on 2026-11-05 (section 16). The docs hand-off note (removed from the tree, see the top of this
   file) listed every user-facing change since Rev 1.02, the task for each file (HARDWARE.md, README, BOM.md, THIRD_PARTY.md, the images and
-  PDFs) and the checks they followed. The certification audit's three wording fixes are done ([CERT_REVIEW_AUDIT.md §4](audit-2026-11-03/CERT_REVIEW_AUDIT.md#4-documentation-fixes-queued)):
+  PDFs) and the checks they followed. The certification audit's three wording fixes are done ([CERT_REVIEW_AUDIT.md §4](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#4-documentation-fixes-queued)):
   - HARDWARE.md §16, the antenna "far side" claim;
   - HARDWARE.md §3.1, shield handling, after A1;
   - the README's surface-finish line, which now rules out HASL with lead for RoHS.
@@ -309,35 +309,35 @@ soft-termination reading rests on an older catalog copy. Samsung's open-mode des
   The README, HARDWARE.md and the `production/` file names say 1.03 since 2026-11-05.
 - **Firmware items F3–F7** in NEXT_REVISION §4 are untouched. F11 now describes the BQ21040's `USB_STAT` decode.
 - **Pre-order measurements** from NEXT_REVISION §6 (frontlight PTC bench test, sense-resistor trial, the coincident-peak
-  measurement) have not been done. [audit-2026-11-03/BENCH_THEORY.md](audit-2026-11-03/BENCH_THEORY.md) predicts their
+  measurement) have not been done. [records/audit-2026-11-03/BENCH_THEORY.md](records/audit-2026-11-03/BENCH_THEORY.md) predicts their
   results from the datasheets and a copper model of this board. Of them, the PTC test (on a 1.03 board) and the
   coincident peak still matter; insertion and the hot run are covered by theory.
 
 ## 10. Review checklist in KiCad
 
 1. Open `silkscreen_pcb.kicad_pro`. Tools → **Update PCB from Schematic** should have nothing to change, since parity DRC is clean.
-2. Run DRC with "test for parity". Expect 0 errors. The warnings should be silkscreen ones on artwork and footprint outlines, none on a reference designator (including one `silk_over_copper` at (79.3, 61.4): the cut-line marker over `F5`'s pads, cosmetic), the 5 starved thermals kept on purpose ([TRACE_AUDIT.md §2.5](audit-2026-11-03/TRACE_AUDIT.md#25-ground-pour)) plus a sixth on `J1`'s top-left shell tab on F.Cu ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)), and the 4 button stubs, which the project excludes.
+2. Run DRC with "test for parity". Expect 0 errors. The warnings should be silkscreen ones on artwork and footprint outlines, none on a reference designator (including one `silk_over_copper` at (79.3, 61.4): the cut-line marker over `F5`'s pads, cosmetic), the 5 starved thermals kept on purpose ([TRACE_AUDIT.md §2.5](records/audit-2026-11-03/TRACE_AUDIT.md#25-ground-pour)) plus a sixth on `J1`'s top-left shell tab on F.Cu ([CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)), and the 4 button stubs, which the project excludes.
 3. Look at the layout around `F3` (the two hop vias and the F.Cu `LDO_IN` run under `L2`), `F6` (pads, the two new routes
    and the moved GND via), and `F5`/`CR2` in the arm, including the narrow corridor at x = 100.63.
 4. Refill all zones (B). The pours should not change.
 5. Look over the reference designators on the back (section 1): 67 moved, `F5`/`F6` now shown, `H5`'s moved to the back. `R22`/`R23` are the one pair left under a part (`U4`).
 6. Check `F3`–`F6` in JLC's placement preview when the files are regenerated.
-7. Look over the free fixes of [TRACE_AUDIT.md §1b](audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit) in the 3D viewer, front side. All the new vias are tented and keep their drill holes off the artwork; check you are happy with where they sit.
-8. Check `U10` on its new footprint ([§1c](audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)): the 3D model still sits on the pads. When the production files are regenerated, check its rotation in JLC's placement preview; the footprint origin and orientation did not change.
+7. Look over the free fixes of [TRACE_AUDIT.md §1b](records/audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit) in the 3D viewer, front side. All the new vias are tented and keep their drill holes off the artwork; check you are happy with where they sit.
+8. Check `U10` on its new footprint ([§1c](records/audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)): the 3D model still sits on the pads. When the production files are regenerated, check its rotation in JLC's placement preview; the footprint origin and orientation did not change.
 9. Teardrops are on (TRACE_AUDIT T6). **Done 2026-11-03:** after all the fixes, the designer re-ran the teardrop command
    and refilled. The board has 862 teardrops, including the 36 that earlier edits had removed:
-   - 17 from the trace tidy ([TRACE_AUDIT.md §1d](audit-2026-11-03/TRACE_AUDIT.md#1d-teardrops-and-trace-tidy));
-   - 4 from the layout fixes ([§1f](audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03));
-   - 15 from the certification fixes ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
+   - 17 from the trace tidy ([TRACE_AUDIT.md §1d](records/audit-2026-11-03/TRACE_AUDIT.md#1d-teardrops-and-trace-tidy));
+   - 4 from the layout fixes ([§1f](records/audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03));
+   - 15 from the certification fixes ([CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
 
    After any later track edit, re-run the command and refill.
-10. Look over the certification fixes ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)):
+10. Look over the certification fixes ([CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)):
     - the `C33`/`R7` column beside `U4` pins 1–3;
     - the two GND vias under `U4` at pins 1 and 40;
     - the 8 return vias;
     - `Rev 1.03 2026-11-03` on the back at (87.1, 138.8);
     - `J1`'s four shell tabs on GND in both pours, with `R1`/`C1` gone.
-11. Look over the independent-review fixes ([TRIAGE.md §4](independent-review-2026-11-03/TRIAGE.md#4-applied-on-2026-11-03)):
+11. Look over the independent-review fixes ([TRIAGE.md §4](records/independent-review-2026-11-03/TRIAGE.md#4-applied-on-2026-11-03)):
     - the two pour-free rule areas at the cut line (x 86.2–88.6 and 98.85–102.45, y 60.8–63.1, both layers);
     - the GND via at (48.76, 123.10) beside `U10` pin 4;
     - the back-silk note at (91.7, 136.2), now "unpopulate F4,R44,46,52".
@@ -363,13 +363,13 @@ soft-termination reading rests on an older catalog copy. Samsung's open-mode des
 
 Settled on 2026-11-03:
 - The revision is bumped to 1.03 and printed on the back silkscreen (certification review A2).
-- The certification review's cheap set is applied; B6 and the rest are recorded for later ([CERT_REVIEW_AUDIT.md §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
-- The independent review is triaged. Its four do-now fixes are applied, and the rest is filed in NEXT_REVISION §4, §6 and §10 ([TRIAGE.md](independent-review-2026-11-03/TRIAGE.md)).
+- The certification review's cheap set is applied; B6 and the rest are recorded for later ([CERT_REVIEW_AUDIT.md §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
+- The independent review is triaged. Its four do-now fixes are applied, and the rest is filed in NEXT_REVISION §4, §6 and §10 ([TRIAGE.md](records/independent-review-2026-11-03/TRIAGE.md)).
 - N7 is placed on the board (section 6).
 - N10 is left as is (section 7).
 - Soft-termination MLCCs are skipped (section 8).
-- T3 and T18 are accepted as they are. T12 is already done: the board has a cut-out under the antenna. T5 and T9 are left as is ([TRACE_AUDIT.md §1e](audit-2026-11-03/TRACE_AUDIT.md#1e-owner-review-of-the-open-items-2026-11-03)).
-- T20 (`F3` keep-out), T17 (hole clearances) and T10 (right edge) are applied ([TRACE_AUDIT.md §1f](audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03)).
+- T3 and T18 are accepted as they are. T12 is already done: the board has a cut-out under the antenna. T5 and T9 are left as is ([TRACE_AUDIT.md §1e](records/audit-2026-11-03/TRACE_AUDIT.md#1e-owner-review-of-the-open-items-2026-11-03)).
+- T20 (`F3` keep-out), T17 (hole clearances) and T10 (right edge) are applied ([TRACE_AUDIT.md §1f](records/audit-2026-11-03/TRACE_AUDIT.md#1f-layout-fixes-applied-after-the-review-2026-11-03)).
 
 Settled on 2026-11-04:
 - The TP4056 is replaced by TI's BQ21040 with a board-mounted NTC (owner's choice of "option B" after a cost and
@@ -713,7 +713,7 @@ The right edge was already one dead-straight line (x = 104.2375, y 39 to 146.5).
 Four independent auditors, one lens each (the IC and its power path; the `TS` network, enable logic and status ladder; the
 JLC footprints, placement file, BOMs and order zip; the physical layout), audited the charger block at `7b7d2fb`: 0
 blockers, 0 majors, 13 minors, and nothing that should stop a five-board first article. Report and verbatim lens reports:
-[audit-2026-11-07/BQ21040_AUDIT.md](audit-2026-11-07/BQ21040_AUDIT.md).
+[records/audit-2026-11-07/BQ21040_AUDIT.md](records/audit-2026-11-07/BQ21040_AUDIT.md).
 
 Changed in the docs because of it:
 
@@ -738,7 +738,7 @@ its `FT Rotation Offset` of 180: the YLED1206R numbers its anode 1, KiCad number
 
 A full BOM audit followed: all 70 coded lines of `production/jlc_bom.csv` against JLC's library type, stock and prices, with
 searches for cheaper or better-stocked parts in the same footprint. Report:
-[audit-2026-11-12/BOM_AUDIT.md](audit-2026-11-12/BOM_AUDIT.md). Recommended, all BOM-only (same footprint, no rotation
+[records/audit-2026-11-12/BOM_AUDIT.md](records/audit-2026-11-12/BOM_AUDIT.md). Recommended, all BOM-only (same footprint, no rotation
 change). **The owner approved all three on 2026-11-12, and they were applied the same day**
 ([section 20.3](#203-to-do-agreed-and-done-2026-11-12)):
 
@@ -792,7 +792,7 @@ thermal relief makes no practical difference to the ESD path, but here it brings
 All five items were done on 2026-11-12 with KiCad closed; the checks are in 20.4. The Fabrication Toolkit is not
 installed on the machine used, so `production/bom.csv` was edited by hand for the three codes (item 1).
 
-1. **BOM swaps 1–3** ([BOM_AUDIT.md §2.1](audit-2026-11-12/BOM_AUDIT.md#21-recommended-bom-only-same-footprint-same-function-no-rotation-change)).
+1. **BOM swaps 1–3** ([BOM_AUDIT.md §2.1](records/audit-2026-11-12/BOM_AUDIT.md#21-recommended-bom-only-same-footprint-same-function-no-rotation-change)).
    The footprints stay, and `positions.csv` should come out unchanged.
    - `fabrication/part_fields.csv`: replace the `C38`, `F2` and `U12` rows with these, then run
      `python fabrication/apply_part_fields.py --write`:
@@ -834,7 +834,7 @@ installed on the machine used, so `production/bom.csv` was edited by hand for th
    under the first boards of the new revision.
 4. **README Step 6's `D2` row** (proposed, then accepted with the rest). **Done:** it now says that pad 1, the end next to
    `R59`, is the cathode, and that JLC's part numbers the anode as pin 1, so a pin-1 dot in the preview belongs at the
-   `USB_VBUS` end ([BOM_AUDIT.md §1](audit-2026-11-12/BOM_AUDIT.md#1-diode-orientation-against-the-jlc-parts)).
+   `USB_VBUS` end ([BOM_AUDIT.md §1](records/audit-2026-11-12/BOM_AUDIT.md#1-diode-orientation-against-the-jlc-parts)).
 5. **HARDWARE.md §9.1.1's tab wording.** It called "the four tabs" netless. **Done:** it now says there are eight tabs, two
    per button, each a short `F.Cu` track on the net of the pad it grows from (GND, or the button's ladder net, such as
    `Net-(R60-Pad1)` on `SW2`), and that KiCad reports the four signal tabs as dangling tracks.

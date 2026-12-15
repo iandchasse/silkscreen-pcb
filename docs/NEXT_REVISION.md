@@ -4,7 +4,7 @@ Status: **decided 2026-11-02; N1–N9 are implemented in the Rev 1.03 design fil
 N10 is closed, N11 was dropped, and the BQ21040 charger swap of 2026-11-04 supersedes N9). Where section 5 and the status
 note differ, the status note wins. Base: Rev 1.02 (`silkscreen_pcb.kicad_pcb`). Everything below comes
 from the case 1 repair ([BOARD_FAILURES.md](BOARD_FAILURES.md#case-1-rev-10-frontlight-boost-fault)) and the studies it
-led to in [audit-2026-10-29/](audit-2026-10-29/). Section 2 is the checklist, and section 3 gives each change's exact
+led to in [records/audit-2026-10-29/](records/audit-2026-10-29/). Section 2 is the checklist, and section 3 gives each change's exact
 references, nets, footprints, coordinates and BOM rows, with one link target per change (`#n1-…` to `#n11-…`). The
 studies behind them are linked from each item.
 
@@ -41,17 +41,17 @@ studies behind them are linked from each item.
 
 | # | Change | Schematic | Layout | BOM | Details |
 |---|---|---|---|---|---|
-| **[N1](#n1-frontlight-ptc-f3)** | **Frontlight PTC** | MF-FSMF010X-2 between `LDO_IN` and a new net `LED_VIN` (`C12` pin 2, `L2` pin 1, `U10` `VIN`). `C12` stays on `LED_VIN`, at `U10` | Replaces the via (52.00, 117.80) → `L2` pad 1 link; nearest land is about (48.4, 116.3). Thermally light: 0.25 mm traces, no pour, no thermal vias, close to `U10`/`L2` and away from `U3` and the charger | +1 MF-FSMF010X-2 | [PTC_THERMAL §2](audit-2026-10-29/PTC_THERMAL.md#2-where-it-goes) |
-| **[N2](#n2-touch-supply-ptc-f4-replaces-r42)** | **Touch supply PTC** | `R42` (0 Ω) becomes MF-FSMF010X-2. Use `R66` instead in the alternate touch mapping | Same 0603 pads | `R42` moves to the PTC line | [FOLLOWUP §2](audit-2026-10-29/PROTECTION_FOLLOWUP.md#2-cheap-wins-touch-supply-and-j6-pin-7) |
-| **[N3](#n3-j6-pin-7-ptc-f5)** | **`J6` pin 7 PTC** | MF-FSMF010X-2 between 3V3 and `J6` pin 7 | New 0603 in the B.Cu segment (92.1, 42.1) → pin 7 (88.7, 45.4), thermally light | +1 MF-FSMF010X-2 | [FOLLOWUP §2](audit-2026-10-29/PROTECTION_FOLLOWUP.md#2-cheap-wins-touch-supply-and-j6-pin-7) |
-| **[N4](#n4-move-cr2-to-the-j6-side)** | **Move `CR2`** to the pin side of N3 (as `CR3` already sits after `F2`) | `CR2` from 3V3 to the `J6` pin 7 net | Next to `J6` pin 7 | — | [FOLLOWUP §7.3](audit-2026-10-29/PROTECTION_FOLLOWUP.md#73-move-cr2-to-the-pin-side-of-the-j6-ptc) |
-| **[N5](#n5-e-paper-ptc-f6)** | **E-paper PTC** feeding a new net `EINK_3V3` | MF-FSMF010X-2 from the 3V3 trunk to `EINK_3V3`: `L1` pad 2 and `C10` pad 2 | Re-tap the touch branch upstream (e.g. (86.75, 110.45)) so it is not behind this PTC. `C10` stays on the PTC's output | +1 MF-FSMF010X-2 | [FOLLOWUP §7.1](audit-2026-10-29/PROTECTION_FOLLOWUP.md#71-e-paper-boost-feed-add-the-same-ptc) |
-| **[N6](#n6-panel-logic-supply-from-the-e-paper-ptc)** | **Panel logic on `EINK_3V3`** | `J2` pins 15/16 (`VDDIO`/`VCI`) and `C22` move from the 3V3 trunk to `EINK_3V3` | New trace of about 25 mm from the `L1` area to `J2`; remove the old 3V3 branch | — | [FOLLOWUP §7.2](audit-2026-10-29/PROTECTION_FOLLOWUP.md#72-panel-logic-supply-j2-pins-1516) |
-| **[N7](#n7-dw01a-sense-resistor-r85)** | **`DW01A` sense resistor** | 68 mΩ 1 % `Rs` from `Q1` pin 3 (new net `B-_SENSE`) to GND. `R16` stays on GND | Isolate `Q1` pin 3 from the pour. Put `Rs` in the pocket above-left of pin 3 (move the `UNUSED_GPIO_45` trace), with ≥ 0.4 mm copper and ≥ 2 vias to GND | +1 RL1206FR-070R068L (or 2 × `C25334` 0.1 Ω Basic in parallel) | [FOLLOWUP §3.2–3.3](audit-2026-10-29/PROTECTION_FOLLOWUP.md#32-dw01a-sense-resistor-the-lean) |
-| **[N8](#n8-c34-from-22-nf-to-100-nf)** | **`C34` 2.2 nF → 0.1 µF** (required with N7: keeps the cell-insertion spike off the short-circuit threshold) | value only | — | `C34` moves to the `C14663` line | [FOLLOWUP §3.2](audit-2026-10-29/PROTECTION_FOLLOWUP.md#32-dw01a-sense-resistor-the-lean) |
-| **[N9](#n9-r6-from-47k-to-10k)** | **Charge current: `R6` 4.7 kΩ → 10 kΩ** (about 0.12 A; halves `U11`'s heat) | value only | — | `R6` joins the 10 kΩ `C25804` line; the 4.7 kΩ line goes | [FOLLOWUP §5](audit-2026-10-29/PROTECTION_FOLLOWUP.md#5-charge-current-r6) |
-| **[N10](#n10-move-c36-and-c37)** | ~~**Move `C36`/`C37`** (`SD_VDD`) out of the socket's flex zone~~ **Closed 2026-11-03: left as is** ([REV_1_03_STATUS §7](REV_1_03_STATUS.md#7-n10-closed-left-as-is)) | — | At least 5 mm from `J7`, or turned so the socket's bending axis runs along their length | — | [DURABILITY_AUDIT §3.4](audit-2026-10-29/DURABILITY_AUDIT.md#34-microsd-supply) |
-| **[N11](#n11-front-test-pads-tp6-to-tp18)** | ~~**13 front-side test pads**, TP6–TP18 (bare F.Cu, no paste, no F.SilkS labels)~~ **Dropped 2026-11-02** | new nets as above; most pads join existing nets | Positions are checked clear of the artwork by [tp_front.py](audit-2026-10-29/test-pads/tp_front.py) (map: [tp_front.png](audit-2026-10-29/test-pads/tp_front.png)). Watch TP7 (shares N7's pocket), TP8 (stub on F.Cu) and TP16 (on N6's trace) | — | [FOLLOWUP §8.2](audit-2026-10-29/PROTECTION_FOLLOWUP.md#82-test-pads-front-side-decided-2026-11-02) |
+| **[N1](#n1-frontlight-ptc-f3)** | **Frontlight PTC** | MF-FSMF010X-2 between `LDO_IN` and a new net `LED_VIN` (`C12` pin 2, `L2` pin 1, `U10` `VIN`). `C12` stays on `LED_VIN`, at `U10` | Replaces the via (52.00, 117.80) → `L2` pad 1 link; nearest land is about (48.4, 116.3). Thermally light: 0.25 mm traces, no pour, no thermal vias, close to `U10`/`L2` and away from `U3` and the charger | +1 MF-FSMF010X-2 | [PTC_THERMAL §2](records/audit-2026-10-29/PTC_THERMAL.md#2-where-it-goes) |
+| **[N2](#n2-touch-supply-ptc-f4-replaces-r42)** | **Touch supply PTC** | `R42` (0 Ω) becomes MF-FSMF010X-2. Use `R66` instead in the alternate touch mapping | Same 0603 pads | `R42` moves to the PTC line | [FOLLOWUP §2](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#2-cheap-wins-touch-supply-and-j6-pin-7) |
+| **[N3](#n3-j6-pin-7-ptc-f5)** | **`J6` pin 7 PTC** | MF-FSMF010X-2 between 3V3 and `J6` pin 7 | New 0603 in the B.Cu segment (92.1, 42.1) → pin 7 (88.7, 45.4), thermally light | +1 MF-FSMF010X-2 | [FOLLOWUP §2](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#2-cheap-wins-touch-supply-and-j6-pin-7) |
+| **[N4](#n4-move-cr2-to-the-j6-side)** | **Move `CR2`** to the pin side of N3 (as `CR3` already sits after `F2`) | `CR2` from 3V3 to the `J6` pin 7 net | Next to `J6` pin 7 | — | [FOLLOWUP §7.3](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#73-move-cr2-to-the-pin-side-of-the-j6-ptc) |
+| **[N5](#n5-e-paper-ptc-f6)** | **E-paper PTC** feeding a new net `EINK_3V3` | MF-FSMF010X-2 from the 3V3 trunk to `EINK_3V3`: `L1` pad 2 and `C10` pad 2 | Re-tap the touch branch upstream (e.g. (86.75, 110.45)) so it is not behind this PTC. `C10` stays on the PTC's output | +1 MF-FSMF010X-2 | [FOLLOWUP §7.1](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#71-e-paper-boost-feed-add-the-same-ptc) |
+| **[N6](#n6-panel-logic-supply-from-the-e-paper-ptc)** | **Panel logic on `EINK_3V3`** | `J2` pins 15/16 (`VDDIO`/`VCI`) and `C22` move from the 3V3 trunk to `EINK_3V3` | New trace of about 25 mm from the `L1` area to `J2`; remove the old 3V3 branch | — | [FOLLOWUP §7.2](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#72-panel-logic-supply-j2-pins-1516) |
+| **[N7](#n7-dw01a-sense-resistor-r85)** | **`DW01A` sense resistor** | 68 mΩ 1 % `Rs` from `Q1` pin 3 (new net `B-_SENSE`) to GND. `R16` stays on GND | Isolate `Q1` pin 3 from the pour. Put `Rs` in the pocket above-left of pin 3 (move the `UNUSED_GPIO_45` trace), with ≥ 0.4 mm copper and ≥ 2 vias to GND | +1 RL1206FR-070R068L (or 2 × `C25334` 0.1 Ω Basic in parallel) | [FOLLOWUP §3.2–3.3](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#32-dw01a-sense-resistor-the-lean) |
+| **[N8](#n8-c34-from-22-nf-to-100-nf)** | **`C34` 2.2 nF → 0.1 µF** (required with N7: keeps the cell-insertion spike off the short-circuit threshold) | value only | — | `C34` moves to the `C14663` line | [FOLLOWUP §3.2](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#32-dw01a-sense-resistor-the-lean) |
+| **[N9](#n9-r6-from-47k-to-10k)** | **Charge current: `R6` 4.7 kΩ → 10 kΩ** (about 0.12 A; halves `U11`'s heat) | value only | — | `R6` joins the 10 kΩ `C25804` line; the 4.7 kΩ line goes | [FOLLOWUP §5](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#5-charge-current-r6) |
+| **[N10](#n10-move-c36-and-c37)** | ~~**Move `C36`/`C37`** (`SD_VDD`) out of the socket's flex zone~~ **Closed 2026-11-03: left as is** ([REV_1_03_STATUS §7](REV_1_03_STATUS.md#7-n10-closed-left-as-is)) | — | At least 5 mm from `J7`, or turned so the socket's bending axis runs along their length | — | [DURABILITY_AUDIT §3.4](records/audit-2026-10-29/DURABILITY_AUDIT.md#34-microsd-supply) |
+| **[N11](#n11-front-test-pads-tp6-to-tp18)** | ~~**13 front-side test pads**, TP6–TP18 (bare F.Cu, no paste, no F.SilkS labels)~~ **Dropped 2026-11-02** | new nets as above; most pads join existing nets | Positions are checked clear of the artwork by [tp_front.py](records/audit-2026-10-29/test-pads/tp_front.py) (map: [tp_front.png](records/audit-2026-10-29/test-pads/tp_front.png)). Watch TP7 (shares N7's pocket), TP8 (stub on F.Cu) and TP16 (on N6's trace) | — | [FOLLOWUP §8.2](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#82-test-pads-front-side-decided-2026-11-02) |
 
 **Test pads (N11, dropped 2026-11-02; kept for reference).**
 
@@ -71,13 +71,13 @@ studies behind them are linked from each item.
 - **Per order:** plus $6, for two new Extended parts.
 - **Effective per-board total:** about $1.50 at 5 boards, $0.30 at 100.
 - **Hand-built from DigiKey:** $2.49 in parts per board.
-- Breakdown and cheaper variants: [FOLLOWUP §0](audit-2026-10-29/PROTECTION_FOLLOWUP.md#0-summary).
+- Breakdown and cheaper variants: [FOLLOWUP §0](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#0-summary).
 
-**After layout**, re-run `python docs/audit-2026-10-29/test-pads/tp_front.py`, then DRC.
+**After layout**, re-run `python docs/records/audit-2026-10-29/test-pads/tp_front.py`, then DRC.
 
-**From the 2026-11-03 trace audit.** These are listed with severity and cost in [TRACE_AUDIT.md §0](audit-2026-11-03/TRACE_AUDIT.md#0-summary) and ordered in [§4](audit-2026-11-03/TRACE_AUDIT.md#4-recommendations-in-order).
+**From the 2026-11-03 trace audit.** These are listed with severity and cost in [TRACE_AUDIT.md §0](records/audit-2026-11-03/TRACE_AUDIT.md#0-summary) and ordered in [§4](records/audit-2026-11-03/TRACE_AUDIT.md#4-recommendations-in-order).
 
-**The free ones are now on `1.03`** ([§1b](audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)):
+**The free ones are now on `1.03`** ([§1b](records/audit-2026-11-03/TRACE_AUDIT.md#1b-free-fixes-applied-after-the-audit)):
 
 - ESD grounds;
 - the second power vias (10 of 13);
@@ -93,8 +93,8 @@ studies behind them are linked from each item.
 **Not decided yet:**
 
 - **Two would add one 0603 each:** an HF capacitor at `D5` for the e-paper boost loop, and a capacitor at `J2`'s supply pins.
-- **Two are moves for the next layout pass:** the ESD arrays to their connectors, and `C-` off the edge (which would also let the right edge be stitched). TI's land pattern for `U10` is already on `1.03` ([TRACE_AUDIT.md §1c](audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)).
-- **`F2` stays above the cut line.** No room was found below it: the only strip, at `J5`'s mating face, is covered by a fitted battery plug and carries the polarity label. The cut-edge risk is documented in the README's cutting instructions instead ([TRACE_AUDIT.md §2.3](audit-2026-11-03/TRACE_AUDIT.md#23-board-edges-mounting-holes-and-the-cut-line)).
+- **Two are moves for the next layout pass:** the ESD arrays to their connectors, and `C-` off the edge (which would also let the right edge be stitched). TI's land pattern for `U10` is already on `1.03` ([TRACE_AUDIT.md §1c](records/audit-2026-11-03/TRACE_AUDIT.md#1c-u10-on-tis-example-land-pattern)).
+- **`F2` stays above the cut line.** No room was found below it: the only strip, at `J5`'s mating face, is covered by a fitted battery plug and carries the polarity label. The cut-edge risk is documented in the README's cutting instructions instead ([TRACE_AUDIT.md §2.3](records/audit-2026-11-03/TRACE_AUDIT.md#23-board-edges-mounting-holes-and-the-cut-line)).
 
 The `U10`-corner layout changes from that audit are already on `1.03` (T1).
 
@@ -116,7 +116,7 @@ Each heading below is a stable link target (for example `docs/NEXT_REVISION.md#n
   - No pour or plane on either pad.
   - No vias under the body.
 
-  It trips on its own heat, and copper takes that heat away ([PTC_THERMAL §2](audit-2026-10-29/PTC_THERMAL.md#2-where-it-goes)).
+  It trips on its own heat, and copper takes that heat away ([PTC_THERMAL §2](records/audit-2026-10-29/PTC_THERMAL.md#2-where-it-goes)).
 
 ### N1: Frontlight PTC (F3)
 
@@ -177,7 +177,7 @@ Each heading below is a stable link target (for example `docs/NEXT_REVISION.md#n
   2. Place `R85` in the pocket above-left of pin 3 (about x 83.4–86.4, y 68.9–70.4). The `UNUSED_GPIO_45` trace from (84.78, 68.42) to (83.63, 69.57) must move, and a 1206 also needs the `B−` jog nudged about 0.5 mm. If space is short, an 0805 fits (`0805W4F680MT5E`, `C52472`).
   3. Copper: pin 3 → `R85` 0.4 mm or wider and short; `R85` → GND with at least two vias (reuse the one at (86.4, 68.8)).
 - **No extra Extended fee:** two 0.1 Ω `1206W4F100LT5E` (`C25334`, JLC Basic) in parallel, as `R85` and `R86`. **Chosen 2026-11-03** and in the `1.03` schematic and board: `R85` (78.66, 69.11) and `R86` (75.0, 70.5), west of `Q1`, because the pocket by pin 3 has no room (see [REV_1_03_STATUS.md §6](REV_1_03_STATUS.md#6-n7-and-n8-schematic-and-board)).
-- **Requires N8.** Details: [FOLLOWUP §3.3](audit-2026-10-29/PROTECTION_FOLLOWUP.md#33-sense-resistor-implementation-and-bench-check).
+- **Requires N8.** Details: [FOLLOWUP §3.3](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#33-sense-resistor-implementation-and-bench-check).
 
 ### N8: C34 from 2.2 nF to 100 nF
 
@@ -232,7 +232,7 @@ kept for reference.
 | TP17 | `/PIN_2` | 92.25, 129.25 | via in pad on the `/PIN_2` trace. It is 0.24 mm from the "Thank you all" text; nudge it if it looks crowded |
 | TP18 | GND | 82.25, 81.25 | on the F.Cu GND pour (optional) |
 
-**Clearances.** Every position above clears the front silkscreen, the existing mask openings and other-net copper by at least 0.2 mm, and the board edge by at least 1 mm (checked against Rev 1.02). After N1, N5, N6, N7 and N10 are laid out, run `python docs/audit-2026-10-29/test-pads/tp_front.py` (edit its `PADS` list if a pad moved), then DRC.
+**Clearances.** Every position above clears the front silkscreen, the existing mask openings and other-net copper by at least 0.2 mm, and the board edge by at least 1 mm (checked against Rev 1.02). After N1, N5, N6, N7 and N10 are laid out, run `python docs/records/audit-2026-10-29/test-pads/tp_front.py` (edit its `PADS` list if a pad moved), then DRC.
 
 ### BOM changes
 
@@ -247,7 +247,7 @@ R85,0.068,RL1206FR-070R068L,Yageo,C327066,,YAGEO RL1206FR-070R068L,"same part; D
 - **`R6`:** remove the 4.7 kΩ `R6` line and add `R6` to the 10 kΩ `C25804` line.
 - **`R42`:** remove it from the 0 Ω line `"R42,R44,R46,R52,R73"`.
 - **TP6–TP18:** add them to the test-point handling, excluded from BOM and positions.
-- **Applied on 2026-11-12:** three BOM-only swaps from the [BOM audit](audit-2026-11-12/BOM_AUDIT.md):
+- **Applied on 2026-11-12:** three BOM-only swaps from the [BOM audit](records/audit-2026-11-12/BOM_AUDIT.md):
   `C38` → `C21120`, `F2` → `C269105`, `U12` → `C7827`. The rows, steps and checks are in
   [REV_1_03_STATUS.md §20.3](REV_1_03_STATUS.md#203-to-do-agreed-and-done-2026-11-12).
 
@@ -268,8 +268,8 @@ R85,0.068,RL1206FR-070R068L,Yageo,C327066,,YAGEO RL1206FR-070R068L,"same part; D
 | **F11** | Decode `USB_STAT` for the BQ21040 (Rev 1.03): 1.80–2.60 V on battery; 0.80–1.35 V charging. Above 2.6 V `CHG` is off: split it with `P+` = 2 × `BAT_MONIT`. About 4.0 V or more is full, near 0 V is no cell, and a cell present below about 4.0 V is a stopped charge (10 h timer, input above 6.6 V, or `TS` out of range). Confirm the levels on a board, including with VBUS absent | `CHG` marks only the charge started by plug-in or cell insertion, and the 0.55 V "complete" level went with `STDBY` ([REV_1_03_STATUS §14](REV_1_03_STATUS.md#14-bq21040-charger-2026-11-04)). TI specifies the pins high-impedance when unpowered, so the on-battery level should be 2.20 V (L-4) |
 | **F12** | If `R35`/`R36` change (section 10), move the ladder 2 thresholds with them | UP(2) sits at 2.877 V, at the edge of the ADC's calibrated range (L-5) |
 
-F8–F12 come from the independent review ([TRIAGE.md](independent-review-2026-11-03/TRIAGE.md)).
-[BOARD_REVIEW §4.8](independent-review-2026-11-03/BOARD_REVIEW.md#48-firmware-obligations-imposed-by-the-hardware) lists
+F8–F12 come from the independent review ([TRIAGE.md](records/independent-review-2026-11-03/TRIAGE.md)).
+[BOARD_REVIEW §4.8](records/independent-review-2026-11-03/BOARD_REVIEW.md#48-firmware-obligations-imposed-by-the-hardware) lists
 the other obligations the hardware puts on firmware:
 - `ADIM` timing;
 - `COLOR_SEL` changes only at zero duty;
@@ -293,24 +293,24 @@ the other obligations the hardware puts on firmware:
 - **The `J6` pinout table and README:** 20 mA on pin 7; heavier loads go to pin 12.
 - **BOARD_FAILURES.md:**
   - Mark case 1's "design gap" as addressed in this revision once built.
-  - Replace case 2's "lift `L1`/`C10`" steps with the PTC millivolt method ([FOLLOWUP §8.1](audit-2026-10-29/PROTECTION_FOLLOWUP.md#81-the-ptcs-are-built-in-current-shunts)).
+  - Replace case 2's "lift `L1`/`C10`" steps with the PTC millivolt method ([FOLLOWUP §8.1](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#81-the-ptcs-are-built-in-current-shunts)).
 
 ## 6. Verification
 
-**Before ordering** (on a Rev 1.0 board, by bodge where possible). [BENCH_THEORY.md](audit-2026-11-03/BENCH_THEORY.md)
+**Before ordering** (on a Rev 1.0 board, by bodge where possible). [BENCH_THEORY.md](records/audit-2026-11-03/BENCH_THEORY.md)
 predicts each result from the datasheets and the board's copper, and says which parts still add something.
 
-1. **Frontlight PTC bench test** ([PTC_THERMAL §8](audit-2026-10-29/PTC_THERMAL.md#8-bench-test); predictions in
-   [BENCH_THEORY §2.4–2.6](audit-2026-11-03/BENCH_THEORY.md#26-what-the-bench-test-adds)):
+1. **Frontlight PTC bench test** ([PTC_THERMAL §8](records/audit-2026-10-29/PTC_THERMAL.md#8-bench-test); predictions in
+   [BENCH_THEORY §2.4–2.6](records/audit-2026-11-03/BENCH_THEORY.md#26-what-the-bench-test-adds)):
    - **Where:** best on a 1.03 board, because a bodge on an older board sits in different copper. Measure `F3`'s
      resistance first.
    - **Fault:** a 6.8 Ω stand-in for the short, from the `SW` node to GND, fed at 3.0–5.0 V. Expected worst-part trip
      from 3.0 V: about 6 s now that `F3` has its pour keep-out
-     ([TRACE_AUDIT T20](audit-2026-11-03/TRACE_AUDIT.md#0-summary)); about 30 s without it.
+     ([TRACE_AUDIT T20](records/audit-2026-11-03/TRACE_AUDIT.md#0-summary)); about 30 s without it.
    - **Normal use:** the light at 100 % for 30 min from 3.0 and 3.7 V.
-2. **Sense-resistor trial** ([FOLLOWUP §3.3](audit-2026-10-29/PROTECTION_FOLLOWUP.md#33-sense-resistor-implementation-and-bench-check)).
+2. **Sense-resistor trial** ([FOLLOWUP §3.3](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#33-sense-resistor-implementation-and-bench-check)).
    - **Basis:** these numbers are for the pair as placed. With the copper it is about 62 mΩ from `Q1` pin 3 to ground
-     ([BENCH_THEORY §3.2](audit-2026-11-03/BENCH_THEORY.md#32-the-sense-path-as-placed)); FOLLOWUP gives them for 68 mΩ.
+     ([BENCH_THEORY §3.2](records/audit-2026-11-03/BENCH_THEORY.md#32-the-sense-path-as-placed)); FOLLOWUP gives them for 68 mΩ.
    - **Probing:** with no TP7/TP8 (N11 was dropped), read `/B-_SENSE` at `R85` pad 1 (53.7 mV per amp across `R85`),
      and `OD` at `Q1` pin 6 against `B−`.
    - **Peak current:** measure the coincident battery peak (Wi-Fi TX + SD write + light).
@@ -328,7 +328,7 @@ predicts each result from the datasheets and the board's copper, and says which 
    - **Insertion:** theory says no risk with `C34` = 0.1 µF (BENCH_THEORY §3.4), so 3–5 insertions are enough.
    - **Hot:** theory says the trip falls 4–7 % at 60 °C (§3.5). Optional: repeat the trip point warm.
 3. **Known-good baseline:** record the rail and PTC-pad readings from the repaired case 1 board
-   ([FOLLOWUP §8.3](audit-2026-10-29/PROTECTION_FOLLOWUP.md#83-known-good-baseline)).
+   ([FOLLOWUP §8.3](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#83-known-good-baseline)).
 
 **On the first boards of the new revision:**
 
@@ -343,7 +343,7 @@ predicts each result from the datasheets and the board's copper, and says which 
     (about 39 °C); freeze spray for the cold end (about 0 °C); with `TH1` not fitted, nothing charges;
   - log `TH1` and the cell's temperature through a full charge, the evidence C1 needs (§9);
   - repeat the hot-plug check of HARDWARE.md §3.1: `VIN1` stays at or below 5.6 V.
-  - from the 2026-11-07 audit ([BQ21040_AUDIT.md §4](audit-2026-11-07/BQ21040_AUDIT.md#4-first-article-checks-added-by-this-audit)):
+  - from the 2026-11-07 audit ([BQ21040_AUDIT.md §4](records/audit-2026-11-07/BQ21040_AUDIT.md#4-first-article-checks-added-by-this-audit)):
     - on the bare board before first power-up: `U11` pin 5 to GND and pin 6 to `USB_VBUS` each under 1 Ω (a 180° placement
       error would put pins 2 and 3 there); with a cell attached, `TS` at `C38` pin 1 reads about 0.476 V at 25 °C;
     - `USB_STAT` with USB in and a full cell reads 3.2 V or more (under 2.8 V means `CHG` leakage above about 0.4 µA); read
@@ -363,7 +363,7 @@ predicts each result from the datasheets and the board's copper, and says which 
   on both sides, and no switch rocks when pressed hard. These legs join the ground pour solid on both layers, which can
   leave a hole partly filled.
 
-**From the independent review (2026-11-03;** [BOARD_REVIEW §7](independent-review-2026-11-03/BOARD_REVIEW.md#7-bench-tests-for-the-suspected-items) **has the set-ups):**
+**From the independent review (2026-11-03;** [BOARD_REVIEW §7](records/independent-review-2026-11-03/BOARD_REVIEW.md#7-bench-tests-for-the-suspected-items) **has the set-ups):**
 
 - **M-5, pack wake:** use a pack of the kind actually fitted. Let its own protection lock out by discharging it below its
   cut-off, then plug USB in. If it does not wake, the board needs a USB-time override of the cell detector (section 10).
@@ -373,30 +373,30 @@ predicts each result from the datasheets and the board's copper, and says which 
   BQ21040's pins are high-impedance when unpowered); on a Rev 1.0 board it depends on the TP4056.
 - **L-11, SD switch-on dip:** measure 3V3 at `C32` when `SD_ACTIVATE` powers the card. If it dips by more than 0.2 V, set
   `R78` to 10–22 kΩ.
-- **L-8 (`Q3`/`Q8`):** no bench test needed. Decided 2026-11-04 to keep the circuit as it is, because the owner's boards start and run fine ([TRIAGE §5.1](independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
+- **L-8 (`Q3`/`Q8`):** no bench test needed. Decided 2026-11-04 to keep the circuit as it is, because the owner's boards start and run fine ([TRIAGE §5.1](records/independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do)).
 
-**Process (any board, any revision):** after rework, wash off the flux. This matters most around `U10`/`L2`/`C9`, `J2` pins 18–24 and `J3`, where 17–40 V sits across 0.20–0.27 mm gaps ([TRACE_AUDIT.md §2.2](audit-2026-11-03/TRACE_AUDIT.md#22-spacing-against-voltage)).
+**Process (any board, any revision):** after rework, wash off the flux. This matters most around `U10`/`L2`/`C9`, `J2` pins 18–24 and `J3`, where 17–40 V sits across 0.20–0.27 mm gaps ([TRACE_AUDIT.md §2.2](records/audit-2026-11-03/TRACE_AUDIT.md#22-spacing-against-voltage)).
 
 ## 7. Considered and not adopted
 
 | Option | Why not | Where |
 |---|---|---|
-| PTC in place of `R27` (battery path) | Any PTC that carries the 0.6 A peak without brownout is too low in resistance to trip on a 3–10 Ω short | [FOLLOWUP §3.1](audit-2026-10-29/PROTECTION_FOLLOWUP.md#31-ptc-in-place-of-r27-rejected) |
-| PTC on `SD_VDD` | None keeps the card at 2.7 V or more at 200 mA and also trips on a `U3`-limited short | [FOLLOWUP §4](audit-2026-10-29/PROTECTION_FOLLOWUP.md#4-microsd-supply) |
-| Latching electronic fuse on the boost branch | 14 parts | [BOOST_EFUSE.md](audit-2026-10-29/BOOST_EFUSE.md) |
-| 4-part current limiter on the boost branch | More parts than the PTC; **kept as the fallback** if N1's bench test fails | [BOOST_LIMITER.md](audit-2026-10-29/BOOST_LIMITER.md) |
+| PTC in place of `R27` (battery path) | Any PTC that carries the 0.6 A peak without brownout is too low in resistance to trip on a 3–10 Ω short | [FOLLOWUP §3.1](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#31-ptc-in-place-of-r27-rejected) |
+| PTC on `SD_VDD` | None keeps the card at 2.7 V or more at 200 mA and also trips on a `U3`-limited short | [FOLLOWUP §4](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md#4-microsd-supply) |
+| Latching electronic fuse on the boost branch | 14 parts | [BOOST_EFUSE.md](records/audit-2026-10-29/BOOST_EFUSE.md) |
+| 4-part current limiter on the boost branch | More parts than the PTC; **kept as the fallback** if N1's bench test fails | [BOOST_LIMITER.md](records/audit-2026-10-29/BOOST_LIMITER.md) |
 | Low-quiescent load switch | BGA only | — |
-| Ferrite bead in `U4`'s supply (certification review C2) | Espressif's reference design uses 22 µF + 0.1 µF and no bead, and the rail is LDO-fed | [CERT_REVIEW_AUDIT §1.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
-| Shipping with the cell unplugged (certification review A3) | The board is sold without a cell and has no coin cell; it matters only if a cell ever ships | [CERT_REVIEW_AUDIT §1.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
+| Ferrite bead in `U4`'s supply (certification review C2) | Espressif's reference design uses 22 µF + 0.1 µF and no bead, and the rail is LDO-fed | [CERT_REVIEW_AUDIT §1.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
+| Shipping with the cell unplugged (certification review A3) | The board is sold without a cell and has no coin cell; it matters only if a cell ever ships | [CERT_REVIEW_AUDIT §1.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
 
 **Still open from earlier reviews, not decided here:**
 
-- `C1` as a 1–2 kV MLCC: moot from Rev 1.03, which ties the USB-C shell straight into the GND pours and removes `R1` and `C1` ([CERT_REVIEW_AUDIT §3.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#31-a1-shell-to-gnd)).
+- `C1` as a 1–2 kV MLCC: moot from Rev 1.03, which ties the USB-C shell straight into the GND pours and removes `R1` and `C1` ([CERT_REVIEW_AUDIT §3.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#31-a1-shell-to-gnd)).
 - `J1` mechanical support.
 - `U6` routed flow-through.
 - ~~Fitting `SW6` on boards that will be flashed.~~ Done in Rev 1.04: `SW6` is fitted in the full build (HYP `1TS002A-1600-4300`, `C255782`).
 
-See [DURABILITY_AUDIT §3.5](audit-2026-10-29/DURABILITY_AUDIT.md#35-already-proposed-elsewhere-still-open).
+See [DURABILITY_AUDIT §3.5](records/audit-2026-10-29/DURABILITY_AUDIT.md#35-already-proposed-elsewhere-still-open).
 
 ## 8. Still open from case 1 (bench and owner)
 
@@ -412,37 +412,37 @@ See [DURABILITY_AUDIT §3.5](audit-2026-10-29/DURABILITY_AUDIT.md#35-already-pro
 
 ## 9. Certification-readiness items for later (recorded 2026-11-03)
 
-From the audit of the external certification-readiness review, [CERT_REVIEW_AUDIT.md](audit-2026-11-03/CERT_REVIEW_AUDIT.md).
-The cheap set is on the `1.03` branch: A1, A2, B2, B5, B7's return vias, and the X2/X3/Z1 wording ([CERT_REVIEW_AUDIT §6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
+From the audit of the external certification-readiness review, [CERT_REVIEW_AUDIT.md](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md).
+The cheap set is on the `1.03` branch: A1, A2, B2, B5, B7's return vias, and the X2/X3/Z1 wording ([CERT_REVIEW_AUDIT §6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03)).
 C1 followed on 2026-11-04 with the BQ21040 charger. The rest is recorded here for reference; none of it is decided.
 
 | ID | Item | Why it matters | What it takes | Details |
 |---|---|---|---|---|
-| C1 | Charge temperature limit and charge timer (independent review H-1). **Done in 1.03 (2026-11-04):** `U11` is a BQ21040 with a 10 kΩ NTC (`TH1`) on `TS`, in place of the TP4056 with `TEMP` grounded | **Needed before a safety evaluation.** IEC 62368-1 M.4.2 wants charging stopped when the cell is too hot, and portable equipment is tested beyond its rated ambient | **Done:** charging runs between about 0 and 41 °C at `TH1` (−2…+2 °C and 38…44 °C over tolerances), with a 30 min pre-charge and a 10 h fast-charge timer, and an open NTC stops charging. **Left:** `TH1` sits on the board at (100.6, 93.0), not at the cell, because the spots near the cell needed a 66 mm `TS` route. For a lab, log the cell against `TH1` through a charge (§6), or move the NTC to the cell (leads or a 3-wire pack) in a later revision. The firmware charge-enable override this row used to ask for is no longer needed for the timer; M-5 still wants one (section 10) | [REV_1_03_STATUS §14](REV_1_03_STATUS.md#14-bq21040-charger-2026-11-04), [§3.6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#36-c1-charge-temperature), [TRIAGE](independent-review-2026-11-03/TRIAGE.md) |
-| B1, Z3 | Antenna clearance | GND pour sits about 1 mm from the antenna's sides. Espressif, and KiCad 9's footprint for the module, keep 15 mm clear, which would flag 11 parts here | Step 1: clear the pour from the notch arms (contained). Step 2: move `SW5` and the frontlight block, a re-layout done with the enclosure | [§3.3](audit-2026-11-03/CERT_REVIEW_AUDIT.md#33-b1-and-z3-the-antenna-clearance) |
-| B3 | Frontlight boost 6.5–10 mm from the antenna | Possible Wi-Fi desense | Measure range and throughput with the light at full and off first. The fix is B1 step 2 | [§3.5](audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
-| B4 | Panel capacitors at their `J2` pins (now 5–17 mm away) | Closer to the reference circuit | No legal spots without moving parts (TRACE_AUDIT T5/T9). Check `EINK_3V3` ripple on the first boards (§6) | [§3.5](audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
-| A4 | 1.0–1.2 mm board | −2.5 to −4.1 dB on board-level loops | Changes button plunger heights, stiffness, the `J1` stake fit and the PTC calibration. Only if a pre-scan fails | [§3.5](audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
-| B6 | No B.Cu pour under `L1` | Small either way: the pour also shields | One rule area | [§1.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
-| B7, rest | Return vias at the other 17 fast-signal vias | Return-path loop area | Two spots under `J7` were skipped because the card slides over them. The other 15 have no legal spot, and the USB pair stays as it is (T18) | [§6](audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03) |
-| C3 | 0.1 µF on `VBUS_PRE_FUSE` at `J1` | Input filtering | A hot-plug study first: a ceramic at the connector rings with the cable's inductance | [§1.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
-| D1–D3 | Charge inhibit, switched rails, second I²C bus | Power and bus control | No spare GPIO | [§1.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
-| Z5 | 499 Ω in series with UART0 TX (`U4` pin 37 → `TP2`) | Espressif: it suppresses harmonics | Cheapest: production firmware doesn't log on UART0 and uses USB-Serial-JTAG instead. In hardware it is a new part | [§1.2](audit-2026-11-03/CERT_REVIEW_AUDIT.md#12-what-the-review-missed) |
+| C1 | Charge temperature limit and charge timer (independent review H-1). **Done in 1.03 (2026-11-04):** `U11` is a BQ21040 with a 10 kΩ NTC (`TH1`) on `TS`, in place of the TP4056 with `TEMP` grounded | **Needed before a safety evaluation.** IEC 62368-1 M.4.2 wants charging stopped when the cell is too hot, and portable equipment is tested beyond its rated ambient | **Done:** charging runs between about 0 and 41 °C at `TH1` (−2…+2 °C and 38…44 °C over tolerances), with a 30 min pre-charge and a 10 h fast-charge timer, and an open NTC stops charging. **Left:** `TH1` sits on the board at (100.6, 93.0), not at the cell, because the spots near the cell needed a 66 mm `TS` route. For a lab, log the cell against `TH1` through a charge (§6), or move the NTC to the cell (leads or a 3-wire pack) in a later revision. The firmware charge-enable override this row used to ask for is no longer needed for the timer; M-5 still wants one (section 10) | [REV_1_03_STATUS §14](REV_1_03_STATUS.md#14-bq21040-charger-2026-11-04), [§3.6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#36-c1-charge-temperature), [TRIAGE](records/independent-review-2026-11-03/TRIAGE.md) |
+| B1, Z3 | Antenna clearance | GND pour sits about 1 mm from the antenna's sides. Espressif, and KiCad 9's footprint for the module, keep 15 mm clear, which would flag 11 parts here | Step 1: clear the pour from the notch arms (contained). Step 2: move `SW5` and the frontlight block, a re-layout done with the enclosure | [§3.3](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#33-b1-and-z3-the-antenna-clearance) |
+| B3 | Frontlight boost 6.5–10 mm from the antenna | Possible Wi-Fi desense | Measure range and throughput with the light at full and off first. The fix is B1 step 2 | [§3.5](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
+| B4 | Panel capacitors at their `J2` pins (now 5–17 mm away) | Closer to the reference circuit | No legal spots without moving parts (TRACE_AUDIT T5/T9). Check `EINK_3V3` ripple on the first boards (§6) | [§3.5](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
+| A4 | 1.0–1.2 mm board | −2.5 to −4.1 dB on board-level loops | Changes button plunger heights, stiffness, the `J1` stake fit and the PTC calibration. Only if a pre-scan fails | [§3.5](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#35-b3-b4-a4-not-for-103) |
+| B6 | No B.Cu pour under `L1` | Small either way: the pour also shields | One rule area | [§1.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
+| B7, rest | Return vias at the other 17 fast-signal vias | Return-path loop area | Two spots under `J7` were skipped because the card slides over them. The other 15 have no legal spot, and the USB pair stays as it is (T18) | [§6](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#6-applied-on-2026-11-03) |
+| C3 | 0.1 µF on `VBUS_PRE_FUSE` at `J1` | Input filtering | A hot-plug study first: a ceramic at the connector rings with the cable's inductance | [§1.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
+| D1–D3 | Charge inhibit, switched rails, second I²C bus | Power and bus control | No spare GPIO | [§1.1](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#11-verdict-per-review-item) |
+| Z5 | 499 Ω in series with UART0 TX (`U4` pin 37 → `TP2`) | Espressif: it suppresses harmonics | Cheapest: production firmware doesn't log on UART0 and uses USB-Serial-JTAG instead. In hardware it is a new part | [§1.2](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#12-what-the-review-missed) |
 
 **Paperwork, not layout:**
 
 - **Z2, FCC filing route.** The module's FCC grant excludes portable use: "Separate approval is required for all other
   operating configurations, including portable configurations with respect to 2.1093". Ask a TCB or test lab which route
   applies: a Class II permissive change filed by Espressif, or the host's own FCC ID. The TX-power cap in the certification
-  plan settles the exposure maths, not the filing ([§3.7](audit-2026-11-03/CERT_REVIEW_AUDIT.md#37-z2-the-module-grant-and-portable-use)).
+  plan settles the exposure maths, not the filing ([§3.7](records/audit-2026-11-03/CERT_REVIEW_AUDIT.md#37-z2-the-module-grant-and-portable-use)).
 - **Z4, labels.** E-labels are allowed for e-readers, but the box still needs "Contains FCC ID: 2AC7Z-ESPS3WROOM1" and
   "Contains IC: 21098-ESPS3WROOM1", or the host's own IDs if Z2 ends there.
 - **RoHS.** The README now rules out leaded HASL (Z1). Keep the board house's RoHS statement with the technical file.
 
 ## 10. Independent review items for later (recorded 2026-11-03)
 
-These come from the independent board review, [BOARD_REVIEW.md](independent-review-2026-11-03/BOARD_REVIEW.md), as
-triaged in [TRIAGE.md](independent-review-2026-11-03/TRIAGE.md).
+These come from the independent board review, [BOARD_REVIEW.md](records/independent-review-2026-11-03/BOARD_REVIEW.md), as
+triaged in [TRIAGE.md](records/independent-review-2026-11-03/TRIAGE.md).
 - **Already on the `1.03` branch:** the four cheap fixes (TRIAGE section 4).
 - **Covered elsewhere:** firmware items in §4 (F8–F12), bench items in §6, and H-1, done in 1.03 with the BQ21040
   (C1 in §9).
@@ -454,7 +454,7 @@ The rest is recorded here for reference. None of it is decided.
 | M-5 | The charger cannot wake a pack whose own protection has locked out: the cell detector sees about 0 V | After a week or two in storage the device can look dead, and USB does nothing | If the §6 bench check confirms it: force the charger on for a few seconds after USB plug-in (an RC pulse that holds `Q2` off), or a firmware-driven override. `IO3`, today only on `J6`, could drive it if the header gives it up. The BQ21040 swap does not change the mechanism (the detector now holds `TS` low instead of `CE`), and HARDWARE.md §3.3 already documents the limitation, with handling guidance |
 | M-4 | No input over-voltage protection ahead of `U2`, and `CR1` sits ahead of `F1` | A non-compliant 9–12 V source kills `U2`/`U3`/`U10` and burns `CR1`. Since 2026-11-04 `U11` survives it: the BQ21040 is rated 30 V and stops charging above 6.6 V | A 5 V OVP switch or eFuse (≥ 20 V tolerant, trip about 6 V) ahead of `U2`. Until then, the docs say "5 V USB-C chargers only" |
 | M-2 (hardware) | 3V3 headroom under coincident peaks | Brown-outs at mid to low charge | Only if the §6 peak measurement shows the LDO limiting: TLV757P (1 A, same SOT-23-5; check the pin-out), remove `Q3` (L-8), widen the 0.25 mm battery tracks |
-| L-8 | `Q3` and `Q8` in the battery path. `Q8` is the DW01A's load switch from the EEVblog thread, fitted the other way round to that thread's circuit; by that orientation it is what blocks a reversed cell | — | **Decided 2026-11-04: no change.** The owner's boards start and run fine. The analysis and a reference change are in [TRIAGE §5.1](independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do) |
+| L-8 | `Q3` and `Q8` in the battery path. `Q8` is the DW01A's load switch from the EEVblog thread, fitted the other way round to that thread's circuit; by that orientation it is what blocks a reversed cell | — | **Decided 2026-11-04: no change.** The owner's boards start and run fine. The analysis and a reference change are in [TRIAGE §5.1](records/independent-review-2026-11-03/TRIAGE.md#51-l-8-what-q3-and-q8-do) |
 | L-3 | The power mux may chatter on a weak USB source | Brief input switching | If the bench shows it: hysteresis from `ST` to `PR1`, or a lower threshold through `R38` |
 | L-11 | SD switch-on dip on 3V3 | Possible brown-out at card power-up | If above 0.2 V: `R78` → 10–22 kΩ (value only) |
 | L-5 | Ladder 2's UP(2) level is at the ADC's calibrated limit | Misread power key on cut boards | `R36` 47k and `R35` 27k, together with F12 |

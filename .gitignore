@@ -26,15 +26,15 @@ fabrication/assembly/
 fabrication/*.zip
 
 # Final review (2026-09-19): the reports are tracked; the ~38 MB evidence pack, its tooling and raw agent output are not
-docs/final-review-2026-09-19/evidence/
-docs/final-review-2026-09-19/repo_hygiene/agents/
-docs/final-review-2026-09-19/repo_hygiene/evidence/
-docs/final-review-2026-09-19/repo_hygiene/digest.txt
-docs/final-review-2026-09-19/findings_digest.txt
-docs/final-review-2026-09-19/**/*.json
+docs/records/final-review-2026-09-19/evidence/
+docs/records/final-review-2026-09-19/repo_hygiene/agents/
+docs/records/final-review-2026-09-19/repo_hygiene/evidence/
+docs/records/final-review-2026-09-19/repo_hygiene/digest.txt
+docs/records/final-review-2026-09-19/findings_digest.txt
+docs/records/final-review-2026-09-19/**/*.json
 
 # Audit (2026-09-30): the reports are tracked; the ~31 MB evidence pack (scripts, DRC JSON, netlists) is not
-docs/audit-2026-09-30/evidence/
+docs/records/audit-2026-09-30/evidence/
 
 # Stray manual KiCad position export - production/positions.csv is the placement file
 placement/

@@ -505,7 +505,7 @@ pessimistic. The Bourns MF-NSMF012/48X (1206)
 matches the 0603L010's coverage and holds 69 mA up to about 70 °C instead of 50 °C. Mounting a PTC
 on copper shared with `L2`/`U10` lowers its trip current in a fault, but that is not a guarantee.
 
-**Latching electronic fuse** (studied 2026-10-29, [audit-2026-10-29/BOOST_EFUSE.md](audit-2026-10-29/BOOST_EFUSE.md)).
+**Latching electronic fuse** (studied 2026-10-29, [records/audit-2026-10-29/BOOST_EFUSE.md](records/audit-2026-10-29/BOOST_EFUSE.md)).
 A discrete fuse in the boost feed, no GPIO and no BGA: a 2.7 Ω sense resistor, the AO3401A already on
 the BOM as the switch, three SOT-23 transistors forming a sense stage and a latch, and a 470 nF delay
 capacitor; 14 parts. In 2 451 LTspice runs (generic models, behavioural `U10`) it trips on the 7 Ω
@@ -516,7 +516,7 @@ of drop and about 1 nA of standby current; after a trip it stays latched until b
 removed. Open before adopting: the light's real start-up current, a pulse-rated sense resistor, and
 board space. Fourteen parts is too many for the board, so it is kept as the reference design only.
 
-**4-part current limiter** (studied 2026-10-29, [audit-2026-10-29/BOOST_LIMITER.md](audit-2026-10-29/BOOST_LIMITER.md)).
+**4-part current limiter** (studied 2026-10-29, [records/audit-2026-10-29/BOOST_LIMITER.md](records/audit-2026-10-29/BOOST_LIMITER.md)).
 A 2.7 Ω sense resistor, the AO3401A, one MMBT3906 and a 1 MΩ gate pull-down: the transistor turns on
 at about 0.5 V across the resistor and holds the branch at 0.17–0.20 A (25 °C), at any supply
 voltage. In 774 LTspice runs it holds the 7 Ω `SW` short to 0.23–0.25 W in the short from a 3.0 V cell
@@ -527,10 +527,10 @@ against it. If the light's start-up current is above the limit, `U10` stutters t
 Open before adopting: that start-up current, and the FET's temperature on the board's copper.
 Four parts was still more than wanted.
 
-**Thermally placed PTC** (studied 2026-10-29, [audit-2026-10-29/PTC_THERMAL.md](audit-2026-10-29/PTC_THERMAL.md)).
+**Thermally placed PTC** (studied 2026-10-29, [records/audit-2026-10-29/PTC_THERMAL.md](records/audit-2026-10-29/PTC_THERMAL.md)).
 One Bourns MF-FSMF010X-2 (0603, 0.10 A hold / 0.30 A trip; JLC `C210355`, DigiKey
 118-MF-FSMF010X-2CT-ND; DigiKey stock unconfirmed on 2026-11-02, alternate MF-PSMF010X-2 0805 stocked at
-both, see [PROTECTION_FOLLOWUP.md](audit-2026-10-29/PROTECTION_FOLLOWUP.md)) between `LDO_IN` and a new net `LED_VIN` carrying `C12`,
+both, see [PROTECTION_FOLLOWUP.md](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md)) between `LDO_IN` and a new net `LED_VIN` carrying `C12`,
 `L2` pin 1 and `U10` `VIN`, placed close to `U10` on thermally light pads. An electro-thermal model,
 with the PTC fitted to its datasheet and a swept generic board, shows the current-based arithmetic
 above was too pessimistic: a PTC trips on its own I²R heating, and the high-resistance parts that pass
@@ -565,14 +565,14 @@ the bench test in that study.
   battery log was copied, whether the card was in another board, which firmware ran the font
   download).
 - **Boost-branch current limit: decided 2026-11-02** ([NEXT_REVISION.md](NEXT_REVISION.md)). The
-  thermally placed MF-FSMF010X-2 PTC is adopted (section 6.4, [PTC_THERMAL.md](audit-2026-10-29/PTC_THERMAL.md)).
+  thermally placed MF-FSMF010X-2 PTC is adopted (section 6.4, [PTC_THERMAL.md](records/audit-2026-10-29/PTC_THERMAL.md)).
   Before ordering, run that study's bench test: a 6.8 Ω stand-in for `U10`'s short at 3.0–5.0 V, and the light at
-  100 % for 30 minutes from 3.0 V. The 4-part limiter ([BOOST_LIMITER.md](audit-2026-10-29/BOOST_LIMITER.md)) is the
+  100 % for 30 minutes from 3.0 V. The 4-part limiter ([BOOST_LIMITER.md](records/audit-2026-10-29/BOOST_LIMITER.md)) is the
   fallback. Also: a low-battery message before the board sleeps; a documentation note that a low pack with no USB
   looks like a dead board.
 - **Board-wide fault containment: decided 2026-11-02** ([NEXT_REVISION.md](NEXT_REVISION.md);
-  [DURABILITY_AUDIT.md](audit-2026-10-29/DURABILITY_AUDIT.md), follow-up
-  [PROTECTION_FOLLOWUP.md](audit-2026-10-29/PROTECTION_FOLLOWUP.md)).
+  [DURABILITY_AUDIT.md](records/audit-2026-10-29/DURABILITY_AUDIT.md), follow-up
+  [PROTECTION_FOLLOWUP.md](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md)).
   - **Battery path:** the battery-fed rails have the largest unprotected window, shorts of about 2.6 Ω and up at up to about 5 W. A PTC at `R27` does not work there. A 68 mΩ `DW01A` sense resistor plus `C34` raised to 0.1 µF cuts that to 3.0 W.
   - **3V3 branches:** the 3V3 rail relies on `U3`'s current limit (case 2). The frontlight's PTC part goes in place of `R42` (touch supply), in series with `J6` pin 7 (20 mA budget), and on the e-paper feed, which `J2` shares.
   - **microSD:** firmware keeps the card off after a brownout during SD use, since no PTC fits.
@@ -616,12 +616,12 @@ stiff source; if it must be powered for diagnosis, use a bench supply set to 5 V
   (section 6.3) and the open items (section 7) updated.
 - **2026-10-29.** Section 6.4: PTCs checked against the measured 7 Ω short (none guarantees a trip
   below about 4.0 V), and a latching electronic fuse designed and simulated
-  ([audit-2026-10-29/BOOST_EFUSE.md](audit-2026-10-29/BOOST_EFUSE.md)). At 14 parts it was too large;
-  a 4-part current limiter was simulated next ([BOOST_LIMITER.md](audit-2026-10-29/BOOST_LIMITER.md)),
+  ([records/audit-2026-10-29/BOOST_EFUSE.md](records/audit-2026-10-29/BOOST_EFUSE.md)). At 14 parts it was too large;
+  a 4-part current limiter was simulated next ([BOOST_LIMITER.md](records/audit-2026-10-29/BOOST_LIMITER.md)),
   then a single thermally placed PTC with an electro-thermal model
-  ([PTC_THERMAL.md](audit-2026-10-29/PTC_THERMAL.md)), which is now the lean. A board-wide durability and
-  fault-containment audit followed ([DURABILITY_AUDIT.md](audit-2026-10-29/DURABILITY_AUDIT.md)).
-- **2026-11-02.** Protection follow-up ([PROTECTION_FOLLOWUP.md](audit-2026-10-29/PROTECTION_FOLLOWUP.md)):
+  ([PTC_THERMAL.md](records/audit-2026-10-29/PTC_THERMAL.md)), which is now the lean. A board-wide durability and
+  fault-containment audit followed ([DURABILITY_AUDIT.md](records/audit-2026-10-29/DURABILITY_AUDIT.md)).
+- **2026-11-02.** Protection follow-up ([PROTECTION_FOLLOWUP.md](records/audit-2026-10-29/PROTECTION_FOLLOWUP.md)):
   - **Cheap wins:** the touch and `J6` PTCs were simulated and priced.
   - **Battery path:** a PTC was rejected in favour of a `DW01A` sense resistor.
   - **microSD:** no PTC fits; firmware keeps the card off instead.

@@ -40,7 +40,7 @@ choices. Prices and stock change; check them before ordering.
 
 | Ref(s) | Alternative | **Used** | Why |
 |---|---|---|---|
-| `J1` | GCT USB4085-GF-A `C7095263`, through-hole, $1.04 and 20 joints hand-soldered by the factory | **SHOU HAN TYPE-C 16PIN 2MD(073) `C2765186`**, SMD, 832k in stock, $0.075 @20 (prime/DigiKey part: GCT USB4105-GF-A, $0.80) | 12-pad hybrid land with pegs and plated shield slots, machine-placed: **−$1.60 / −$1.29 / −$1.12 per board at 5 / 30 / 150 boards**, and 20 fewer through-hole joints. Hroparts `C165948` fits the same land. [`docs/audit-2026-10-15/J1_USB_C_OPTIONS.md`](../docs/audit-2026-10-15/J1_USB_C_OPTIONS.md) |
+| `J1` | GCT USB4085-GF-A `C7095263`, through-hole, $1.04 and 20 joints hand-soldered by the factory | **SHOU HAN TYPE-C 16PIN 2MD(073) `C2765186`**, SMD, 832k in stock, $0.075 @20 (prime/DigiKey part: GCT USB4105-GF-A, $0.80) | 12-pad hybrid land with pegs and plated shield slots, machine-placed: **−$1.60 / −$1.29 / −$1.12 per board at 5 / 30 / 150 boards**, and 20 fewer through-hole joints. Hroparts `C165948` fits the same land. [`docs/records/audit-2026-10-15/J1_USB_C_OPTIONS.md`](../docs/records/audit-2026-10-15/J1_USB_C_OPTIONS.md) |
 | `U14` (default RTC) | DS3231MZ+TRL `C107410` (the former default, now `U13`), ±5 ppm, $2.90 @10 / $2.69 @30 | **Micro Crystal RV-8263-C7-32.768KHZ-20PPM-TA-QA `C5137460`**, Extended, **504 in stock** (2026-12-09), $1.29 @10 / $1.13 @30 | ±20 ppm against ±5 ppm, about 190 nA, I²C `0x51`. Both parts are Extended, so the fee count does not change: **−$3.22 / −$2.41 / −$1.81 / −$1.54 per board at 5 / 10 / 30 / 100 boards** (2026-11-05 prices). The firmware probes `0x68` first and falls back to `0x51`. Fit `U13` instead for the ±5 ppm clock |
 | `U13` (DNP alternate) | DS3231MZ+ `C722467` cut tape, $3.60 @10, **324 in stock** | **DS3231MZ+TRL `C107410`**, $2.90 @10, 7.5k stock | identical ADI part on reel — **−$0.70 a part at 10** (−$0.55 at 30), removes a stock risk |
 | `U11` | TP4056-42-ESOP8 `C16581`, JLC **Preferred** (no fee), $0.185 @1 | **TI BQ21040DBVR `C202311`**, Extended, 2.6k stock, $0.41 @1 / $0.34 @50 | a temperature input (`TH1`: charging only between about 0 and 41 °C at `TH1`), 30 min and 10 h timers, a 30 V input rating and a 6.6 V over-voltage stop, none of which the TP4056 had (HARDWARE.md §3.2). The charging block (`U11`, `TH1` `C13564` and, until 2026-11-12, `C38` `C107083` were three Extended types where the TP4056 paid no fee) cost **+$1.42 / +$0.82 / +$0.44 / +$0.27 per board at 5 / 10 / 30 / 100 boards**, fees included, at 2026-11-05 prices. `C38` has since moved to the Basic `C21120` and then (2026-12-09) to the board's own 0.1 µF, so the block costs less than that |
@@ -78,7 +78,7 @@ at least 1,900; the next lowest were `F1` `C269106` (1,952), `L1` `C206267` (2,6
 five TPD4E1U06 `C19829453` (3,184). Check all of them against the batch size. If the RV-8263-C7 runs short, the
 DS3231MZ+TRL `C107410` fits `U13`.
 
-**BOM audit of 2026-11-12; its three swaps were applied the same day** ([docs/audit-2026-11-12/BOM_AUDIT.md](../docs/audit-2026-11-12/BOM_AUDIT.md);
+**BOM audit of 2026-11-12; its three swaps were applied the same day** ([docs/records/audit-2026-11-12/BOM_AUDIT.md](../docs/records/audit-2026-11-12/BOM_AUDIT.md);
 [REV_1_03_STATUS.md §20.3](../docs/REV_1_03_STATUS.md#203-to-do-agreed-and-done-2026-11-12) records the steps and checks).
 All three are same-footprint, and none needs a rotation change:
 
@@ -140,7 +140,7 @@ Isat and the 40 K temperature-rise current: 0.85 A (1.0 A typ). It is 1.2 mm tal
 **`J1`'s footprint change is in the files:** the 12-pad SMD USB-C receptacles (Shou Han `C2765186`, about $0.06–0.08;
 Korean Hroparts `TYPE-C-31-M-12` `C165948`, about $0.13–0.19; LCSC prices, 2026-10-20) cost a fraction of the $1.04
 through-hole GCT and are machine-placed instead of hand-soldered by the factory (about $0.33/board of through-hole
-labor for 20 joints); see `docs/audit-2026-10-15/J1_USB_C_OPTIONS.md`. (An earlier version of this note named HDGC
+labor for 20 joints); see `docs/records/audit-2026-10-15/J1_USB_C_OPTIONS.md`. (An earlier version of this note named HDGC
 1.0-B-16P `C2915479` as a $0.10 THT USB-C; that part is a 1 mm FFC connector, not a USB-C receptacle.)
 
 ### C9: 4.7 µF

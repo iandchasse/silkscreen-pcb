@@ -4,7 +4,7 @@
 # Keep ground pours of other nets further from them than the 0.25 mm net-class clearance, and keep
 # other nets' vias away from the two switch nodes, without flagging the fixed 0.271 mm pad gaps inside
 # U10's 0.5 mm-pitch footprint or the 0.5 mm-pitch FPC connectors.
-# Added for Rev 1.03 after board-failures case 1; see docs/audit-2026-11-03/TRACE_AUDIT.md.
+# Added for Rev 1.03 after board-failures case 1; see docs/records/audit-2026-11-03/TRACE_AUDIT.md.
 
 (rule "SW nets: pour pull-back"
 	(constraint clearance (min 0.5mm))
@@ -27,7 +27,7 @@
 	(condition "(B.Type == 'Zone' && (A.NetName == 'PREVGH' || A.NetName == 'PREVGL' || A.NetName == 'Net-(C13-Pad2)' || A.NetName == 'Net-(C17-Pad2)' || A.NetName == 'Net-(C15-Pad2)' || A.NetName == 'Net-(C20-Pad2)' || A.NetName == 'Net-(C19-Pad2)' || A.NetName == 'Net-(D4-K)')) || (A.Type == 'Zone' && (B.NetName == 'PREVGH' || B.NetName == 'PREVGL' || B.NetName == 'Net-(C13-Pad2)' || B.NetName == 'Net-(C17-Pad2)' || B.NetName == 'Net-(C15-Pad2)' || B.NetName == 'Net-(C20-Pad2)' || B.NetName == 'Net-(C19-Pad2)' || B.NetName == 'Net-(D4-K)'))"))
 
 # Footprint-fixed geometry, waived only between pads of the same footprint and only down to the as-built value, so DRC
-# stays clean but still flags anything closer (see docs/audit-2026-11-03/TRACE_AUDIT.md, section 2.2).
+# stays clean but still flags anything closer (see docs/records/audit-2026-11-03/TRACE_AUDIT.md, section 2.2).
 # J3 frontlight FPC: 0.5 mm pitch leaves 0.2 mm between pads; the SW net class (0.25 mm) cannot apply inside it.
 (rule "J3 FPC pad pitch"
 	(constraint clearance (min 0.2mm))
