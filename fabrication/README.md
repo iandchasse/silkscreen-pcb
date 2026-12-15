@@ -24,7 +24,7 @@ Keep these together as one revision, including the accepted factory copies:
 
 | Record | Local file | Meaning |
 |---|---|---|
-| Gerbers/drills | `production/Silkscreen_Reader_PCB_1.04.zip` | Toolkit output; every layer and drill file matches a fresh `kicad-cli` export (2026-12-09); re-verify after any board change |
+| Gerbers/drills | `production/Silkscreen_Reader_PCB_1.04.zip` | Toolkit output; every layer and drill file matches a fresh `kicad-cli` export (2026-12-15); re-verify after any board change |
 | Placement | `production/positions.csv` | Toolkit CPL: 170 rows, all bottom side; `U13`, `SW6`, `TP3`–`TP5` and the DNP resistors are absent, and so are the bare-copper `TP1`/`TP2` and `H1`–`H6`. The rows for `U2`, `U5`, `D8`, `J4`, `J7`, `U4`, `J1` and `U14` come out corrected for JLC's library footprints from the Toolkit offset fields (see the assembly checklist) |
 | Factory BOM | `production/bom.csv` (+ `designators.csv`, `netlist.ipc`) | Toolkit BOM, populated from the footprints' `LCSC` field — 70 codes over 170 placements. The nine through-hole switches come out on two lines (`MJTP1117_FG` ×7 and `MJTP1117` ×2, same code `C557598`) and the surface-mount `SW11` on its own (`C110293`); `jlc_bom.csv` keeps the nine as one |
 | Upload BOM | `production/jlc_bom.csv` | **The single BOM to upload.** Every part verified against JLC's library (see `BOM.md`); every fitted reference's value and part code cross-checked against the schematic and against the Toolkit's `bom.csv`. DNP parts are listed with an empty part number so JLC skips them |

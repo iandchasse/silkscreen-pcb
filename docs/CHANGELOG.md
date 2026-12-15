@@ -1,9 +1,9 @@
 # Silkscreen mainboard: changelog from Rev 1.0 to Rev 1.04
 
 **Baseline:** Rev 1.0 is `aeb5b39`, the files ordered on 2026-09-21: the boards from that order
-([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-09), whose layout is final but
+([audit-2026-09-30/AUDIT.md](audit-2026-09-30/AUDIT.md)). **Current:** Rev 1.04 (2026-12-15), whose layout is final but
 has not been made yet; Rev 1.03 (2026-11-04, branch `1.03`) is the ordered revision. **Written:** 2026-11-04; Rev 1.04
-added 2026-12-03, revised 2026-12-04, 2026-12-09 and 2026-12-10.
+added 2026-12-03, revised 2026-12-04, 2026-12-09, 2026-12-10 and 2026-12-15.
 
 Revs 1.01 and 1.02 were never built; their changes are included and marked. Part and connection changes are read from
 netlist diffs of each revision, and the board figures from the board files. The details behind each item are in
@@ -128,7 +128,7 @@ touch-option note names `F4`.
 - **`U14` fields:** its Datasheet and Description were still the RV-3028-C7's, on the schematic symbol and the footprint.
   Both now match the RV-8263-C7 library symbol. No production file carried them.
 
-## Rev 1.04 (2026-12-09)
+## Rev 1.04 (2026-12-15)
 
 Room for a variant of the touch panel's flex tail, whose steel-backed IC block is larger and sits closer to the fold,
 plus a surface-mount reset switch and three fewer part types. **No circuit change:** every net and connection is Rev
@@ -190,8 +190,12 @@ voltage rating).
 - **Expansion header `J6`:** the JLC part is now Hong Cheng HC-PM254-8.5H-2x6PW (`C22373932`) in place of the CJT
   A2541HWR-2x6P (`C5333437`), of which JLC had 153 left on 2026-12-09. By the two drawings the holes, body and
   overhang are the same, so neither board nor case changes. About $0.15 a board cheaper.
-- **Factory files:** regenerated 2026-12-10 and again 2026-12-15, after the capacitor move and for the supporters' names
-  (`Silkscreen_Reader_PCB_1.04.zip`;
+- **Revision date (2026-12-15):** both title blocks, schematic and board, read 2026-12-15 (were 2026-12-09), and so does
+  the back-silkscreen label, which is the text `Rev ${REVISION} ${ISSUE_DATE}` and so follows the board's title block.
+  The schematic PDF, the layout PDF, `full-capture.png` and the Gerber zip were regenerated with it; in each only the day
+  changed (09 to 15, in the title block and in the label), and DRC and ERC give the same items as before.
+- **Factory files:** regenerated 2026-12-10 and again 2026-12-15, after the capacitor move, for the supporters' names and
+  for the new revision date (`Silkscreen_Reader_PCB_1.04.zip`;
   the 1.03 zip is in `production/backups/`). In
   `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
   and `C12` joined `C2`'s line and `C38` the 0.1 µF line. `D2` no longer needs a JLC rotation correction. `SW11`, `D2`
