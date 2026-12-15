@@ -168,6 +168,19 @@ voltage rating).
   into the 3.2 mm strip puts `C18`'s pad 0.4 mm inside a margin of 1.5 mm drawn around the plate (an approximate box),
   which is still about 1.1 mm from the plate itself. Track lengths from the pin stubs: `C17` 15.8 → 2.4 mm, `C18`
   9.8 → 11.9 mm, `C19` 8 → 8.4 mm, `C22`'s branch 12.2 → 13.7 mm. DRC reports the same items as before the move.
+- **Supporters' names (2026-12-15):** eight more names on the front silkscreen, 50 in all (`TDS`, `Brandon D`, `Rai S`,
+  `myki224`, `TuxedoMakes`, `Shannon L`, `Vitaly K`, `Chris`, after `Lian K`), at the same type size and line spacing.
+  The box cannot grow downward (the QR codes start 0.7 mm under it and end 0.35 mm above the display-flex slot's
+  edge), so its top edge rose 1.0 mm (to y 117.6), the "made with love by Ian C" heading moved up 0.25 mm, and the
+  text's inner margins shrank (1.0 → 0.6 mm at the sides), which makes room for a seventh line. The top line is split
+  around `H6`'s ring and `SW6`'s two pads, as two separate text items (the box's own first line is blank). The stray
+  full stops that steered the old text around `SW11`'s hole are gone, and no silkscreen now overlaps a solder-mask
+  opening (before, a few letters touched or crossed them, near `SW6` and `SW11`'s hole); the nearest text is about
+  0.07 mm from `SW6`'s pad opening (plotted silkscreen and mask, ±0.05 mm). About 25 mm of line length is free, enough
+  for three or four more names. DRC reports the same items as before.
+- **Renders:** `docs/images/board-top.png` and `board-bottom.png` now show a white solder mask with black silkscreen
+  (JLCPCB's white option) in place of KiCad's default green. Colour is a rendering choice only: the board file sets
+  none, and the factory files carry none.
 - **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
   right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
@@ -177,7 +190,8 @@ voltage rating).
 - **Expansion header `J6`:** the JLC part is now Hong Cheng HC-PM254-8.5H-2x6PW (`C22373932`) in place of the CJT
   A2541HWR-2x6P (`C5333437`), of which JLC had 153 left on 2026-12-09. By the two drawings the holes, body and
   overhang are the same, so neither board nor case changes. About $0.15 a board cheaper.
-- **Factory files:** regenerated 2026-12-10 and again 2026-12-15 after the capacitor move (`Silkscreen_Reader_PCB_1.04.zip`;
+- **Factory files:** regenerated 2026-12-10 and again 2026-12-15, after the capacitor move and for the supporters' names
+  (`Silkscreen_Reader_PCB_1.04.zip`;
   the 1.03 zip is in `production/backups/`). In
   `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
   and `C12` joined `C2`'s line and `C38` the 0.1 µF line. `D2` no longer needs a JLC rotation correction. `SW11`, `D2`
