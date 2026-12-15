@@ -109,7 +109,9 @@ encoding); compare geometry (rasterize or use a viewer) instead.
 - Rev 1.04's changed placements, to check in the preview: `SW11` (ALPS side push, CPL (98.675, −118.023, 270), no
   offset: stem toward the right board edge, both pegs in their holes), `D2` (above), `U7` (CPL (97.0, −123.4, 270)),
   `D6` (CPL angle 90), `J4` at its new place (CPL (90.73, −121.382, 0)), `R14` and `R15` (turned upright beside
-  it, CPL angle 90) and `R60` (turned upright, CPL angle 90). `SW11`'s two unplated boss holes sit 0.1 mm from its own pads (the
+  it, CPL angle 90), `R60` (turned upright, CPL angle 90), `C17` above `J2` (CPL (68.70, −121.90, 180)), `C22` west of
+  `J2` (upright, CPL (65.50, −128.90, 90)) and `C18` and `C19` (upright beside the e-paper ribbon, CPL (83.30, −130.50,
+  90) and (81.30, −130.50, 90)). `SW11`'s two unplated boss holes sit 0.1 mm from its own pads (the
   maker's land): expect a DFM note and slightly trimmed pad corners. JLC's preview has not been seen for Rev 1.04.
 - Reconcile each BOM reference and exact manufacturer/MPN/LCSC code with the accepted order.
   Check the JLC preview for rotation, side and polarity; a matched code alone does not verify these.

@@ -158,6 +158,16 @@ voltage rating).
   `R14` and `R15`; `D6` moved too. By the copper geometry (not simulated), the booster's input loop is smaller
   (28 → 19 mm²) although its ground return from `R14` to `C10` is longer (10.6 → 15.2 mm); the commutation loop
   encloses less (41 → 35 mm²), with a longer ground path from `R14` to `C14` (3.8 → 6.7 mm).
+- **E-paper capacitors off the ribbon's path (2026-12-15):** `C17` and `C22` moved to above `J2`'s pin 5 and west of
+  `J2`, and `C18` and `C19` stand upright side by side in the strip between the ribbon's tongue and the touch tail's
+  plate. Before, all four lay under or against the ribbon. From the board file and the case model's outline of the
+  ribbon (calculated, not measured; the outline is good to about ±0.5 mm at the tongue's edge and ±1–2 mm at its
+  shoulders): `C17` and `C22` are now 2.4 mm and 1.6 mm clear of it; `C18`'s courtyard no longer meets it (before,
+  1.5–1.9 mm²) and `C19`'s overlaps it by 0.3–0.5 mm² (before, 1.5 mm²); the pad copper of `C18` and `C19` over it fell
+  from 1.6 mm² to 0.01 mm², and `C19`'s west pad stands 0.18 mm from the tongue's edge. Fitting two upright capacitors
+  into the 3.2 mm strip puts `C18`'s pad 0.4 mm inside a margin of 1.5 mm drawn around the plate (an approximate box),
+  which is still about 1.1 mm from the plate itself. Track lengths from the pin stubs: `C17` 15.8 → 2.4 mm, `C18`
+  9.8 → 11.9 mm, `C19` 8 → 8.4 mm, `C22`'s branch 12.2 → 13.7 mm. DRC reports the same items as before the move.
 - **Reset switch `SW11`:** ALPS `SKRTLAE010` surface-mount side push (JLC `C110293`) in place of the through-hole
   right-angle switch. Its plunger axis is about 1.8 mm behind the board's back face instead of 2.7 mm, so **a case made
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
@@ -167,8 +177,8 @@ voltage rating).
 - **Expansion header `J6`:** the JLC part is now Hong Cheng HC-PM254-8.5H-2x6PW (`C22373932`) in place of the CJT
   A2541HWR-2x6P (`C5333437`), of which JLC had 153 left on 2026-12-09. By the two drawings the holes, body and
   overhang are the same, so neither board nor case changes. About $0.15 a board cheaper.
-- **Factory files:** regenerated 2026-12-10 (`Silkscreen_Reader_PCB_1.04.zip`; the 1.03 zip is in
-  `production/backups/`). In
+- **Factory files:** regenerated 2026-12-10 and again 2026-12-15 after the capacitor move (`Silkscreen_Reader_PCB_1.04.zip`;
+  the 1.03 zip is in `production/backups/`). In
   `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
   and `C12` joined `C2`'s line and `C38` the 0.1 µF line. `D2` no longer needs a JLC rotation correction. `SW11`, `D2`
   and `R59` add about +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 / 30 / 100 boards, less
@@ -196,13 +206,18 @@ printed model had it 0.5 mm further out). The margins below are calculated, not 
    over the slot's edge. It has about 0.9 mm to spare with the panel flat on the board and is about 0.1 mm short with it
    1.4 mm up, which is nothing next to the ±0.6 mm of figures taken from photos. Fit-test it with the panel 1.4 mm up,
    with a printed model of the board if no board is at hand.
-4. **The e-paper ribbon** now passes over `C17` (1.25 mm tall) and `C22` (0.8 mm), about 8–11 mm from its end. Check
-   that it neither rests on them under tension nor creases.
+4. **The e-paper ribbon** no longer passes over `C17` (1.25 mm tall) or `C22` (0.8 mm): they stand above and west of
+   `J2`. `C17` is about 1.2 mm behind `J2`'s rear face, where its lever opens, and Hirose's open-lever drawing has not
+   been checked against it. `C18` and `C19` (1.25 mm tall) stand upright beside the ribbon's tongue, `C19`'s pad 0.18 mm
+   from its edge on the case model's outline (good to about ±0.5 mm). Check that the lever opens freely, that the ribbon
+   lies flat beside `C18` and `C19` without resting on them, and, with the large-block panel, that its steel plate
+   clears `C18` (about 1.1 mm by the model).
 5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`
    (partly). Their pads now get no solder paste; check that the plate does not touch the bare pads, and tape over them
    if it does.
-6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, and `C3`, `C10`, `C12`, `C38`, `F2`,
-   `U12`, `J6` (whose part codes have changed). None of these has been seen yet.
+6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, `C17`, `C18`, `C19`, `C22` (the last
+   three upright, CPL angle 90), and `C3`, `C10`, `C12`, `C38`, `F2`, `U12`, `J6` (whose part codes have changed). None
+   of these has been seen yet.
 7. **Case:** redraw the reset pinhole and its pin guide, and give the case model the new slot.
 8. **Stock:** as for 1.03, `U10` is the scarce part (64 at JLCPCB on 2026-12-09; its fallback TPS923611 had 6). No
    firmware change is needed.

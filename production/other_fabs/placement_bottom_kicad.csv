@@ -14,12 +14,12 @@ C13,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,82.706649,-127.585676,1
 C14,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,84.003231,-125.553171,180,Bottom
 C15,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,83.995939,-123.529935,180,Bottom
 C16,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,84,-121.5,180,Bottom
-C17,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,81.491876,-135.676561,180,Bottom
-C18,1u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,81.52195,-131.606225,180,Bottom
-C19,1u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,81.508699,-129.604195,180,Bottom
+C17,4.7u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,68.6975,-121.9,0,Bottom
+C18,1u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,83.3,-130.5,90,Bottom
+C19,1u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,81.3,-130.5,90,Bottom
 C20,1u/50V,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,84.01717,-119.490244,180,Bottom
 C21,1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,74.8,-81.2,90,Bottom
-C22,1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,81.474885,-133.617279,180,Bottom
+C22,1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,65.5,-128.9,90,Bottom
 C23,0.1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,74.5,-89.1375,270,Bottom
 C24,0.1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,50.031659,-133.06688,90,Bottom
 C25,1u,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,85.368456,-88.7,0,Bottom
