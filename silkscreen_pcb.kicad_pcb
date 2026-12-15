@@ -13989,7 +13989,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C255782"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14006,7 +14006,7 @@
 		(path "/fc9b1628-e22b-4f15-99f6-6afb70df7fc6")
 		(sheetname "/")
 		(sheetfile "silkscreen_pcb.kicad_sch")
-		(attr through_hole dnp)
+		(attr through_hole)
 		(fp_line
 			(start 6.35 1.85)
 			(end 6.35 1.39)

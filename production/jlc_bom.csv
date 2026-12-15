@@ -62,6 +62,7 @@ MF-FSMF010X-2,"F3,F4,F5,F6",0603,C210355
 68k,R36,0603,C23231
 SW_Push,"SW1,SW2,SW3,SW4,SW5,SW7,SW8,SW9,SW10",插件,C557598
 SKRTLAE010,SW11,SMD,C110293
+1TS002A-1600-4300 BOOT button,SW6,SW_PUSH_1P1T_6x3.5mm,C255782
 AO3401A,"Q3,Q7,Q8",SOT-23,C15127
 BSS138,"Q2,Q5,Q6,Q9",SOT-23,C7420339
 FS8205A,Q1,SOT-23-6,C2830320
@@ -72,7 +73,6 @@ IRLML6346TRPBF,Q4,SOT-23,C67276
 0  DNP (standard build),R66,0603,
 10k  DNP (standard build),R72,0603,
 0  DNP (standard build),R74,0603,
-APEM MJTP1243  DNP (standard build),SW6,SW_PUSH_1P1T_6x3.5mm,
 TestPoint  DNP (standard build),TP3,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,
 TestPoint  DNP (standard build),TP4,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,
 TestPoint  DNP (standard build),TP5,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,

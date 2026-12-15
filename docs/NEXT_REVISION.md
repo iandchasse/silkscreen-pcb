@@ -394,7 +394,7 @@ predicts each result from the datasheets and the board's copper, and says which 
 - `C1` as a 1–2 kV MLCC: moot from Rev 1.03, which ties the USB-C shell straight into the GND pours and removes `R1` and `C1` ([CERT_REVIEW_AUDIT §3.1](audit-2026-11-03/CERT_REVIEW_AUDIT.md#31-a1-shell-to-gnd)).
 - `J1` mechanical support.
 - `U6` routed flow-through.
-- Fitting `SW6` on boards that will be flashed.
+- ~~Fitting `SW6` on boards that will be flashed.~~ Done in Rev 1.04: `SW6` is fitted in the full build (HYP `1TS002A-1600-4300`, `C255782`).
 
 See [DURABILITY_AUDIT §3.5](audit-2026-10-29/DURABILITY_AUDIT.md#35-already-proposed-elsewhere-still-open).
 

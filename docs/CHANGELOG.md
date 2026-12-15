@@ -133,7 +133,7 @@ touch-option note names `F4`.
 Room for a variant of the touch panel's flex tail, whose steel-backed IC block is larger and sits closer to the fold,
 plus a surface-mount reset switch and three fewer part types. **No circuit change:** every net and connection is Rev
 1.03's; the parts that differ are `SW11`, `D2` (new parts), `R59`, `C10`, `C12`, `C38` (values) and `C3` (a higher
-voltage rating).
+voltage rating). The boot button `SW6`, which Rev 1.03 left off, is fitted.
 
 - **`J4`** (touch connector) sits 3.9 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
   1.5 mm of the sideways move, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each
@@ -188,6 +188,18 @@ voltage rating).
   for Rev 1.03 or earlier needs a new reset pinhole** (about 0.9 mm closer to the board).
 - **Power LED:** `D2` is now a red 0603 (KENTO KT-0603R, `C2286`, Basic) under the reset plunger, 0.6 mm tall, and `R59`
   is 4.7 kΩ instead of 2 kΩ. A straight reset pin clears it by at least 0.5 mm.
+- **Boot button `SW6` fitted (2026-12-15):** its do-not-populate flag is cleared in the schematic and the board, so it
+  is in the BOM and the placement file, and its JLC part is the HYP `1TS002A-1600-4300` (`C255782`, Extended,
+  through-hole, soldered by the factory's hand-soldering step; 3,010 in stock on 2026-12-15, where the APEM `MJTP1243`
+  the schematic names had none). The land, copper and every fabrication layer are unchanged: the Gerber and drill
+  files match the previous export, and DRC and ERC give the same items. The two makers' drawings give the same body
+  (6 × 3.5 × 4.3 mm) and a 6.5 mm pin pitch; the HYP cap is white and the APEM black. It makes download mode independent
+  of USB-Serial-JTAG: hold it while tapping `SW11`. Cost: $0.04 a board in parts (JLC's price up to 199 pieces) and two
+  more hand-soldered joints, about $0.03 ([BOM.md](../fabrication/BOM.md#cost)). The legs are 3.5 ± 0.2 mm long on the
+  HYP drawing, so they stand about 1.9 mm proud of the front (calculated: leg less the 1.6 mm board): a case with a
+  midplate behind the board needs a hole for each, or the legs trimmed. The printable cases in `silkscreen-enclosures` have the
+  holes since 2026-12-14, but their copy of the board still lists `SW6` as unfitted. Renders, STEP model, assembly
+  drawing, schematic plot and `13-boot-buttons.png` were regenerated with it.
 - **Board:** 14 more vias (265), teardrops 873, and an eighth design rule for `SW11`'s two boss holes.
 - **Expansion header `J6`:** the JLC part is now Hong Cheng HC-PM254-8.5H-2x6PW (`C22373932`) in place of the CJT
   A2541HWR-2x6P (`C5333437`), of which JLC had 153 left on 2026-12-09. By the two drawings the holes, body and
@@ -196,10 +208,10 @@ voltage rating).
   the back-silkscreen label, which is the text `Rev ${REVISION} ${ISSUE_DATE}` and so follows the board's title block.
   The schematic PDF, the layout PDF, `full-capture.png` and the Gerber zip were regenerated with it; in each only the day
   changed (09 to 15, in the title block and in the label), and DRC and ERC give the same items as before.
-- **Factory files:** regenerated 2026-12-10 and again 2026-12-15, after the capacitor move, for the supporters' names and
-  for the new revision date (`Silkscreen_Reader_PCB_1.04.zip`;
+- **Factory files:** regenerated 2026-12-10 and again 2026-12-15, after the capacitor move, for the supporters' names,
+  for the new revision date and for `SW6` (`Silkscreen_Reader_PCB_1.04.zip`, which `SW6` leaves unchanged;
   the 1.03 zip is in `production/backups/`). In
-  `jlc_bom.csv`, `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
+  `jlc_bom.csv`, `SW6` is on its own through-hole line (`C255782`), `SW11` has its own surface-mount line, `D2` is `C2286`, `R59` joined `R6`'s 4.7 kΩ line, `C3`, `C10`
   and `C12` joined `C2`'s line and `C38` the 0.1 µF line. `D2` no longer needs a JLC rotation correction. `SW11`, `D2`
   and `R59` add about +$0.20 / +$0.26 / +$0.10 / +$0.12 a board in parts and fees at 5 / 10 / 30 / 100 boards, less
   about $0.06 of through-hole assembly labor; the capacitor merges take off more than that at 5 and 10 boards
@@ -236,9 +248,11 @@ printed model had it 0.5 mm further out). The margins below are calculated, not 
    (partly). Their pads now get no solder paste; check that the plate does not touch the bare pads, and tape over them
    if it does.
 6. **JLC placement preview:** `SW11`, `D2`, `U7`, `D6`, `J4`, `R14`, `R15`, `R60`, `C17`, `C18`, `C19`, `C22` (the last
-   three upright, CPL angle 90), and `C3`, `C10`, `C12`, `C38`, `F2`, `U12`, `J6` (whose part codes have changed). None
-   of these has been seen yet.
-7. **Case:** redraw the reset pinhole and its pin guide, and give the case model the new slot.
+   three upright, CPL angle 90), `C3`, `C10`, `C12`, `C38`, `F2`, `U12`, `J6` (whose part codes have changed), and `SW6`
+   (now fitted; a symmetric two-pin part, so only its place matters, and the factory solders it by hand). None of these
+   has been seen yet.
+7. **Case:** redraw the reset pinhole and its pin guide, and give the case model the new slot and the fitted `SW6`
+   (its midplate holes exist; the board copy in `silkscreen-enclosures` lists `SW6` as unfitted).
 8. **Stock:** as for 1.03, `U10` is the scarce part (64 at JLCPCB on 2026-12-09; its fallback TPS923611 had 6). No
    firmware change is needed.
 

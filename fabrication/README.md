@@ -5,7 +5,7 @@ for placements. Board: 2 layers, 60 × 111 mm, 1.6 mm thickness, 1 oz copper.
 
 **Read [DESIGN_REVIEW.md](../DESIGN_REVIEW.md) before releasing files.** It is the only
 engineering verdict/action list.
-The current source (Rev 1.04) has **189 references = 170 fitted (159 SMD + 11 through-hole) + 11 DNP + 8 bare-copper** (H1–H6, TP1, TP2). The files in
+The current source (Rev 1.04) has **189 references = 171 fitted (159 SMD + 12 through-hole) + 10 DNP + 8 bare-copper** (H1–H6, TP1, TP2). The files in
 `production/` are generated from it: the Gerber zip, BOM, placement and `netlist.ipc`.
 Regenerate them after any schematic or PCB edit. **Rev 1.04 has not been built**: check the open items in
 [CHANGELOG.md](../docs/CHANGELOG.md#before-ordering-rev-104) before ordering it.
@@ -25,8 +25,8 @@ Keep these together as one revision, including the accepted factory copies:
 | Record | Local file | Meaning |
 |---|---|---|
 | Gerbers/drills | `production/Silkscreen_Reader_PCB_1.04.zip` | Toolkit output; every layer and drill file matches a fresh `kicad-cli` export (2026-12-15); re-verify after any board change |
-| Placement | `production/positions.csv` | Toolkit CPL: 170 rows, all bottom side; `U13`, `SW6`, `TP3`–`TP5` and the DNP resistors are absent, and so are the bare-copper `TP1`/`TP2` and `H1`–`H6`. The rows for `U2`, `U5`, `D8`, `J4`, `J7`, `U4`, `J1` and `U14` come out corrected for JLC's library footprints from the Toolkit offset fields (see the assembly checklist) |
-| Factory BOM | `production/bom.csv` (+ `designators.csv`, `netlist.ipc`) | Toolkit BOM, populated from the footprints' `LCSC` field — 70 codes over 170 placements. The nine through-hole switches come out on two lines (`MJTP1117_FG` ×7 and `MJTP1117` ×2, same code `C557598`) and the surface-mount `SW11` on its own (`C110293`); `jlc_bom.csv` keeps the nine as one |
+| Placement | `production/positions.csv` | Toolkit CPL: 171 rows, all bottom side; `U13`, `TP3`–`TP5` and the DNP resistors are absent, and so are the bare-copper `TP1`/`TP2` and `H1`–`H6`. The rows for `U2`, `U5`, `D8`, `J4`, `J7`, `U4`, `J1` and `U14` come out corrected for JLC's library footprints from the Toolkit offset fields (see the assembly checklist) |
+| Factory BOM | `production/bom.csv` (+ `designators.csv`, `netlist.ipc`) | Toolkit BOM, populated from the footprints' `LCSC` field — 71 lines carrying a code (68 distinct codes) over 171 placements. The nine through-hole switches come out on two lines (`MJTP1117_FG` ×7 and `MJTP1117` ×2, same code `C557598`), the surface-mount `SW11` on its own (`C110293`) and the through-hole boot button `SW6` on its own (`C255782`); `jlc_bom.csv` keeps the nine as one |
 | Upload BOM | `production/jlc_bom.csv` | **The single BOM to upload.** Every part verified against JLC's library (see `BOM.md`); every fitted reference's value and part code cross-checked against the schematic and against the Toolkit's `bom.csv`. DNP parts are listed with an empty part number so JLC skips them |
 
 The Toolkit files are regenerated locally and are not the same thing as an accepted factory release: matching local
@@ -115,7 +115,7 @@ encoding); compare geometry (rasterize or use a viewer) instead.
   maker's land): expect a DFM note and slightly trimmed pad corners. JLC's preview has not been seen for Rev 1.04.
 - Reconcile each BOM reference and exact manufacturer/MPN/LCSC code with the accepted order.
   Check the JLC preview for rotation, side and polarity; a matched code alone does not verify these.
-- Confirm through-hole soldering for J5, J6 and the fitted through-hole buttons (`SW11` is surface-mount). They are not all SMT parts.
+- Confirm through-hole soldering for J5, J6, `SW6` and the fitted through-hole buttons (`SW11` is surface-mount). They are not all SMT parts.
 - Confirm J7's actual locating-peg fit and approved placement before assembly.
 - The tongue neck is a **single 5.30 × 1.10 mm slot** on `Edge.Cuts` (x 89.59–94.89, y 61.40–62.50), at or
   above JLC's 1.0 mm minimum routed slot, as is the 47.1 × 3.70 mm display-flex slot; no slot DFM note is
@@ -126,7 +126,7 @@ encoding); compare geometry (rasterize or use a viewer) instead.
 
 ## Population and origin
 
-- Full-build DNP: **TP3, TP4, TP5, R43, R45, R58, R66, R72, R74, SW6, U13** — flagged DNP in
+- Full-build DNP: **TP3, TP4, TP5, R43, R45, R58, R66, R72, R74, U13** (`SW6`, the BOOT button, was on this list until Rev 1.03; Rev 1.04 fits it) — flagged DNP in
   both the schematic and the PCB, so Toolkit exports agree with the BOM. `U14` (RV-8263-C7, `C5137460`, ±20 ppm, I²C `0x51`) is
   populated; `U13` (DS3231MZ+TRL, `C107410`, ±5 ppm, I²C `0x68`) is its DNP alternate — fit one RTC or none. The addresses differ,
   so two would not clash on the bus, but the second is wasted money. Keep unselected references in the order when useful for explicit population tracking.

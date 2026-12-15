@@ -42,6 +42,7 @@ Successor to [de-link](https://de-link.me).
 >   - The e-paper capacitors `C13`–`C20` and `C22`, and `R14`, `R15`, `D6`, `F4`, `R43`, `R44`, `R46`, `R52` and `R60`, have new places, and the tracks along the slot moved up with its edge. The QR codes on the front moved up too.
 >   - The unfitted links `R43`, `R45`, `R58` and `R66` get no solder paste ([§8](#8-touch-interface)).
 >   - The reset switch `SW11` is a surface-mount side-push switch (ALPS `SKRTLAE010`) whose plunger sits about 0.9 mm closer to the board ([§9.3](#93-boot--reset)).
+>   - The BOOT button `SW6` is fitted in the full build (HYP `1TS002A-1600-4300`, JLC `C255782`); the footprint was DNP before ([§9.3](#93-boot--reset)).
 >   - The power LED `D2` is an 0603 under the reset plunger, and `R59` is 4.7 kΩ ([§3.1](#31-usb-c-input--protection)).
 > - **Rev 1.03** (2026-11-04). Its changes:
 >   - Four branch PTCs (Bourns MF-FSMF010X-2, 0.10 A hold, 0.30 A trip): `F3` ahead of the frontlight boost (net `/LED_VIN`, [§7](#7-frontlight-driver)); `F4` in the touch supply, in place of `R42` ([§8](#8-touch-interface)); `F5` on `J6` pin 7 (net `J6_3V3`, [§11](#11-expansion-header)); `F6` ahead of the e-paper boost and the panel's logic supply (net `EINK_3V3`, [§6](#6-display-interface)).
@@ -690,10 +691,11 @@ and its driver headaches, and it enables USB Mass Storage (exposing the SD card 
 native DFU. `EN` has 10 kΩ / 1 µF (`R7`/`C5`) startup timing, with `SW11` reset through 100 Ω
 (`R63`). There is **no UART DTR/RTS auto-reset circuit** — UART RX/TX come out on `TP1`/`TP2`.
 
-**Fit `SW6` if you flash firmware that can turn off USB-Serial-JTAG.** `SW6` (BOOT, `IO0`) is DNP in the full
-build, and `IO0` has no other pad, so download mode then depends on USB-Serial-JTAG. Firmware that disables that
-peripheral (for example by claiming the USB-OTG peripheral for mass storage) or that crashes early leaves no way
-back in without soldering to `IO0`. For such firmware, fit an APEM MJTP1243 at `SW6` ([§9.3](#93-boot--reset)).
+**`SW6` is there for firmware that can turn off USB-Serial-JTAG.** `SW6` (BOOT, `IO0`) is fitted from Rev 1.04 (it
+was DNP before), and `IO0` has no other pad, so without it download mode depends on USB-Serial-JTAG. Firmware that
+disables that peripheral (for example by claiming the USB-OTG peripheral for mass storage) or that crashes early leaves
+no way back in without a button or soldering to `IO0`. Hold `SW6` while tapping `SW11` to enter download mode
+([§9.3](#93-boot--reset)).
 
 > **Self-powered USB needs a disconnect policy.** After USB removal the MCU stays powered from
 > the battery, and there is **no dedicated VBUS-sense GPIO**. Espressif's self-powered
@@ -1255,7 +1257,7 @@ against a deep-sleep budget of roughly 60 µA.)
 1. Leave the `MJTP1117` unfitted. If you are ordering assembled boards, take `SW2`, `SW3`, `SW8` and `SW9`
    out of the assembly BOM/CPL (in `production/jlc_bom.csv` they share the grouped `SW_Push` / `C557598` line — edit
    the designator list in that cell — and each has its own row in `production/positions.csv`) or mark them DNP in
-   KiCad the way `SW6` is, so the fab does not fit them.
+   KiCad the way `U13` is, so the fab does not fit them.
 2. **Bridge both tabs first**, before the switch goes in; its body sits over them. Use a normal iron; the GND
    tab is on the ground pour and takes a little more heat than the signal tab (on Rev 1.03 pad 3 is also on the
    pour, with a solid connection, so the GND leg takes the most heat).
@@ -1327,20 +1329,22 @@ Standard ESP32 programming interface:
 | Signal | Circuit | Purpose |
 |---|---|---|
 | `ESP32_EN` | `R7` 10 k pull-up, `C5` 1 µF, `SW11` via `R63` 100 Ω | reset, ~10 ms RC (**populated**) |
-| `ESP32_IO0` | `R13` 10 k pull-up, `SW6` via `R64` 100 Ω | boot mode select (**`SW6` = DNP**; APEM MJTP1243 if fitted) |
+| `ESP32_IO0` | `R13` 10 k pull-up, `SW6` via `R64` 100 Ω | boot mode select (**`SW6` fitted** since Rev 1.04: HYP 1TS002A-1600-4300, `C255782`) |
 
 Holding `IO0` low during reset enters the ROM bootloader; the 100 Ω series resistors limit
 current if firmware ever drives these pins.
 
-**`SW6` (BOOT/`IO0`) is DNP in the full build** — its land is left unpopulated. It uses a
-different land from the side buttons: a vertical 6 × 3.5 × 4.3 mm two-pin THT tactile (**APEM
-MJTP1243**, 6.5 mm pin pitch), not the right-angle `TS365ZJ`. Leaving it off is fine for normal
-flashing: the ESP32-S3's **USB-Serial-JTAG** lets `esptool` trigger download mode over USB-C
-with no BOOT button. The one caveat is recovery — if application firmware fully claims the
-USB-OTG peripheral and hangs, forcing download mode then means momentarily grounding `IO0` by
-hand (it's on `R64`/`R13`). Fit an MJTP1243 (or an equivalent 6 × 3.5 × 4.3 mm part such as ALPS
-SKHLACA010) if you flash firmware that can turn off USB-Serial-JTAG ([§4](#4-the-processor)), or if you want
-hardware boot-mode entry.
+**`SW6` (BOOT/`IO0`) is fitted from Rev 1.04** (it was DNP before). It uses a different land from the side
+buttons: a vertical 6 × 3.5 × 4.3 mm two-pin THT tactile (the schematic names the **APEM MJTP1243**, 6.5 mm pin
+pitch; the JLC build fits the **HYP 1TS002A-1600-4300**, `C255782`, whose drawing gives the same body and pitch), not
+the right-angle `TS365ZJ`. Normal flashing does not need it: the ESP32-S3's **USB-Serial-JTAG** lets `esptool` trigger
+download mode over USB-C with no BOOT button. It is the way back in if application firmware fully claims the USB-OTG
+peripheral and hangs ([§4](#4-the-processor)), and it gives hardware boot-mode entry: hold it while tapping `SW11`.
+(On a board without it, momentarily ground `IO0` by hand; it is on `R64`/`R13`.) It costs about $0.04 of parts and
+two hand-soldered joints a board ([BOM.md](../fabrication/BOM.md#cost)); to leave it off, remove `SW6` from the BOM
+and the CPL, and `R64` then does nothing. As supplied its legs stand about 1.9 mm proud of the front: a case with a
+midplate behind the board needs a hole for each (the `silkscreen-enclosures` midplates have them since 2026-12-14),
+or the legs trimmed.
 
 **`SW11` (reset) is a surface-mount side-push switch (new in Rev 1.04):** ALPS `SKRTLAE010` (LCSC `C110293`),
 about 4.5 × 3.55 mm. Its two common terminals and its metal frame tabs are on GND, the third terminal goes to
@@ -1577,7 +1581,7 @@ Every ESP32-S3 pin, as used (SD series resistors verified against the netlist):
 | 24 | IO47 | — | EPD RST (via `R33`) |
 | 25 | IO48 | — | EPD BUSY (via `R34`) |
 | 26 | IO45 | — | Spare → `J6` pin 3 (strap) |
-| 27 | IO0 | `ESP32_IO0` | Boot mode (SW6, DNP) |
+| 27 | IO0 | `ESP32_IO0` | Boot mode (SW6) |
 | 28–30 | IO35–37 | — (no net) | Reserved for the module's octal PSRAM; not connected on the board |
 | 31 | IO38 | `I2C_SDA` | I²C data |
 | 32 | IO39 | `I2C_SCL` | I²C clock (JTAG-overlapped) |
@@ -1863,6 +1867,7 @@ All x/y figures are board (KiCad page) coordinates, the same frame the STEP and 
 | Mounting bosses | M2 × 6: `H1` (94.241, 51.646) · `H2` (53.900, 70.500) · `H3` (47.987, 145.250) · `H4` (100.487, 145.250) · `H5` (94.600, 72.200) · `H6` (69.200, 117.500); keep bosses and screw heads ≤ **4 mm** diameter, all six GND-plated |
 | Button plunger axis (side, bottom and power buttons) | **≈2.7 mm** behind the bottom face (4.3 mm from the top face), from the 3D model; travel 0.25 mm; force 1.77 N; tip ≈1.5 mm |
 | Reset plunger (`SW11`) | axis **≈1.8 mm** behind the bottom face; Ø2 mm, tip at (100.73, 118.02), 3.5 mm inside the right edge; needs a pinhole in the case ([§9.3](#93-boot--reset)) |
+| BOOT button (`SW6`) legs | plated holes ø 1.3 mm at (79.479, 118.533) and (72.979, 118.533), 6.5 mm apart. The body (6 × 3.5 × 4.3 mm) is behind the bottom face; the legs come through the front face about 1.9 mm proud as supplied (a 3.5 ± 0.2 mm leg on the HYP drawing, less the 1.6 mm board). Trim them, or give a midplate a hole for each ([§9.3](#93-boot--reset)) |
 | Bottom-button centres | x = 55.737 / 67.737 / 80.737 / 92.737 (12 / 13 / 12 mm apart, centred) |
 | Side-button centres | left x = 46.9875, y = 75.25, 89.25; right x = 101.4875, y = 70.25, 84.25, and 52.25 for `SW10`. All five sit 2.75 mm behind their edge, so every plunger tip stands 0.97 mm past it (Rev 1.0 had `SW10` 0.22 mm and `SW1` 0.05 mm off that) |
 | Inner walls | right ≥ x 105.6, left ≤ x 43.1, bottom ≥ y 150.4 (plunger tips) |
@@ -1949,7 +1954,7 @@ A handful of items look like errors in KiCad or in a fab's DFM check. They are d
 | Resistors | 83 | all **0603** (except `R27`, 0805, and `R85`/`R86`, 1206); incl. 15× 33 Ω series, 5× DNP 0 Ω config jumpers plus the DNP 10 kΩ `R72`, 4× cell-polarity detector (R79–R82; `R82` is also the 200 kΩ `TS` pull-down), `R83` DW01A VCC filter, `R84` 1 Ω USB hot-plug damper, `R85` ∥ `R86` 0.1 Ω DW01A current sense |
 | Capacitors | 36 | 23× **0603**, 13× **0805** (HV / bulk — see below); 10× marked 50 V (`C9`, `C11`, `C13`–`C20`) |
 | ICs | 14 | see below; includes the **DNP** alternate RTC `U13` |
-| Switches | 11 | 8 ladder + power (right-angle `TS365ZJ`) + reset `SW11` (SMD ALPS `SKRTLAE010`) + boot `SW6` (APEM MJTP1243, **DNP** → 10 populated) |
+| Switches | 11 | 8 ladder + power (right-angle `TS365ZJ`) + reset `SW11` (SMD ALPS `SKRTLAE010`) + boot `SW6` (through-hole HYP `1TS002A-1600-4300`, `C255782`; all 11 populated) |
 | Diodes | 6 | 3× B5819W, SMAJ26A, PESD2IVN-UX, LED |
 | Connectors | 7 | USB-C, 24p ZIF, 2× 6p ZIF, microSD, 2-pin battery, 2×6 header |
 | Transistors | 9 | 3× AO3401A (Q3/Q7/Q8; see `fabrication/BOM.md`), 4× BSS138 (Q2/Q5/Q6/Q9), IRLML6346 (Q4), FS8205A (Q1, SOT-23-6 — TECH PUBLIC/EVVOSEMI make this MPN in that package; Fortune Semiconductor's own FS8205A is TSSOP-8 only, their SOT-23-6 part is "FS8205" with no A) |
@@ -1959,7 +1964,7 @@ A handful of items look like errors in KiCad or in a fab's DFM check. They are d
 | TVS | 3 | `CR1` SMF6.5CA (VBUS, SOD-123FL, LCSC `C19077501`); `CR2`/`CR3` TSD05CDYFR prime / DOWO SD05C-01FTG (`C5299440`) on `J6`'s 3V3 pin (`J6_3V3`, behind `F5`) and on `J6`'s fused battery pin (`/P+_FUSE`) |
 | Inductors | 2 | 47 µH (charge pump, `L1`), 10 µH (frontlight, `L2`) |
 | Fuse | 6 | `F1` 0805L100WR 1 A PPTC on VBUS; `F2` 0805L075WR 0.75 A PPTC in series with `J6` pin 12 (both 0805); `F3`–`F6` Bourns MF-FSMF010X-2 PTCs, 0.10 A hold / 0.30 A trip (0603, `C210355`) ahead of the frontlight boost (`F3`), in the touch supply (`F4`), on `J6` pin 7 (`F5`) and ahead of the e-paper boost and the panel's logic supply (`F6`) |
-| **Total** | **189** | full build: 170 fitted + 11 DNP (TP3–TP5, R43/R45/R58/R66/R72/R74, SW6, U13) + 8 bare-copper refs (H1–H6, TP1, TP2); includes the six cell-polarity detector parts Q2/Q9/R79–R82 |
+| **Total** | **189** | full build: 171 fitted + 10 DNP (TP3–TP5, R43/R45/R58/R66/R72/R74, U13) + 8 bare-copper refs (H1–H6, TP1, TP2); includes the six cell-polarity detector parts Q2/Q9/R79–R82 |
 
 **Passive case sizes.** The board standardizes on **0603** for hand-solderability at the smallest
 comfortable size. **Thirteen capacitors are 0805** because the value does not exist in 0603 or

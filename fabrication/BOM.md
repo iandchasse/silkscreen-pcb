@@ -7,12 +7,13 @@ Two BOMs are maintained, both generated from the schematic netlist (189 referenc
 | **JLCPCB optimized (standard)** | anyone ordering assembled boards from JLCPCB — the cheapest *verified* parts at every position, checked against JLC's library | [`production/jlc_bom.csv`](../production/jlc_bom.csv) |
 | **Hand-build (DigiKey-style)** | building one or a few boards yourself from easily found Western-distributor parts (GCT MEM2075 microSD, APEM switches, Hirose, TI, onsemi, ADI…) | [`BOM_handbuild_digikey.csv`](BOM_handbuild_digikey.csv) |
 
-Population (all BOMs): **170 placed** (159 SMD + 11 through-hole), **11 DNP** (`TP3 TP4 TP5`, `R43 R45 R58 R66 R72 R74`,
-`SW6`, `U13`), 8 bare-copper refs (`H1–H6`, `TP1`, `TP2`) = 189 references (Rev 1.02: 166 + 11 + 8 = 185). The DNP set is
+Population (all BOMs): **171 placed** (159 SMD + 12 through-hole), **10 DNP** (`TP3 TP4 TP5`, `R43 R45 R58 R66 R72 R74`,
+`U13`), 8 bare-copper refs (`H1–H6`, `TP1`, `TP2`) = 189 references (Rev 1.02: 166 + 11 + 8 = 185). The DNP set is
 flagged in both the schematic and the board, so the Fabrication Toolkit CPL agrees with the BOM. `U14` (Micro Crystal
 RV-8263-C7) is the populated, optional RTC and `U13` (DS3231MZ+TRL) is the DNP alternate: fit one RTC or none. They answer
-on different I²C addresses (`0x51` and `0x68`), so there is no bus conflict. `SW6` (APEM MJTP1243 BOOT button) is DNP
-because USB-Serial-JTAG makes it unnecessary; fit it if you flash firmware that can turn USB-Serial-JTAG off.
+on different I²C addresses (`0x51` and `0x68`), so there is no bus conflict. `SW6`, the BOOT button, is fitted from
+Rev 1.04 (HYP 1TS002A-1600-4300, `C255782`; it was DNP before, because USB-Serial-JTAG makes it unnecessary for normal
+flashing). It is there for firmware that can turn USB-Serial-JTAG off; delete it from the BOM and the CPL to leave it off.
 
 Never fit both parts of an exclusive pair: `R73`/`R74` (joins `3V3` to GND) and, for the two touch pin-order options,
 `F4`/`R43`, `R66`/`R44`, `R45`/`R46` and `R52`/`R58`.
@@ -170,8 +171,10 @@ loading fee, $1.53 for every surface-mount part type.
 
 | Per board, parts + fees (Rev 1.04) | 5 boards | 10 | 30 | 100 |
 |---|--:|--:|--:|--:|
-| a brand-conservative BOM (62 surface-mount types) | $42.88 | $28.20 | $17.20 | $12.23 |
-| **`jlc_bom.csv` (64 surface-mount types)** | **$41.53** | **$26.90** | **$15.94** | **$11.18** |
+| a brand-conservative BOM (62 surface-mount types) | $42.92 | $28.24 | $17.24 | $12.27 |
+| **`jlc_bom.csv` (64 surface-mount types)** | **$41.57** | **$26.94** | **$15.98** | **$11.22** |
+
+*`SW6` (2026-12-15): the BOOT button is fitted, the HYP 1TS002A-1600-4300 `C255782`. JLC sells it at $0.0397 each up to 199 pieces (the next break, $0.0309, starts at 200), and through-hole parts are bought exactly and pay no loading fee, as the other through-hole parts here are costed, so both rows are $0.04 a board above what they were ($42.88 / $28.20 / $17.20 / $12.23 and $41.53 / $26.90 / $15.94 / $11.18). Both rise by the same amount because the APEM `MJTP1243` has no JLC stock, so the brand-conservative BOM would buy the same part. The surface-mount type counts are unchanged. The part's two joints are soldered by the factory and cost about $0.03 a board more (the root README's $0.85 for 52 joints works out to $0.0164 a joint); that is not in this table. The notes below describe the figures without `SW6`.*
 
 *`C3`, `C10`, `C12`, `C38` (2026-12-09): three part types fewer took $0.91 / $0.43 / $0.12 / $0.03 a board off the first row and $0.90 / $0.43 / $0.11 / $0.02 off the second, so the notes below describe figures that much higher. The brand-conservative row no longer keeps a separate Yageo `C38`.*
 
@@ -188,15 +191,15 @@ $33.35 / $23.48 / $15.70 / $11.85 and $30.48 / $21.43 / $14.18 / $10.71; the two
 
 **Rev 1.03 against the Rev 1.02 table** (2026-10-23: $32.48 / $23.03 / $15.58 / $11.94, 25 Extended types, 166 references): the Extended count rises by four, to 29. New: the BQ21040, the NTC, the PTC and the 0.22 µF `C38`. The TP4056 was Preferred and paid no fee, and the RTC swap trades one Extended type for another. Priced on the same day, the charger block (`U11`, `TH1`, `C38`, `R71` out) adds $1.42 / $0.82 / $0.44 / $0.27 a board at 5 / 10 / 30 / 100 boards, the four fuses add $0.59 / $0.41 / $0.25 / $0.19, the sense pair and `C34` net about nothing, and the RTC swap takes off $3.22 / $2.41 / $1.81 / $1.54. Fitting `U13` (DS3231MZ+TRL) instead of `U14` gives $34.06 / $23.93 / $16.09 / $12.26 a board; no RTC at all gives $27.97 / $19.44 / $12.91 / $9.67. Part-price drift since 10-23 is $0.15–$0.43 of the difference: the Rev 1.02 files priced today come to $32.05 / $22.70 / $15.40 / $11.79. All of these figures predate the 2026-11-12 swaps, which take $0.56 / $0.35 / $0.20 / $0.12 off each: `C38` became a Basic part (28 Extended types), and `F2` and `U12` moved to cheaper, better-stocked codes.
 
-Where the money goes at 30 boards (optimized, $15.94/board): ESP32-S3-WROOM-1-N16R8 $4.89 · RV-8263-C7 $1.32 ·
+Where the money goes at 30 boards (optimized, $15.98/board): ESP32-S3-WROOM-1-N16R8 $4.89 · RV-8263-C7 $1.32 ·
 TPS923610 $0.63 · three Samsung 22 µF `C45783` $0.59 · BQ21040 $0.48 · nine TS365ZJ switches $0.47 · TPS2116 $0.29 ·
 Hirose FH34SRJ-24S $0.29 · SKRTLAE010 $0.17 · USB-C receptacle $0.09 · fees $3.26 · everything else ≈ $3.5. Consigning the module and the RTC removes $6.31 (the two lines and their fees).
 
 **PCB + assembly** is not in those files: a 30-board order came to about $624 total against about $338 of parts, so
 about **$9.5/board** went on PCB, SMT, hand-soldered THT, setup and the loading fees together at that quantity. At 5
-boards the loading fees alone are about $20 a board. That quote predates the SMD `J1`, which takes about $0.33 of factory hand-soldering (20 joints) out of each board, Rev 1.03's four extra placements and Rev 1.04's surface-mount reset switch (four fewer through-hole joints); it has not been re-quoted. All-in at 30 boards ≈ **$22/board** (about $12.7 of parts at the prices above, plus that $9.5).
+boards the loading fees alone are about $20 a board. That quote predates the SMD `J1`, which takes about $0.33 of factory hand-soldering (20 joints) out of each board, Rev 1.03's four extra placements, Rev 1.04's surface-mount reset switch (four fewer through-hole joints) and its fitted boot button `SW6` (two more); it has not been re-quoted. All-in at 30 boards ≈ **$22/board** (about $12.7 of parts at the prices above, plus that $9.5).
 
-**Hand-build** (one board, DigiKey-style parts): the Rev 1.02 budget was ≈ **$66 in parts** at live DigiKey single-piece prices, mostly on two lines (the DS3231MZ+ at $13.85 and the ten MJTP1117 switches at $6.13). **Rev 1.03 and 1.04 have not been re-priced on DigiKey**: DigiKey blocked automated lookups on 2026-11-05. The CSV's reference prices now sum to $44.37 ($44.34 for Rev 1.03), down from $56.64. The DS3231MZ+ line (`U13`, now the DNP alternate) is out and the RV-8263-C7 (`U14`, $1.58 at LCSC) is in; the new lines (BQ21040DBVR, `TH1`, `F3`–`F6`, `R85`/`R86`, `C38`, and Rev 1.04's `SW11`) are priced from LCSC, so DigiKey's prices for them will be higher. Taking the same $12.30 off the Rev 1.02 budget gives about **$54 in parts plus DigiKey's premium on those new lines** — before the
+**Hand-build** (one board, DigiKey-style parts): the Rev 1.02 budget was ≈ **$66 in parts** at live DigiKey single-piece prices, mostly on two lines (the DS3231MZ+ at $13.85 and the ten MJTP1117 switches at $6.13). **Rev 1.03 and 1.04 have not been re-priced on DigiKey**: DigiKey blocked automated lookups on 2026-11-05. The CSV's reference prices now sum to $44.49 ($44.37 before `SW6` was fitted, $44.34 for Rev 1.03), down from $56.64. The DS3231MZ+ line (`U13`, now the DNP alternate) is out and the RV-8263-C7 (`U14`, $1.58 at LCSC) is in; the new lines (BQ21040DBVR, `TH1`, `F3`–`F6`, `R85`/`R86`, `C38`, and Rev 1.04's `SW11`) are priced from LCSC, so DigiKey's prices for them will be higher. Taking the same $12.30 off the Rev 1.02 budget gives about **$54 in parts plus DigiKey's premium on those new lines** — before the
 PCB (≈$5–10 each at qty 5) and your time. DW01A is LCSC-only and cheap enough to order alongside (`U11`, the BQ21040DBVR, is now a TI catalogue part; the CSV links a DigiKey search for it and for each new line);
 **`Q1` FS8205A is DigiKey-findable**: Fortune Semiconductor's own "FS8205A" is
 TSSOP-8 only (every datasheet revision, 2009–2016; their SOT-23-6 dual-FET part is "FS8205," no A), but
@@ -265,7 +268,7 @@ Three further choices are in the BOM for cost, against a brand-conservative alte
 |--:|---|---|---|---|---|
 | 9 | SW1 SW2 SW3 SW4 SW5 SW7 SW8 SW9 SW10 | SW_Push | `C557598` | SHOU HAN TS365ZJ right-angle THT tactile | MJTP1117 land. `SW1`–`SW5`, `SW8` and `SW9` use the `MJTP1117_FG` footprint (the frame leg beside the GND pad is tied to GND), `SW7` and `SW10` the plain `MJTP1117`, so the Toolkit's `bom.csv` has two lines (×7 and ×2) with this one code |
 | 1 | SW11 | SW_Push | `C110293` | ALPS `SKRTLAE010` (4.5 × 3.55 mm SMD side push, JLC Extended) | reset; project footprint `alps_skrt:…SKRTLAE010_FG`; check it in the placement preview |
-| — | SW6 | SW_Push | **DNP** | APEM MJTP1243 (6 × 3.5 × 4.3 mm vertical 2-pin THT, 6.5 mm pitch) | BOOT button; different land, TS365ZJ does not fit |
+| 1 | SW6 | SW_Push | `C255782` | HYP 1TS002A-1600-4300 (6 × 3.5 × 4.3 mm vertical 2-pin THT, 6.5 mm pitch; JLC Extended, hand-soldered, 3,010 in stock on 2026-12-15); the schematic's MPN stays the APEM MJTP1243 (DigiKey-findable), which JLC lists with no stock | BOOT button, fitted from Rev 1.04 (DNP before); different land, TS365ZJ does not fit. Both makers' drawings give the same body and pitch (the HYP cap is white). Its legs stand about 1.9 mm proud of the front; the case midplates have a hole for each |
 
 ### Inductors / fuses
 
@@ -330,7 +333,6 @@ Three further choices are in the BOM for cost, against a brand-conservative alte
 | R45 R58 | 0 | touch SDA/SCL swap (alternate to R46/R52) |
 | R72 R74 | 10k / 0 | UP(2) as power button (alternate to R36/R73) — **never fit R73 and R74 together** |
 | TP3 TP4 TP5 | pin header | frontlight test pins (LED_SW, C−, W−) |
-| SW6 | APEM MJTP1243 | BOOT button. Not needed for flashing (USB-Serial-JTAG), but fit it if you flash firmware that can turn USB-Serial-JTAG off. LCSC equivalents if fitting: ALPS SKHLACA010 `C382056`, HYP 1TS002A-1600-4300 `C255782` — confirm the 6.5 mm pin pitch |
 | U13 | DS3231MZ | Alternate RTC — ADI DS3231MZ+TRL, `C107410` (JLC Extended, 7.5k in stock), ±5 ppm temperature-compensated, I²C `0x68`, VBAT-only wiring (HARDWARE.md §10). Costs $2.69 against $1.13 for `U14` at 30 boards; fit **one** of `U13`/`U14`, or neither |
 
 **Exclusive pairs.** Never fit both parts of `R73`/`R74`, `F4`/`R43`, `R66`/`R44`, `R45`/`R46` or `R52`/`R58`: each pair joins two nets that must stay apart (`3V3` and GND for `R73`/`R74`; the touch supply and `TP_INT` for `F4`/`R43` and `R66`/`R44`; `I2C_SCL` and `I2C_SDA` for the other two).
@@ -346,7 +348,7 @@ JLC build; search DigiKey/Mouser by the manufacturer part number.
 | J1 | GCT USB4105-GF-A | 12-pad SMD USB-C (hand-solder the pads and the four shield slots) |
 | J2, J3/J4 | Hirose FH34SRJ-24S-0.5SH(50), FH34SRJ-6S-0.5SH(50) | |
 | J5, J6 | JST S2B-PH-K-S(LF)(SN), Sullins PPPC062LJBN-RC | |
-| SW1–SW5, SW7–SW10 / SW11 / SW6 | APEM MJTP1117 / ALPS SKRTLAE010 (SMD) / MJTP1243 (DNP) | |
+| SW1–SW5, SW7–SW10 / SW11 / SW6 | APEM MJTP1117 / ALPS SKRTLAE010 (SMD) / APEM MJTP1243 (the JLC build fits the HYP equivalent `C255782`) | |
 | Q3 Q7 Q8 / Q4 / Q2 Q5 Q6 Q9 / Q1 | AOS AO3401A (or AO3419) / Infineon IRLML6346TRPBF / onsemi BSS138LT1G / **EVVOSEMI FS8205A (DigiKey PN `26220994`, SOT-23-6)** | Q1: not Fortune Semiconductor — Fortune's own "FS8205A" is TSSOP-8 only; their SOT-23-6 part is "FS8205" (no A). EVVOSEMI's SOT-23-6 "FS8205A" is pin-compatible and DigiKey-stocked |
 | U2 U3 U10 U12 / U14 (U13 DNP) / U1 U6–U9 | TI TPS2116DRLR, TLV75533PDBVR, TPS923610DRLR, SN74LVC1G04DBVR / Micro Crystal RV-8263-C7-32.768KHZ-20PPM-TA-QA (ADI DS3231MZ+ if you fit `U13` instead) / TI TPD4E1U06DBVR | |
 | U11 / U5 | TI BQ21040DBVR / DW01A | DW01A is LCSC-only; order it from LCSC. The BQ21040DBVR is a TI catalogue part |

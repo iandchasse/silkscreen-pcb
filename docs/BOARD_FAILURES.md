@@ -777,7 +777,8 @@ Record every reading in this section and the cause in the update log.
 ### 7. Process notes
 
 - Fit `SW6` (a through-hole tactile switch, about $0.10) on boards that will be flashed, instead of
-  using tweezers next to the charge-pump nodes.
+  using tweezers next to the charge-pump nodes. (Rev 1.04 fits it in the full build, with the HYP
+  `1TS002A-1600-4300`, `C255782`, about $0.04.)
 - Current-limit the first power-up of every board (a bench supply at 5 V and 300 mA, or a USB
   current limiter). `F1` holds 1 A and PD chargers deliver 3 A.
 - Record `3V3` to ground and `VBUS` to ground of each board before its first power-up; one that

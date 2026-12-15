@@ -220,7 +220,7 @@ for you, instead of shipping you a bare board.
 You get a table with one row per part. Most rows will be matched.
 
 - **Rows with a blank part number are meant to be blank.** These references (`TP3 TP4 TP5`,
-  `R43 R45 R58 R66 R72 R74`, `SW6` and `U13`, the alternate clock chip; the board uses `U14`) are
+  `R43 R45 R58 R66 R72 R74` and `U13`, the alternate clock chip; the board uses `U14`) are
   tagged *"DNP (standard build)"*. **DNP** means "do not populate": a spot on the board
   deliberately left empty. **Leave them unselected.**
 - **Every other row must show a match.** If a row says *No Parts Selected* or *out of stock*, or
@@ -311,16 +311,16 @@ screenshot of the corrected preview**. Click **Next**.
 
 Several parts have legs that pass through the board rather than sitting on its surface. That is
 **THT** (through-hole technology), as opposed to **SMD** (surface-mount) for everything else. They
-are the battery connector `J5`, the expansion header `J6` and the nine buttons `SW1` to `SW5` and
-`SW7` to `SW10` (the reset switch `SW11` is surface-mount since Rev 1.04). They are already in the files you uploaded, so this is
+are the battery connector `J5`, the expansion header `J6`, the nine buttons `SW1` to `SW5` and
+`SW7` to `SW10`, and the boot button `SW6` (the reset switch `SW11` is surface-mount since Rev 1.04). They are already in the files you uploaded, so this is
 a choice, not extra work:
 
 - **Let the factory solder them.** JLCPCB charges a one-off hand-soldering fee plus a small amount
-  per joint (50 joints), which comes to about **$0.82 per assembled board** on top of the fee. It adds about a
+  per joint (52 joints), which comes to about **$0.85 per assembled board** on top of the fee. It adds about a
   day. Confirm on the quote page that through-hole soldering
   appears as a line item.
 - **Solder them yourself.** You get the parts loose and solder them yourself: the JST battery
-  connector, the 12-pin expansion header and the buttons. Worth doing if you own a decent iron.
+  connector, the 12-pin expansion header, the buttons and the boot button. Worth doing if you own a decent iron.
   (The USB-C socket `J1` is an SMD part and is not in this list; on a hand-built board it is the
   fiddly one, with twelve small pads and four shield tabs. Each pad has a 0.3 mm tail of bare copper behind
   the socket for the iron, so keep the tip off the plastic. Solder the tabs too: they carry the
@@ -416,19 +416,22 @@ Notes:
 - Leaving a button off needs nothing else changed. Its ladder resistor then does nothing and can be
   left off with it, but fitting it is harmless. Keep a ladder's pull-up and filter (`R4`/`C27`
   bottom, `R28`/`C28` side) as long as any key on that ladder is fitted.
-- `SW6` (boot button) and `TP3`-`TP5` are not fitted in the full build. `R64` (100 Ω) is fitted
-  but only connects `SW6`, so it does nothing unless you fit the boot button.
+- `TP3`-`TP5` are not fitted in the full build. `SW6` (the boot button) is, from Rev 1.04 on, with its series
+  resistor `R64` (100 Ω); if you leave `SW6` off, `R64` does nothing and can go with it.
 - Per-board part totals are in [`fabrication/BOM.md`](fabrication/BOM.md).
 
 ### Getting into download mode
 
-`SW6`, the BOOT button, is left unfitted to save cost. You will normally never need it: the
-ESP32-S3 has native USB, so it presents itself to your computer without any button press. If you
-ever do need download mode (a firmware that has wedged the USB stack, for instance), bridge the
-two `SW6` pads with a pair of metal tweezers while you tap **RESET** (`SW11`).
+`SW6`, the BOOT button, is fitted on Rev 1.04 (HYP 1TS002A-1600-4300, LCSC `C255782`, about $0.04). You will
+normally never need it: the ESP32-S3 has native USB, so it presents itself to your computer without any button
+press. If you ever do need download mode (a firmware that has wedged the USB stack, for instance), hold `SW6`
+down while you tap **RESET** (`SW11`). On a board without it (Rev 1.03 and earlier leave it off), bridge the two
+`SW6` pads with a pair of metal tweezers instead.
 
-If you plan to flash firmware that can turn USB-Serial-JTAG off, fit `SW6` (APEM MJTP1243) when you
-build the board, so that the button is there when you need download mode.
+It is there for firmware that can turn USB-Serial-JTAG off, which leaves no other way into download mode. To build
+without it, delete `SW6` from the BOM and the CPL. As the switch comes, its two legs stand about 1.9 mm proud of the
+front: a case with a midplate behind the board needs a hole for each leg (the printable cases in
+`silkscreen-enclosures` have them since 2026-12-14) or the legs trimmed.
 
 `SW11` (RESET) is set back from the board edge on purpose: it is meant to be pressed through a
 pin-hole in the case with a paperclip, not by a finger. On Rev 1.04 its plunger is about 1.8 mm
@@ -547,7 +550,7 @@ What you need in order to design around it:
 | **Power** | USB-C in, TI BQ21040 charger (about 115 mA, with a temperature sensor), DW01A + FS8205A cell protection, TPS2116 priority mux, TLV75533P 3V3 LDO, resettable fuses on the USB input, on `J6` pin 12 and on four supply branches (frontlight, touch, `J6` pin 7, e-paper) |
 | **Battery** | Single-cell 4.2 V-charge Li-ion/LiPo on a JST-PH 2.0 mm 2-pin connector (`J5` pin 1 = negative) |
 | **Storage** | push-push microSD in 4-bit SDMMC, power-gated |
-| **Input** | 8 buttons on two ADC resistor ladders, a wake/power **button** (`SW10`, a wake input, not a hardware power switch; the 3.3 V rail is always live) and reset (`SW11`); a BOOT button footprint (`SW6`) is left unpopulated because USB-Serial-JTAG makes it unnecessary |
+| **Input** | 8 buttons on two ADC resistor ladders, a wake/power **button** (`SW10`, a wake input, not a hardware power switch; the 3.3 V rail is always live), reset (`SW11`) and a BOOT button (`SW6`, fitted from Rev 1.04; earlier revisions left it off because USB-Serial-JTAG makes it unnecessary for normal flashing) |
 | **RTC** | `U14`, Micro Crystal RV-8263-C7 (±20 ppm, about 190 nA, I²C `0x51`); fitted in the full build, optional. A second footprint (`U13`, DS3231MZ, ±5 ppm, I²C `0x68`) is DNP. Fit either, never both |
 | **Board** | 2-layer, 60 × 111.25 × 1.6 mm, 1 oz Cu |
 
