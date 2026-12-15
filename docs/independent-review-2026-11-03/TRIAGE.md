@@ -374,7 +374,8 @@ The owner approved the plan in section 3. It was applied on a scratch copy with 
   - the review's bench items in §6;
   - H-1's new constraints in §9's C1 row;
   - the next-revision items in a new §10.
-- **REV_1_03_DOCS_HANDOFF.md:** the documentation items, in §3.7.
+- **REV_1_03_DOCS_HANDOFF.md:** the documentation items, in §3.7 (the note was removed from the tree on 2026-12-15; it is in
+  git history, last present at commit `928790c`).
 
 ## 5. Status on 2026-11-04
 

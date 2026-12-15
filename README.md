@@ -641,6 +641,7 @@ KiCad/9.0/3rdparty/                                   vendored symbols/footprint
 docs/HARDWARE.md                                      hardware documentation
 docs/BOARD_FAILURES.md, docs/board-failures/          field-reported failures: account, photos, measurements, design scrutiny
 docs/NEXT_REVISION.md                                 changes decided for the next board revision (checklist)
+docs/README.md                                        index of what is in docs/ (reference, failures, review history)
 docs/audit-*/                                         dated design audits and studies behind those decisions
 docs/mechanical/                                      board STEP model for case design
 docs/images/                                          schematic block crops, full sheet, board renders

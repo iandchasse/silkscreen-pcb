@@ -6,7 +6,8 @@
 section 6). N10 is closed as "leave as is", and N11 was dropped. The changes are machine-checked (DRC with schematic
 parity, ERC, netlist diff, Fabrication Toolkit dry run), and the designer has since worked on the board in KiCad
 (`R85`/`R86`, teardrops). On 2026-11-07 the side buttons were levelled and the left edge straightened ([section 17](#17-side-buttons-level-straight-left-edge-2026-11-07)). Production files and docs were regenerated on 2026-11-05 ([section 16](#16-default-rtc-production-files-docs-and-renders-2026-11-05)), and the production files again on 2026-11-07,
-from the task list in [REV_1_03_DOCS_HANDOFF.md](REV_1_03_DOCS_HANDOFF.md). The title blocks read Rev 1.03 (now
+from the task list in the docs hand-off note (`docs/REV_1_03_DOCS_HANDOFF.md`, removed from the tree on 2026-12-15 and kept
+in git history, last present at commit `928790c`). The title blocks read Rev 1.03 (now
 2026-11-04), and the back silkscreen prints it. At the 2026-11-03 commit, the board passes DRC with 0 errors (the known warnings only), 0
 unconnected and clean parity, ERC is at 46, and it has 862 teardrops. On 2026-11-04 the TP4056 charger was replaced by
 TI's BQ21040 with an NTC ([section 14](#14-bq21040-charger-2026-11-04)): DRC is unchanged, ERC is at 45, and the
@@ -298,8 +299,8 @@ soft-termination reading rests on an older catalog copy. Samsung's open-mode des
 - **Teardrops after the charger swap:** done on 2026-11-04 (section 10, step 12); 860 now.
 - **Production files:** regenerated for Rev 1.03 on 2026-11-05 (section 16). Still to do: look at the new footprints in
   JLC's placement preview.
-- **Docs and images:** done on 2026-11-05 (section 16). [REV_1_03_DOCS_HANDOFF.md](REV_1_03_DOCS_HANDOFF.md) lists every
-  user-facing change since Rev 1.02, the task for each file (HARDWARE.md, README, BOM.md, THIRD_PARTY.md, the images and
+- **Docs and images:** done on 2026-11-05 (section 16). The docs hand-off note (removed from the tree, see the top of this
+  file) listed every user-facing change since Rev 1.02, the task for each file (HARDWARE.md, README, BOM.md, THIRD_PARTY.md, the images and
   PDFs) and the checks they followed. The certification audit's three wording fixes are done ([CERT_REVIEW_AUDIT.md §4](audit-2026-11-03/CERT_REVIEW_AUDIT.md#4-documentation-fixes-queued)):
   - HARDWARE.md §16, the antenna "far side" claim;
   - HARDWARE.md §3.1, shield handling, after A1;
@@ -518,7 +519,7 @@ up to `USB_VBUS`.
 - Bench on the first 1.03 boards (NEXT_REVISION §6): the charge current, the `TS` window, the `USB_STAT` levels, `TH1`
   against the cell's temperature, and the hot-plug check.
 - Firmware: F11, the new `USB_STAT` decode.
-- Docs: [REV_1_03_DOCS_HANDOFF.md §3.8](REV_1_03_DOCS_HANDOFF.md#38-from-the-bq21040-charger-swap-2026-11-04). Production
+- Docs: §3.8 of the docs hand-off note (removed from the tree, see the top of this file). Production
   files: §4 there.
 
 ## 15. Layout pass (2026-11-04, after the BQ21040 commit)
@@ -567,7 +568,7 @@ Made on branch `1.03` at the owner's request, after a review of the commits sinc
   about 45 mV at 0.65 A. Only worth bundling with a bench-driven LDO change (M-2).
 - **Antenna notch clear-out (M-3).** Left alone: the owner is not concerned about range unless it turns out very poor.
 
-**Still to do:** docs, in [REV_1_03_DOCS_HANDOFF.md §3.9](REV_1_03_DOCS_HANDOFF.md#39-from-the-layout-pass-2026-11-04-second);
+**Still to do:** docs, in §3.9 of the docs hand-off note (removed from the tree, see the top of this file);
 production files as before. Both are done in section 16.
 
 ## 16. Default RTC, production files, docs and renders (2026-11-05)
