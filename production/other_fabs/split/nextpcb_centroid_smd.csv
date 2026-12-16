@@ -15,8 +15,8 @@ C14,84.0032mm,-125.5532mm,Bottom,180
 C15,83.9959mm,-123.5299mm,Bottom,180
 C16,84mm,-121.5mm,Bottom,180
 C17,68.6975mm,-121.9mm,Bottom,0
-C18,83.3mm,-130.5mm,Bottom,90
-C19,81.3mm,-130.5mm,Bottom,90
+C18,82mm,-134.4mm,Bottom,90
+C19,82mm,-130.5mm,Bottom,90
 C20,84.0172mm,-119.4902mm,Bottom,180
 C21,74.8mm,-81.2mm,Bottom,90
 C22,65.5mm,-128.9mm,Bottom,90
@@ -53,7 +53,7 @@ F6,83.9mm,-110.3mm,Bottom,0
 J1,101.76mm,-106.95mm,Bottom,270
 J2,73.4875mm,-125.75mm,Bottom,180
 J3,54.2375mm,-126mm,Bottom,180
-J4,90mm,-123.1mm,Bottom,180
+J4,90mm,-122.6mm,Bottom,180
 J7,63.05mm,-84.6mm,Bottom,0
 L1,88.5mm,-112.3mm,Bottom,90
 L2,49.4795mm,-119.1273mm,Bottom,180

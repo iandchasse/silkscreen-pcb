@@ -135,11 +135,11 @@ plus a surface-mount reset switch and three fewer part types. **No circuit chang
 1.03's; the parts that differ are `SW11`, `D2` (new parts), `R59`, `C10`, `C12`, `C38` (values) and `C3` (a higher
 voltage rating). The boot button `SW6`, which Rev 1.03 left off, is fitted.
 
-- **`J4`** (touch connector) sits 2.9 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
+- **`J4`** (touch connector) sits 3.4 mm further from the display-flex slot and 2.5 mm toward `J2` (−x); the last
   1.5 mm of the sideways move, on 2026-12-09, turned `R14` and `R15` upright beside it. `U7` moved beside `J4`, so each
-  touch line runs from `J4` through its `U7` pad with no side branch (5.5–9.2 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm
+  touch line runs from `J4` through its `U7` pad with no side branch (5.8–9.8 mm; Rev 1.03: 9.8–15.5 mm with 5–14 mm
   stubs). `R44`, `R46`, `R52` and `F4` moved with them. A 3D-printed fit test passed `J4` 4.4 mm out; it was then set
-  nearer the slot, by 0.5 mm (2026-12-10) and 1 mm more (2026-12-15), to give the touch tails more length.
+  1 mm nearer the slot than that (settled 2026-12-15), to give the touch tails more length.
 - **Capacitors** (2026-12-09): `C3`, `C10` and `C12` are now `C2`'s 10 µF 25 V part (`C96446`; before, 10 µF 10 V for
   `C3` and 4.7 µF 16 V for `C10` and `C12`), and `C38` is the board's usual 0.1 µF (`C14663`; before, 0.22 µF). Three
   part types fewer, so three JLC loading fees less: about $0.90 / $0.43 / $0.11 / $0.02 off each board at 5 / 10 / 30 /
@@ -158,16 +158,15 @@ voltage rating). The boot button `SW6`, which Rev 1.03 left off, is fitted.
   `R14` and `R15`; `D6` moved too. By the copper geometry (not simulated), the booster's input loop is smaller
   (28 → 19 mm²) although its ground return from `R14` to `C10` is longer (10.6 → 15.2 mm); the commutation loop
   encloses less (41 → 35 mm²), with a longer ground path from `R14` to `C14` (3.8 → 6.7 mm).
-- **E-paper capacitors off the ribbon's path (2026-12-15):** `C17` and `C22` moved to above `J2`'s pin 5 and west of
-  `J2`, and `C18` and `C19` stand upright side by side in the strip between the ribbon's tongue and the touch tail's
-  plate. Before, all four lay under or against the ribbon. From the board file and the case model's outline of the
-  ribbon (calculated, not measured; the outline is good to about ±0.5 mm at the tongue's edge and ±1–2 mm at its
-  shoulders): `C17` and `C22` are now 2.4 mm and 1.6 mm clear of it; `C18`'s courtyard no longer meets it (before,
-  1.5–1.9 mm²) and `C19`'s overlaps it by 0.3–0.5 mm² (before, 1.5 mm²); the pad copper of `C18` and `C19` over it fell
-  from 1.6 mm² to 0.01 mm², and `C19`'s west pad stands 0.18 mm from the tongue's edge. Fitting two upright capacitors
-  into the 3.2 mm strip puts `C18`'s pad 0.4 mm inside a margin of 1.5 mm drawn around the plate (an approximate box),
-  which is still about 1.1 mm from the plate itself. Track lengths from the pin stubs: `C17` 15.8 → 2.4 mm, `C18`
-  9.8 → 11.9 mm, `C19` 8 → 8.4 mm, `C22`'s branch 12.2 → 13.7 mm. DRC reports the same items as before the move.
+- **E-paper capacitors moved (2026-12-15):** `C17` and `C22` moved to above `J2`'s pin 5 and west of `J2`, off the
+  ribbon's path, and `C18` and `C19` stand upright in one column, `C19` above `C18`, in the strip between the ribbon's
+  tongue and the touch tail's steel plate. Before, all four lay under or against the ribbon. The pads of `C18` and `C19`
+  clear the plate by 0.9 mm (its outline was traced from a photo). The price is that `C18` (1.25 mm tall) lies under
+  the ribbon's wide part. From the board file and the case model's outline of the ribbon (calculated, not measured; the
+  outline is good to about ±0.5 mm at the tongue's edge and ±1–2 mm at its shoulders): `C17` and `C22` are now 2.4 mm
+  and 1.6 mm clear of it, `C19` is clear of it (its pads by 0.2–0.9 mm), and 5.4–7.0 mm² of `C18`'s 7.3 mm² courtyard
+  is under it (before, 1.5–1.9 mm²). Track lengths from the pin stubs: `C17` 15.8 → 2.4 mm, `C18` 9.8 → 11.5 mm, `C19`
+  8 → 9.1 mm, `C22`'s branch 12.2 → 13.7 mm. DRC reports the same items as before the move.
 - **Supporters' names (2026-12-15):** eight more names on the front silkscreen, 50 in all (`TDS`, `Brandon D`, `Rai S`,
   `myki224`, `TuxedoMakes`, `Shannon L`, `Vitaly K`, `Chris`, after `Lian K`), at the same type size and line spacing.
   The box cannot grow downward (the QR codes start 0.7 mm under it and end 0.35 mm above the display-flex slot's
@@ -222,28 +221,27 @@ voltage rating). The boot button `SW6`, which Rev 1.03 left off, is fitted.
 ### Before ordering Rev 1.04
 
 None of the mechanical changes has been tried on a real board, and `J4`'s final place has not been in a fit test (the
-printed model had it 1.5 mm further out). The margins below are calculated, not measured, so check your own panel.
+printed model had it 1 mm further out). The margins below are calculated, not measured, so check your own panel.
 
-1. **The usual touch tail.** With `J4` 2.9 mm further out, it reaches when pulled straight, with about 2.4 mm to spare
-   with the panel flat on the board and 1.7 mm with it 1.4 mm up, where the 4.26 case holds it. A relaxed fold comes up
-   about 2 mm short in the case model (which does not yet include the new slot). Test on a Rev 1.03 board with the panel
-   fitted, centred across the board and 1.4 mm up: mark the tail at `J4`'s mouth, unplug it and pull it straight along
-   the board. The mark must pass the mouth by at least 2.2 mm (2.6 mm on the large-block tail); the calculation gives
-   about 3.9 and 3.5 mm. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this; try
-   the real tails.
+1. **The usual touch tail.** With `J4` 3.4 mm further out, it reaches when pulled straight, with about 1.9 mm to spare
+   with the panel flat on the board and 1.2 mm with it 1.4 mm up, where the 4.26 case holds it. A relaxed fold comes up
+   about 2.5 mm short in the case model (which does not yet include the new slot). Test on a Rev 1.03 board with the
+   panel fitted, centred across the board and 1.4 mm up: mark the tail at `J4`'s mouth, unplug it and pull it straight
+   along the board. The mark must pass the mouth by at least 2.7 mm (3.1 mm on the large-block tail); the calculation
+   gives about 3.9 and 3.5 mm. The panel drawing's tongue spacing would put `J4` 1.1–1.7 mm further from `J2` than this;
+   try the real tails.
 2. **Its IC block, `U7` and `R43`.** With the usual tail's spare length left at the slot end, its block stops about
-   1.2 mm short of `U7`'s pads, and its other end covers the pads of the unfitted link `R43`. The FT01C drawing grounds
+   0.7 mm short of `U7`'s pads, and its other end covers the pads of the unfitted link `R43`. The FT01C drawing grounds
    the block's stiffener, so tape over `R43`.
 3. **The large-block tail** is tighter, because its steel plate starts 4.5 mm below the glass and cannot bend over the
-   slot's edge. It has about 1.9 mm to spare with the panel flat on the board and about 0.9 mm with it 1.4 mm up, from
+   slot's edge. It has about 1.4 mm to spare with the panel flat on the board and about 0.4 mm with it 1.4 mm up, from
    figures taken from photos (±0.6 mm). Fit-test it with the panel 1.4 mm up, with a printed model of the board if no
    board is at hand.
 4. **The e-paper ribbon** no longer passes over `C17` (1.25 mm tall) or `C22` (0.8 mm): they stand above and west of
    `J2`. `C17` is about 1.2 mm behind `J2`'s rear face, where its lever opens, and Hirose's open-lever drawing has not
-   been checked against it. `C18` and `C19` (1.25 mm tall) stand upright beside the ribbon's tongue, `C19`'s pad 0.18 mm
-   from its edge on the case model's outline (good to about ±0.5 mm). Check that the lever opens freely, that the ribbon
-   lies flat beside `C18` and `C19` without resting on them, and, with the large-block panel, that its steel plate
-   clears `C18` (about 1.1 mm by the model).
+   been checked against it. It does pass over `C18` (1.25 mm tall), which stands below `C19` beside the ribbon's tongue.
+   Check that the lever opens freely, that the ribbon lies over `C18` without strain or a crease, and, with the
+   large-block panel, that its steel plate clears `C18` and `C19` (0.9 mm by the model).
 5. With the large-block panel, its steel plate lies over the unfitted links `R43` (fully), `R45`, `R58` and `R66`
    (partly). Their pads now get no solder paste; check that the plate does not touch the bare pads, and tape over them
    if it does.
